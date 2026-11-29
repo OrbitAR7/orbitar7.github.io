@@ -1150,7 +1150,8 @@
                 methods, GNSS navigation and integrity, and attitude determination and control.</p>
               <p class="evidence"><a href="#proj-mixture">non-Gaussian orbit uncertainty</a> · <a
                   href="#proj-nrho">navigation on a lunar halo orbit</a> · <a href="#proj-lunar">lunar navigation
-                  constellation</a> · <a href="#proj-gnss-explain">GNSS teaching simulator</a> · <a
+                  constellation</a> · <a href="#proj-odts">lunar orbit determination &amp; timing</a> · <a
+                  href="#proj-gnss-explain">GNSS teaching simulator</a> · <a
                   href="#proj-mars">Mars density
                   estimation</a> · <a href="#proj-mekf">ADCS with MEKF</a> · <a
                   href="#software">37-filter Julia toolkit</a> · <a href="#software">GNSS integrity (RAIM)</a> · <a
@@ -1366,8 +1367,8 @@
               at CSR. It realizes the Moon's Mean Earth and Principal Axis frames, propagates navigation satellites in a
               degree-3 lunar gravity field with Earth and Sun perturbations, and computes visibility, dilution of
               precision and single-point position fixes for users anywhere on the surface. The frames and orbits are
-              checked against NAIF SPICE with the DE440 kernels. It models geometry, not signals: no clocks, terrain
-              or navigation filter yet.</p>
+              checked against NAIF SPICE with the DE440 kernels. It models geometry, not signals; the
+              <a href="#proj-odts">follow-up below</a> adds clocks and orbit determination.</p>
             <div class="tags"><span class="tag">Lunar reference frames</span><span class="tag">Frozen orbits</span><span
                 class="tag">DOP</span><span class="tag">SPICE · DE440</span></div>
             <p class="outcome"><b>Outcome:</b> the PA-to-ME rotation matches SPICE to 10⁻¹⁹ and gives the 875 m
@@ -1385,6 +1386,39 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/lunar_frozen_orbit.jpg"
               data-full="assets/projects/lunar_frozen_orbit.png"
               alt="A 24-hour frozen orbit propagated for 90 days: with inclination measured from the Earth–Moon orbit plane, eccentricity, inclination and argument of periapsis stay bounded; measured from the lunar equator, inclination climbs from 55 to 62 degrees.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-odts">
+          <div>
+            <p class="p-kicker">Navigation · lunar orbit determination &amp; timing</p>
+            <h3>What limits a lunar navigation signal: the orbit, the clock or the reference frame?</h3>
+            <p>A follow-up to the constellation study above. For six navigation satellites in lunar frozen orbits, a
+              covariance analysis of orbit determination and time synchronisation with high-degree lunar gravity
+              (GRGM1200A), SPICE frames, lunar time scales and four clock classes, under four tracking options: Earth
+              ground stations, GPS received at lunar distance, inter-satellite links and a south-polar station. A
+              square-root information filter with consider parameters puts frame, ephemeris and time-scale errors in
+              the same budget as orbit and clock error, with the consider covariance checked against Monte Carlo. Each
+              option is scored by the LunaNet signal-in-space error (SISE) of the broadcast message.</p>
+            <div class="tags"><span class="tag">Consider covariance</span><span class="tag">SRIF</span><span
+                class="tag">Lunar time scales</span><span class="tag">LunaNet SISE</span></div>
+            <p class="outcome"><b>Outcome:</b> with Earth tracking alone the error is set by the orbit, mostly
+              along-track at perilune (7.3 m, 95th percentile); with GPS only the chip-scale atomic clock limits it.
+              Reading the mean-Earth frame as principal-axis costs 3 to 8 km, while the DE421–DE440 difference costs
+              under half a metre once the orbit is estimated. The periodic relativistic clock term is 31 m before the
+              broadcast fit and 3 cm after a 1-hour fit. On inter-satellite links alone the signal stays inside the
+              40 m target for 5 days. Position errors are within a factor of three of published studies; the larger
+              velocity differences are listed, not explained away.
+              <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">Code and
+                write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/odts_sise_vs_age.jpg"
+              data-full="assets/projects/odts_sise_vs_age.png"
+              alt="Position signal-in-space error against age of data for nine tracking architectures and two constellation designs: crosslinks alone sit near 7 km, the surface station alone near 70 to 130 m, and every combination with Earth or GPS tracking stays below the 40 m line.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/odts_crosslink_hold.jpg"
+              data-full="assets/projects/odts_crosslink_hold.png"
+              alt="Crosslinks only after the last ground data: the full 4-D error crosses 40 m after about five days, while the error seen by positioning users, with the common clock removed, stays at a few metres for 14 days.">
           </div>
         </article>
 
@@ -1610,6 +1644,17 @@
               global navigation constellations with DOP and single-point fixes. 40 tests.</p>
             <div class="tags"><span class="tag plain">lunar navigation</span><span class="tag plain">frames</span><span
                 class="tag plain">DOP</span></div>
+          </a>
+          <a class="repo reveal" href="https://github.com/OrbitAR7/lunar-odts" target="_blank"
+            rel="noopener noreferrer">
+            <div class="repo-top">
+              <h3>lunar-odts</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
+            </div>
+            <p>Orbit determination and time synchronisation for a lunar navigation constellation: a square-root
+              information filter with consider parameters, lunar time scales, clock models and the LunaNet
+              signal-in-space error. 473 tests.</p>
+            <div class="tags"><span class="tag plain">lunar navigation</span><span class="tag plain">consider
+                covariance</span><span class="tag plain">clocks</span></div>
           </a>
           <a class="repo reveal" href="https://github.com/OrbitAR7/gnss-integrity-raim" target="_blank"
             rel="noopener noreferrer">

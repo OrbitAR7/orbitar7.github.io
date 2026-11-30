@@ -1403,11 +1403,12 @@
             <div class="tags"><span class="tag">Consider covariance</span><span class="tag">SRIF</span><span
                 class="tag">Lunar time scales</span><span class="tag">LunaNet SISE</span></div>
             <p class="outcome"><b>Outcome:</b> with Earth tracking alone the error is set by the orbit, mostly
-              along-track at perilune (7.3 m, 95th percentile); with GPS only the chip-scale atomic clock limits it.
+              along-track at perilune (3.0 m at the 95th percentile, 7.3 m with a deliberately pessimistic lunar-ephemeris
+              error); with GPS only the chip-scale atomic clock limits it.
               Reading the mean-Earth frame as principal-axis costs 3 to 8 km, while the DE421–DE440 difference costs
               under half a metre once the orbit is estimated. The periodic relativistic clock term is 31 m before the
               broadcast fit and 3 cm after a 1-hour fit. On inter-satellite links alone the signal stays inside the
-              40 m target for 5 days. Position errors are within a factor of three of published studies; the larger
+              40 m target for 2.5 to 5 days, depending on how fast the rubidium clocks drift. Position errors are within a factor of three of published studies; the larger
               velocity differences are listed, not explained away.
               <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">Code and
                 write-up →</a></p>
@@ -1418,7 +1419,7 @@
               alt="Position signal-in-space error against age of data for nine tracking architectures and two constellation designs: crosslinks alone sit near 7 km, the surface station alone near 70 to 130 m, and every combination with Earth or GPS tracking stays below the 40 m line.">
             <img class="zoom" loading="lazy" src="assets/thumbs/odts_crosslink_hold.jpg"
               data-full="assets/projects/odts_crosslink_hold.png"
-              alt="Crosslinks only after the last ground data: the full 4-D error crosses 40 m after about five days, while the error seen by positioning users, with the common clock removed, stays at a few metres for 14 days.">
+              alt="Crosslinks only after the last ground data: the full 4-D error crosses 40 m after about five days with the assumed clock drift (about two and a half with the datasheet drift), while the error seen by positioning users, with the common clock removed, stays at a few metres for 14 days.">
           </div>
         </article>
 

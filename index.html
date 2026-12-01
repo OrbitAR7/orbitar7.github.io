@@ -1140,7 +1140,8 @@
                 theory, propagation, maneuver planning and maneuver detection.</p>
               <p class="evidence"><a href="#proj-jahsat">EKF/UKF orbit determination</a> · <a
                   href="#proj-terrasarx">TerraSAR-X orbit control</a> · <a href="#proj-halo">lunar halo orbits &amp;
-                  Mars transfers</a> · <a href="#software">SGP4 &amp; propagators</a> ·
+                  Mars transfers</a> · <a href="#proj-halokeeping">NRHO stationkeeping</a> · <a
+                  href="#software">SGP4 &amp; propagators</a> ·
                 <a href="#courses">celestial mechanics</a></p>
             </div>
             <div class="interest">
@@ -1356,6 +1357,35 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/liouville_refit_ratchet.jpg"
               data-full="assets/projects/liouville_refit_ratchet.png"
               alt="Covariance volume of a Gaussian refitted on a schedule against the exact volume: refits at apolune track the exact curve, while any refit at perilune locks in tens of nats.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-halokeeping">
+          <div>
+            <p class="p-kicker">Astrodynamics · cislunar stationkeeping under uncertainty</p>
+            <h3>Keeping a spacecraft on the Gateway's orbit: what it costs, and when the linear analysis breaks</h3>
+            <p>The third piece of the NRHO work, as its own Julia package. A spacecraft on the 9:2 near-rectilinear
+              halo orbit needs a small burn every revolution to stay on it. The package simulates a year of
+              stationkeeping with navigation errors, burn execution errors and solar radiation pressure, and compares
+              the standard x-axis crossing rule with a Floquet-mode controller and a tuned linear-quadratic one. Each
+              case is run as a 1000-trial Monte Carlo and as a linear covariance analysis, and the two are checked
+              against each other. The reference orbit is checked against JPL's periodic-orbit catalogue, and the
+              error models come from published NASA Gateway studies.</p>
+            <div class="tags"><span class="tag">NRHO stationkeeping</span><span class="tag">Linear covariance
+                analysis</span><span class="tag">Monte Carlo</span><span class="tag">Floquet / LQ control</span></div>
+            <p class="outcome"><b>Outcome:</b> the standard rule's annual cost matches Davis et al. (2017) within 7 to
+              11% when their navigation errors are read as vector lengths, and within a factor of two when read per
+              axis; the write-up reports both. Given the same information, it costs 11 to 19% more than a tuned
+              linear-quadratic controller. Linear covariance analysis predicts the mean annual ΔV within 1% up to three
+              times the low navigation error, but at the medium level the 99th percentile is 29% higher than
+              predicted, and along the orbit the departure appears only at perilune.
+              <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">Code and
+                write-up →</a></p>
+          </div>
+          <div class="p-media">
+            <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_annual_dv.jpg"
+              data-full="assets/projects/halokeeping_annual_dv.png"
+              alt="Annual stationkeeping ΔV of four controllers under three published error sets, 1000 trials each; the x-axis crossing results in Davis et al.'s own setup sit beside their published values at about 0.2 and 2 m/s per year, and the tuned linear-quadratic controller is the cheapest of the four in mean.">
           </div>
         </article>
 
@@ -1734,6 +1764,17 @@
 
         <p class="repo-group">Astrodynamics</p>
         <div class="repo-grid">
+          <a class="repo reveal" href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank"
+            rel="noopener noreferrer">
+            <div class="repo-top">
+              <h3>HaloKeeping.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
+            </div>
+            <p>Stationkeeping on the 9:2 NRHO under navigation, execution and SRP errors: x-axis crossing, Floquet and
+              LQ control, Monte Carlo against linear covariance analysis, checked against published NASA studies.
+              318 tests.</p>
+            <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">stationkeeping</span><span
+                class="tag plain">covariance analysis</span></div>
+          </a>
           <a class="repo reveal" href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank"
             rel="noopener noreferrer">
             <div class="repo-top">

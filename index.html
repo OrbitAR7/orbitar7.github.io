@@ -1152,6 +1152,7 @@
               <p class="evidence"><a href="#proj-mixture">non-Gaussian orbit uncertainty</a> · <a
                   href="#proj-nrho">navigation on a lunar halo orbit</a> · <a href="#proj-lunar">lunar navigation
                   constellation</a> · <a href="#proj-odts">lunar orbit determination &amp; timing</a> · <a
+                  href="#proj-eaf">Epistemic Abductive Filter</a> · <a
                   href="#proj-gnss-explain">GNSS teaching simulator</a> · <a
                   href="#proj-mars">Mars density
                   estimation</a> · <a href="#proj-mekf">ADCS with MEKF</a> · <a
@@ -1488,6 +1489,37 @@
           </div>
         </article>
 
+        <article class="project reveal" id="proj-eaf">
+          <div>
+            <p class="p-kicker">Space domain awareness · set-membership estimation</p>
+            <h3>A filter that notices when its prior is wrong: the Epistemic Abductive Filter, by example</h3>
+            <p>An independent, readable implementation of Jah's 2026 Epistemic Abductive Filter (EAF), tested on a
+              geostationary satellite that makes an unannounced burn before a ground telescope reacquires it. Instead
+              of a Gaussian, the EAF carries the set of states still consistent with what the user declared, intersects
+              it with each measurement, and when the two do not meet it treats one declaration as false and widens
+              the set to admit the simplest explanation. It is compared with a UKF and with a UKF that was told a burn
+              might have happened, over 20 runs at each burn size from 0 to 10 m/s, with angles-only measurements.</p>
+            <div class="tags"><span class="tag">EAF</span><span class="tag">Set-membership</span><span class="tag">UKF
+                baseline</span><span class="tag">Maneuver detection</span></div>
+            <p class="outcome"><b>Outcome:</b> when the stale prior is contradicted decisively, the EAF detects it at the
+              first measurement and keeps the truth inside its region all night, while the UKF is confidently wrong
+              (truth inside its region at 0% of epochs in the 3 m/s run, against 100% for the EAF). It pays with a
+              region about 14 times larger. The write-up also maps where it fails: a contradiction that builds up
+              slowly is never caught, a widened region can be too large to linearise, and a filter told of a possible
+              burn is more accurate. It ends with a table of when to use which.
+              <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">Code and
+                write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/eaf_quiet_burn_3ms.jpg"
+              data-full="assets/projects/eaf_quiet_burn_3ms.png"
+              alt="One 3 m/s run over eight hours of tracking: the UKF's error stays several times larger than its own region, while the EAF's error stays inside its region throughout.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/eaf_burn_sweep.jpg"
+              data-full="assets/projects/eaf_burn_sweep.png"
+              alt="Twenty runs per burn size from 0 to 10 m/s: the UKF's share of epochs with the truth inside falls steadily with burn size, the EAF's stays at 100% up to 1 m/s and is uneven above, and its region is ten to a hundred times larger.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-gnss-explain">
           <div>
             <p class="p-kicker">Navigation · teaching</p>
@@ -1775,6 +1807,16 @@
               refit ratchet, reversible non-Gaussianity on the NRHO, a tensor-based predictor and its bound.</p>
             <div class="tags"><span class="tag plain">uncertainty</span><span class="tag plain">NRHO</span><span
                 class="tag plain">Gaussian mixtures</span></div>
+          </a>
+          <a class="repo reveal" href="https://github.com/OrbitAR7/eaf-explained" target="_blank"
+            rel="noopener noreferrer">
+            <div class="repo-top">
+              <h3>eaf-explained</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
+            </div>
+            <p>The Epistemic Abductive Filter by example: set-membership updates, the emptiness test and widening,
+              against a UKF on an unannounced GEO maneuver; where it works and where it fails.</p>
+            <div class="tags"><span class="tag plain">EAF</span><span class="tag plain">set-membership</span><span
+                class="tag plain">SDA</span></div>
           </a>
           <a class="repo reveal" href="https://github.com/OrbitAR7/attitude-triad-quest-mekf" target="_blank"
             rel="noopener noreferrer">

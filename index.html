@@ -1141,7 +1141,7 @@
               <p class="evidence"><a href="#proj-jahsat">EKF/UKF orbit determination</a> · <a
                   href="#proj-terrasarx">TerraSAR-X orbit control</a> · <a href="#proj-halo">lunar halo orbits &amp;
                   Mars transfers</a> · <a href="#proj-halokeeping">NRHO stationkeeping</a> · <a
-                  href="#software">SGP4 &amp; propagators</a> ·
+                  href="#proj-leo">LEO debris forecasts</a> · <a href="#software">SGP4 &amp; propagators</a> ·
                 <a href="#courses">celestial mechanics</a></p>
             </div>
             <div class="interest">
@@ -1453,6 +1453,38 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/odts_crosslink_hold.jpg"
               data-full="assets/projects/odts_crosslink_hold.png"
               alt="Crosslinks only after the last ground data: the full 4-D error crosses 40 m after about five days with the assumed clock drift (about two and a half with the datasheet drift), while the error seen by positioning users, with the common clock removed, stays at a few metres for 14 days.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-leo">
+          <div>
+            <p class="p-kicker">Space sustainability · debris environment &amp; uncertainty</p>
+            <h3>What actually drives long-term debris forecasts in low Earth orbit?</h3>
+            <p>A Python source-sink model of the LEO population: 36 altitude shells, active satellites, derelicts and
+              tracked fragments, with drag, collisions and the NASA breakup model. It is driven by the public catalogue
+              (CelesTrak and GCAT, about 71,500 objects), observed solar activity since 1957 and the large known
+              breakups, and checked against ESA and NASA tallies and against MIT's MOCAT-3 capacity results. A
+              variance-based (Sobol') sensitivity study over 51,200 runs then asks which assumptions control the
+              50-to-200-year projections, under two different collision outcome rules.</p>
+            <div class="tags"><span class="tag">Debris environment</span><span class="tag">Sobol' sensitivity</span><span
+                class="tag">Source-sink model</span><span class="tag">Public catalogue</span></div>
+            <p class="outcome"><b>Outcome:</b> one assumption dominates the uncertainty at every altitude: how often
+              derelict objects explode (total index 0.76 for the 100-year fragment count), partly because that rate is
+              known only to within about two orders of magnitude. Drag inputs share the lead below 700 km; end-of-life
+              disposal and collision avoidance matter little at today's population, and the ranking is the same under
+              both collision rules. Run from 1957 with published input ranges, the model keeps too much debris after
+              2000, because catalogued debris decays faster than those ranges allow, which is what fitting to the
+              catalogue addresses next. It reproduces MOCAT-3's satellite capacity within about 20%.
+              <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and
+                write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
+              data-full="assets/projects/leo_sobol_total_by_band.png"
+              alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: the explosion rate of derelicts leads in every band, rising from about 0.3 below 500 km to about 0.85 above 1200 km, with fragment ballistic coefficient and air density next below 700 km.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_hindcast_prior.jpg"
+              data-full="assets/projects/leo_hindcast_prior.png"
+              alt="Catalogued LEO objects from 1957 to 2025 against the model: intact objects follow the catalogue closely, including the post-2019 growth, while catalogued debris sits below the model's whole 90% band after 2000.">
           </div>
         </article>
 
@@ -1777,6 +1809,16 @@
               318 tests.</p>
             <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">stationkeeping</span><span
                 class="tag plain">covariance analysis</span></div>
+          </a>
+          <a class="repo reveal" href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank"
+            rel="noopener noreferrer">
+            <div class="repo-top">
+              <h3>leo-capacity-uq</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
+            </div>
+            <p>Source-sink model of the LEO debris environment driven by the public catalogue, with a Sobol' sensitivity
+              study of 50-to-200-year projections and a hindcast from 1957. 135 tests.</p>
+            <div class="tags"><span class="tag plain">space debris</span><span class="tag plain">Sobol'</span><span
+                class="tag plain">space sustainability</span></div>
           </a>
           <a class="repo reveal" href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank"
             rel="noopener noreferrer">

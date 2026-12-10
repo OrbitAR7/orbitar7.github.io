@@ -1405,22 +1405,27 @@
         <article class="project reveal" id="proj-halokeeping">
           <div>
             <p class="p-kicker">Astrodynamics · cislunar stationkeeping under uncertainty</p>
-            <h3>Keeping a spacecraft on the Gateway's orbit: what it costs, and when the linear analysis breaks</h3>
+            <h3>Keeping a spacecraft on the Gateway's orbit: what it costs, what navigation sets it, and when the linear analysis breaks</h3>
             <p>The third piece of the NRHO work, as its own Julia package. A spacecraft on the 9:2 near-rectilinear
               halo orbit needs a small burn every revolution to stay on it. The package simulates a year of
               stationkeeping with navigation errors, burn execution errors and solar radiation pressure, and compares
               the standard x-axis crossing rule with a Floquet-mode controller and a tuned linear-quadratic one. Each
               case is run as a 1000-trial Monte Carlo and as a linear covariance analysis, and the two are checked
-              against each other. The reference orbit is checked against JPL's periodic-orbit catalogue, and the
+              against each other. Navigation is either an error injected at each burn, as in the published studies, or
+              an extended Kalman filter in the loop, processing simulated Deep Space Network range and Doppler. The reference orbit is checked against JPL's periodic-orbit catalogue, and the
               error models come from published NASA Gateway studies.</p>
             <div class="tags"><span class="tag">NRHO stationkeeping</span><span class="tag">Linear covariance
-                analysis</span><span class="tag">Monte Carlo</span><span class="tag">Floquet / LQ control</span></div>
+                analysis</span><span class="tag">Monte Carlo</span><span class="tag">Floquet / LQ control</span><span class="tag">Kalman filter in the loop</span></div>
             <p class="outcome"><b>Outcome:</b> the standard rule's annual cost matches Davis et al. (2017) within 7 to
               11% when their navigation errors are read as vector lengths, and within a factor of two when read per
               axis; the write-up reports both. Given the same information, it costs 11 to 19% more than a tuned
               linear-quadratic controller. Linear covariance analysis predicts the mean annual ΔV within 1% up to three
               times the low navigation error, but at the medium level the 99th percentile is 29% higher than
-              predicted, and along the orbit the departure appears only at perilune.
+              predicted, and along the orbit the departure appears only at perilune. With the filter in the loop, its
+              errors match its covariance over 200 runs, and the velocity error at each burn is set by the
+              desaturation after the data cutoff, not by the tracking: continuous tracking costs the same as three
+              passes per revolution, while moving that desaturation before the last pass saves 7%. Injected error
+              predicts the filter's cost within 4%.
               <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">Code and
                 write-up →</a></p>
           </div>
@@ -1428,9 +1433,9 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_annual_dv.jpg"
               data-full="assets/projects/halokeeping_annual_dv.png"
               alt="Annual stationkeeping ΔV of four controllers under three published error sets, 1000 trials each; the x-axis crossing results in Davis et al.'s own setup sit beside their published values at about 0.2 and 2 m/s per year, and the tuned linear-quadratic controller is the cheapest of the four in mean.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_linear_vs_mc.jpg"
-              data-full="assets/projects/halokeeping_linear_vs_mc.png"
-              alt="Monte Carlo over the linear covariance prediction of annual ΔV as navigation error grows from a tenth to ten times Davis et al.'s low level: the mean stays within 1% up to three times and reaches 1.06 at ten; the 99th percentile jumps to 1.29 at ten times.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_filter.jpg"
+              data-full="assets/projects/halokeeping_filter.png"
+              alt="Annual ΔV with an extended Kalman filter in the loop under three tracking schedules, against injected navigation error: the filter cases sit near 0.75 m/s per year whatever the tracking, the injected cases near 0.79, and moving the pre-burn desaturation before the last tracking pass lowers the cost to 0.70.">
           </div>
         </article>
 
@@ -1889,8 +1894,8 @@
               <h3>HaloKeeping.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
             </div>
             <p>Stationkeeping on the 9:2 NRHO under navigation, execution and SRP errors: x-axis crossing, Floquet and
-              LQ control, Monte Carlo against linear covariance analysis, checked against published NASA studies.
-              318 tests.</p>
+              LQ control, a Kalman filter in the loop on simulated DSN tracking, Monte Carlo against linear covariance
+              analysis, checked against published NASA studies. 355 tests.</p>
             <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">stationkeeping</span><span
                 class="tag plain">covariance analysis</span></div>
           </a>

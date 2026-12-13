@@ -1176,6 +1176,7 @@
               <p>Knowing a spacecraft's position and attitude on board: Kalman and particle filters, multiple-model
                 methods, GNSS navigation and integrity, and attitude determination and control.</p>
               <p class="evidence"><a href="#proj-mixture">non-Gaussian orbit uncertainty</a> · <a
+                  href="#proj-shortarc">short-arc orbit posteriors &amp; MCMC</a> · <a
                   href="#proj-nrho">navigation on a lunar halo orbit</a> · <a href="#proj-lunar">lunar navigation
                   constellation</a> · <a href="#proj-odts">lunar orbit determination &amp; timing</a> · <a
                   href="#proj-eaf">Epistemic Abductive Filter</a> · <a
@@ -1567,6 +1568,42 @@
           </div>
         </article>
 
+        <article class="project reveal" id="proj-shortarc">
+          <div>
+            <p class="p-kicker">Space domain awareness · Bayesian orbit determination</p>
+            <h3>What a few seconds of angles say about an orbit, and which samplers can be trusted with it</h3>
+            <p>A Python study of the exact posterior of an orbit seen only as a short arc of telescope angles, the case
+              where classical orbit determination has too little data. The posterior in range and range rate is
+              computed on an adaptive grid that follows its ridge inside the admissible region, checked by grid
+              doubling and six-dimensional importance sampling. Three MCMC samplers are written from their papers
+              (delayed-rejection adaptive Metropolis, an affine-invariant ensemble and parallel tempering), and all
+              three pass simulation-based calibration on LEO, GTO and GEO. Least-squares Gaussians in three coordinate
+              sets and an admissible-region Gaussian mixture are then measured against the posterior.</p>
+            <div class="tags"><span class="tag">Admissible region</span><span class="tag">MCMC</span><span
+                class="tag">Simulation-based calibration</span><span class="tag">Too-short arcs</span></div>
+            <p class="outcome"><b>Outcome:</b> on short arcs the orbit-class prior, not the data, sets the range. On a
+              GEO tracklet the posterior range spread stays at the prior's 144–149 km from 30 s to 10 minutes, while
+              the data alone would give 1,900 km even at 10 minutes. Two of the four starting hypotheses were refuted.
+              Equinoctial elements were expected to become Gaussian soonest and are the slowest: their least-squares
+              ellipsoid holds none of the GEO 10-minute posterior. Two tracklets hours apart gave one mode, not one
+              per revolution number. Least squares does undercover on short arcs: its 95% region contains the truth
+              36–77% of the time on the shortest arcs.
+              Started across the first tracklet's posterior, random-walk and ensemble samplers get stuck away from the true
+              revolution number in most runs on three of the two-tracklet cases; parallel tempering recovers two of
+              those three.
+              <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">Code and
+                write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_posterior_gallery.jpg"
+              data-full="assets/projects/shortarc_posterior_gallery.png"
+              alt="Reference posteriors of range and range rate for LEO, GTO and GEO objects at five tracklet lengths: the LEO posterior shrinks to a small ellipse around the truth by 80 seconds, the GTO one narrows to a thin diagonal band by 10 minutes, and the GEO one fills the same rectangle set by the class prior at every length.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
+              data-full="assets/projects/shortarc_coverage.png"
+              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers 95 percent for GTO and GEO but almost never for LEO.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-gnss-explain">
           <div>
             <p class="p-kicker">Navigation · teaching</p>
@@ -1864,6 +1901,17 @@
               against a UKF on an unannounced GEO maneuver; where it works and where it fails.</p>
             <div class="tags"><span class="tag plain">EAF</span><span class="tag plain">set-membership</span><span
                 class="tag plain">SDA</span></div>
+          </a>
+          <a class="repo reveal" href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank"
+            rel="noopener noreferrer">
+            <div class="repo-top">
+              <h3>short-arc-posterior</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
+            </div>
+            <p>Exact Bayesian posteriors of orbits from angles-only too-short arcs: a reference posterior, three MCMC
+              samplers with simulation-based calibration, and Gaussian and admissible-region approximations measured
+              against it. 203 tests.</p>
+            <div class="tags"><span class="tag plain">MCMC</span><span class="tag plain">admissible region</span><span
+                class="tag plain">initial orbit determination</span></div>
           </a>
           <a class="repo reveal" href="https://github.com/OrbitAR7/attitude-triad-quest-mekf" target="_blank"
             rel="noopener noreferrer">

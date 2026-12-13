@@ -1512,18 +1512,23 @@
               tracked fragments, with drag, collisions and the NASA breakup model. It is driven by the public catalogue
               (CelesTrak and GCAT, about 71,500 objects), observed solar activity since 1957 and the large known
               breakups, and checked against ESA and NASA tallies and against MIT's MOCAT-3 capacity results. A
-              variance-based (Sobol') sensitivity study over about 55,000 runs then asks which assumptions control the
-              50-to-200-year projections, under two different collision outcome rules.</p>
+              variance-based (Sobol') sensitivity study over about 55,000 runs asks which assumptions control the
+              50-to-200-year projections, under two different collision outcome rules. The model's inputs are then
+              fitted to the catalogue's 1957-2010 decays and breakup fragments by MCMC, checked on 2011-2025, and the
+              study is repeated with the fitted values.</p>
             <div class="tags"><span class="tag">Debris environment</span><span class="tag">Sobol' sensitivity</span><span
-                class="tag">Source-sink model</span><span class="tag">Public catalogue</span></div>
-            <p class="outcome"><b>Outcome:</b> how many fragments a breakup produces carries most of the uncertainty
-              (total index 0.56 for the 100-year fragment count), with the explosion rate of derelicts second (0.23);
-              drag inputs lead below 700 km. End-of-life disposal matters little once constellation satellites,
-              which de-orbit as routine, are separated from other payloads (0.04 and 0.06), and collision avoidance
-              barely registers. Widening the explosion-rate range to two decades makes it dominate (0.74), so that
-              ranking depends on how well breakups are known. The median projection is 41,000 tracked fragments in
-              100 years, doubling in 47, nearly the same under both collision rules. Run from 1957, the model keeps
-              too much debris after 2000, which fitting to the catalogue addresses next. It reproduces MOCAT-3's satellite capacity within about 20%.
+                class="tag">Source-sink model</span><span class="tag">Bayesian calibration</span><span class="tag">Public catalogue</span></div>
+            <p class="outcome"><b>Outcome:</b> over the assumed input ranges, how many fragments a breakup produces
+              carries most of the uncertainty (total index 0.56 for the 100-year fragment count), with the explosion
+              rate of derelicts second (0.23) and drag leading below 700 km; collision avoidance barely registers, and
+              both collision rules agree. Run from 1957 before fitting, the model keeps too much debris (16,400
+              against about 10,000 in 2025). The catalogue history pins down drag and the atmosphere's response to
+              solar activity, but barely narrows fragments per breakup, the explosion rate, disposal or collision
+              avoidance. Fitted, the model holds 11,200 debris objects in 2025, a year it never saw. With drag fixed
+              by the data, the explosion rate (0.61) and constellation disposal (0.21, leading at 200 years with 0.49)
+              drive the projection, and the median 100-year fragment count falls from 40,000 to 27,000. The fit also
+              exposes a limit: one drag value for rocket stages and dead payloads undercounts intact objects after
+              2001. The model reproduces MOCAT-3's satellite capacity within about 20%.
               <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and
                 write-up →</a></p>
           </div>
@@ -1531,9 +1536,9 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
               data-full="assets/projects/leo_sobol_total_by_band.png"
               alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: fragments per breakup leads above 700 km, rising to about 0.64 above 1200 km, with the explosion rate second; fragment ballistic coefficient and air density lead below 700 km, and the two rules agree closely.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/leo_hindcast_prior.jpg"
-              data-full="assets/projects/leo_hindcast_prior.png"
-              alt="Catalogued LEO objects from 1957 to 2025 against the model: intact objects follow the catalogue closely, including the post-2019 growth, while catalogued debris sits below the model's whole 90% band after 2000.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_calibration.jpg"
+              data-full="assets/projects/leo_calibration.png"
+              alt="Catalogued LEO stocks from 1957 to 2025 against the model before and after fitting, with 2011-2025 held out: before fitting the debris band sits far above the catalogue after 2000, while the fitted band follows it closely. A bar chart shows that the data fix the drag inputs and the density's solar response but leave fragments per breakup, the explosion rate, disposal, avoidance and lifetime almost unconstrained.">
           </div>
         </article>
 
@@ -1953,7 +1958,7 @@
               <h3>leo-capacity-uq</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
             </div>
             <p>Source-sink model of the LEO debris environment driven by the public catalogue, with a Sobol' sensitivity
-              study of 50-to-200-year projections and a hindcast from 1957. 140 tests.</p>
+              study of 50-to-200-year projections, fitted to the catalogue history by MCMC. 187 tests.</p>
             <div class="tags"><span class="tag plain">space debris</span><span class="tag plain">Sobol'</span><span
                 class="tag plain">space sustainability</span></div>
           </a>

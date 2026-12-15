@@ -1590,12 +1590,15 @@
               GEO tracklet the posterior range spread stays at the prior's 144–149 km from 30 s to 10 minutes, while
               the data alone would give 1,900 km even at 10 minutes. Two of the four starting hypotheses were refuted.
               Equinoctial elements were expected to become Gaussian soonest and are the slowest: their least-squares
-              ellipsoid holds none of the GEO 10-minute posterior. Two tracklets hours apart gave one mode, not one
-              per revolution number. Least squares does undercover on short arcs: its 95% region contains the truth
-              36–77% of the time on the shortest arcs.
+              ellipsoid holds at most 1% of the GEO 10-minute posterior. Two tracklets hours apart gave one mode, not one
+              per revolution number; a second appeared only with 30-second arcs, 5″ noise and a loose prior, and held
+              about 1% of the mass. Least squares does undercover on short arcs: its 95% region contains the truth
+              36–77% of the time on the shortest arcs. The admissible-region mixture covers 95% once each component
+              lets its angles and angular rates co-vary with range and range rate; without that term, as in DeMars and Jah's
+              construction, it covered 0–4% on LEO.
               Started across the first tracklet's posterior, random-walk and ensemble samplers get stuck away from the true
               revolution number in most runs on three of the two-tracklet cases; parallel tempering recovers two of
-              those three.
+              those three. Where two modes really exist, none of the three samplers weights them correctly.
               <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">Code and
                 write-up →</a></p>
           </div>
@@ -1605,7 +1608,7 @@
               alt="Reference posteriors of range and range rate for LEO, GTO and GEO objects at five tracklet lengths: the LEO posterior shrinks to a small ellipse around the truth by 80 seconds, the GTO one narrows to a thin diagonal band by 10 minutes, and the GEO one fills the same rectangle set by the class prior at every length.">
             <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
               data-full="assets/projects/shortarc_coverage.png"
-              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers 95 percent for GTO and GEO but almost never for LEO.">
+              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent at every class and length.">
           </div>
         </article>
 

@@ -1419,14 +1419,18 @@
                 analysis</span><span class="tag">Monte Carlo</span><span class="tag">Floquet / LQ control</span><span class="tag">Kalman filter in the loop</span></div>
             <p class="outcome"><b>Outcome:</b> the standard rule's annual cost matches Davis et al. (2017) within 7 to
               11% when their navigation errors are read as vector lengths, and within a factor of two when read per
-              axis; the write-up reports both. Given the same information, it costs 11 to 19% more than a tuned
+              axis; the write-up reports both. Given the same information, it costs 12 to 19% more than a tuned
               linear-quadratic controller. Linear covariance analysis predicts the mean annual ΔV within 1% up to three
               times the low navigation error, but at the medium level the 99th percentile is 29% higher than
               predicted, and along the orbit the departure appears only at perilune. With the filter in the loop, its
               errors match its covariance over 200 runs, and the velocity error at each burn is set by the
               desaturation after the data cutoff, not by the tracking: continuous tracking costs the same as three
-              passes per revolution, while moving that desaturation before the last pass saves 7%. Injected error
-              predicts the filter's cost within 4%.
+              passes per revolution, while moving that desaturation before the last pass saves 5%. Injected error
+              predicts the filter's cost within 4%. On the Gateway baseline the desaturation impulses, not navigation,
+              set the cost: 83% of it in a budget by source that the linear analysis and Monte Carlo agree on to 1%,
+              and a total Sobol index of 0.96 when every error level is varied over the published ranges. That
+              Monte Carlo check also caught desaturations timed on the wrong clock, which had made the Gateway
+              costs 6% too low.
               <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">Code and
                 write-up →</a></p>
           </div>
@@ -1436,7 +1440,7 @@
               alt="Annual stationkeeping ΔV of four controllers under three published error sets, 1000 trials each; the x-axis crossing results in Davis et al.'s own setup sit beside their published values at about 0.2 and 2 m/s per year, and the tuned linear-quadratic controller is the cheapest of the four in mean.">
             <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_filter.jpg"
               data-full="assets/projects/halokeeping_filter.png"
-              alt="Annual ΔV with an extended Kalman filter in the loop under three tracking schedules, against injected navigation error: the filter cases sit near 0.75 m/s per year whatever the tracking, the injected cases near 0.79, and moving the pre-burn desaturation before the last tracking pass lowers the cost to 0.70.">
+              alt="Annual ΔV with an extended Kalman filter in the loop under three tracking schedules, against injected navigation error: the filter cases sit near 0.80 m/s per year whatever the tracking, the injected cases near 0.83 to 0.84, and moving the pre-burn desaturation before the last tracking pass lowers the cost to 0.76.">
           </div>
         </article>
 

@@ -1167,6 +1167,7 @@
               <p class="evidence"><a href="#proj-jahsat">EKF/UKF orbit determination</a> · <a
                   href="#proj-terrasarx">TerraSAR-X orbit control</a> · <a href="#proj-halo">lunar halo orbits &amp;
                   Mars transfers</a> · <a href="#proj-halokeeping">NRHO stationkeeping</a> · <a
+                  href="#proj-picard">Picard-Chebyshev propagation</a> · <a
                   href="#proj-leo">LEO debris forecasts</a> · <a href="#software">SGP4 &amp; propagators</a> ·
                 <a href="#courses">celestial mechanics</a></p>
             </div>
@@ -1441,6 +1442,49 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_filter.jpg"
               data-full="assets/projects/halokeeping_filter.png"
               alt="Annual ΔV with an extended Kalman filter in the loop under three tracking schedules, against injected navigation error: the filter cases sit near 0.80 m/s per year whatever the tracking, the injected cases near 0.83 to 0.84, and moving the pre-burn desaturation before the last tracking pass lowers the cost to 0.76.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-picard">
+          <div>
+            <p class="p-kicker">Astrodynamics · numerical propagation</p>
+            <h3>Propagating the Gateway's orbit for months: when Picard-Chebyshev iteration pays off, and whether the integrator matters</h3>
+            <p>A Julia package that propagates the 9:2 near-rectilinear halo orbit and its state transition matrix with
+              three integrators: Picard-Chebyshev iteration (MCPI) written from the Bai and Junkins papers, a
+              Gauss-Legendre symplectic method stepping in Sundman time through a Poincaré transformation, and Vern9.
+              All are checked against a double-double (about 32-digit) Vern9 reference. MCPI is tried with segments
+              uniform in time, segments spaced in Sundman time, and the equations rewritten in Sundman time, with three
+              exponents in dt = r<sup>α</sup> ds. About 820 configurations run ten revolutions on an arc displaced by
+              navigation error, the best ones run thirty revolutions on the orbit itself, and the integrator error is
+              measured against the navigation uncertainty of published NASA Gateway studies.</p>
+            <div class="tags"><span class="tag">Picard-Chebyshev (MCPI)</span><span class="tag">Symplectic
+                integration</span><span class="tag">Sundman regularization</span><span class="tag">State transition
+                matrix</span></div>
+            <p class="outcome"><b>Outcome:</b> MCPI keeps up only in Sundman time. With segments uniform in time it
+              needs 7.3 times as many evaluations, because the Picard iteration has to converge through perilune. With
+              dt = r<sup>1.5</sup> ds it is the cheapest of the three at 10<sup>−9</sup> STM error per revolution
+              (1,687 evaluations per revolution against 1,879 for Vern9), and Gauss-Legendre with the same exponent
+              is cheapest at 2×10<sup>−12</sup>. MCPI's evaluations also fall into 12 to 58 times fewer sequential
+              steps than Vern9's, an advantage on parallel hardware that the study does not measure. Reusing the previous revolution as
+              the starting guess halves MCPI's cost on the periodic orbit but saves only 5% on the displaced arc, so a
+              test on the periodic orbit alone would have overstated it twofold. Over thirty revolutions (197 days)
+              round-off, amplified 2.19 times per revolution by the orbit's instability, sets the error of every
+              method: settings matched to 2×10<sup>−12</sup> per revolution go from about 10<sup>−9</sup> km after one
+              revolution to 3 to 73 km, and the symplectic method does no better (9.7 km). At those settings the
+              integrator error stays below 2×10<sup>−6</sup> standard deviations of the propagated navigation
+              uncertainty for twenty revolutions, so for covariance propagation it does not matter. The
+              symplectic defect of the matrix is smaller than its actual error in all 247 runs of the main sweep and
+              is no check of its accuracy.
+              <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">Code and
+                write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/picard_work_precision.jpg"
+              data-full="assets/projects/picard_work_precision.png"
+              alt="Relative error of the one-revolution state transition matrix against evaluations per revolution for Vern9, two Gauss-Legendre methods and three MCPI segmentations: MCPI in Sundman time lies close to Vern9 and Gauss-Legendre, MCPI with uniform segments sits about seven times further right, and a second panel shows the symplectic defect of each matrix below its error.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/picard_long_arc.jpg"
+              data-full="assets/projects/picard_long_arc.png"
+              alt="Thirty revolutions on the 9:2 NRHO: position and matrix errors of every method grow in parallel straight lines on a log scale, close to a round-off floor that reaches 2 km at revolution 30; the symplectic defect falls to about 10^-16; and the integrator error in units of the propagated navigation uncertainty stays near 10^-7 until revolution 20, then rises to between 0.002 and 26 by revolution 30.">
           </div>
         </article>
 
@@ -1958,6 +2002,17 @@
               analysis, checked against published NASA studies. 355 tests.</p>
             <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">stationkeeping</span><span
                 class="tag plain">covariance analysis</span></div>
+          </a>
+          <a class="repo reveal" href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank"
+            rel="noopener noreferrer">
+            <div class="repo-top">
+              <h3>PicardChebyshevNRHO.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
+            </div>
+            <p>Picard-Chebyshev iteration, a Gauss-Legendre symplectic method in Sundman time and Vern9 on the 9:2 NRHO:
+              state and STM accuracy, symplectic defect and cost over many revolutions, checked against a
+              double-double reference and published navigation uncertainty. 190 tests.</p>
+            <div class="tags"><span class="tag plain">MCPI</span><span class="tag plain">symplectic
+                integration</span><span class="tag plain">NRHO</span></div>
           </a>
           <a class="repo reveal" href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank"
             rel="noopener noreferrer">

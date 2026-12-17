@@ -1166,7 +1166,7 @@
                 theory, propagation, maneuver planning and maneuver detection.</p>
               <p class="evidence"><a href="#proj-jahsat">EKF/UKF orbit determination</a> · <a
                   href="#proj-terrasarx">TerraSAR-X orbit control</a> · <a href="#proj-halo">lunar halo orbits &amp;
-                  Mars transfers</a> · <a href="#proj-halokeeping">NRHO stationkeeping</a> · <a
+                  Mars transfers</a> · <a href="#proj-halokeeping">NRHO stationkeeping &amp; burn placement</a> · <a
                   href="#proj-picard">Picard-Chebyshev propagation</a> · <a href="#proj-mars">aerobraking corridor
                   control</a> · <a href="#proj-leo">LEO debris forecasts</a> · <a href="#software">SGP4 &amp; propagators</a> ·
                 <a href="#courses">celestial mechanics</a></p>
@@ -1409,15 +1409,17 @@
             <p class="p-kicker">Astrodynamics · cislunar stationkeeping under uncertainty</p>
             <h3>Keeping a spacecraft on the Gateway's orbit: what it costs, what navigation sets it, and when the linear analysis breaks</h3>
             <p>The third piece of the NRHO work, as its own Julia package. A spacecraft on the 9:2 near-rectilinear
-              halo orbit needs a small burn every revolution to stay on it. The package simulates a year of
+              halo orbit needs a small burn about once a revolution to stay on it. The package simulates a year of
               stationkeeping with navigation errors, burn execution errors and solar radiation pressure, and compares
               the standard x-axis crossing rule with a Floquet-mode controller and a tuned linear-quadratic one. Each
               case is run as a 1000-trial Monte Carlo and as a linear covariance analysis, and the two are checked
               against each other. Navigation is either an error injected at each burn, as in the published studies, or
-              an extended Kalman filter in the loop, processing simulated Deep Space Network range and Doppler. The reference orbit is checked against JPL's periodic-orbit catalogue, and the
+              an extended Kalman filter in the loop, processing simulated Deep Space Network range and Doppler. Burns
+              can go anywhere along the orbit, every one to three revolutions, with tracking and the data cutoff tied
+              to the burn. The reference orbit is checked against JPL's periodic-orbit catalogue, and the
               error models come from published NASA Gateway studies.</p>
             <div class="tags"><span class="tag">NRHO stationkeeping</span><span class="tag">Linear covariance
-                analysis</span><span class="tag">Monte Carlo</span><span class="tag">Floquet / LQ control</span><span class="tag">Kalman filter in the loop</span></div>
+                analysis</span><span class="tag">Monte Carlo</span><span class="tag">Floquet / LQ control</span><span class="tag">Kalman filter in the loop</span><span class="tag">Maneuver placement</span></div>
             <p class="outcome"><b>Outcome:</b> the standard rule's annual cost matches Davis et al. (2017) within 7 to
               11% when their navigation errors are read as vector lengths, and within a factor of two when read per
               axis; the write-up reports both. Given the same information, it costs 12 to 19% more than a tuned
@@ -1431,7 +1433,14 @@
               set the cost: 83% of it in a budget by source that the linear analysis and Monte Carlo agree on to 1%,
               and a total Sobol index of 0.96 when every error level is varied over the published ranges. That
               Monte Carlo check also caught desaturations timed on the wrong clock, which had made the Gateway
-              costs 6% too low.
+              costs 6% too low. On where to burn, Davis et al. (2022) already found the cheapest burn about a day
+              after perilune and saw a 24-hour data cutoff spoil it; the package reproduces both with the simpler
+              rule (158°, 9% cheaper than apolune with injected error) and adds two things. Burning every second or
+              third revolution costs 7 to 15% or 56 to 70% more. And with the filter in the loop the 158° burn costs
+              1.66 times apolune, because the cutoff falls before the desaturations at perilune: injecting the
+              filter's own covariance at each phase reproduces the jump and holding its apolune covariance removes it,
+              so what moves the best place is the filter's knowledge at the burn, not the location. A 4-hour cutoff makes 158°
+              cheapest again.
               <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">Code and
                 write-up →</a></p>
           </div>
@@ -1442,6 +1451,9 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_filter.jpg"
               data-full="assets/projects/halokeeping_filter.png"
               alt="Annual ΔV with an extended Kalman filter in the loop under three tracking schedules, against injected navigation error: the filter cases sit near 0.80 m/s per year whatever the tracking, the injected cases near 0.83 to 0.84, and moving the pre-burn desaturation before the last tracking pass lowers the cost to 0.76.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_placement.jpg"
+              data-full="assets/projects/halokeeping_placement.png"
+              alt="Annual ΔV against where along the orbit the burn is made, Gateway errors, 1000 trials per point: with injected error the cost is lowest about a day after perilune, near 0.76 m/s per year at 158°; with the Kalman filter and a 24-hour data cutoff the burns at 140° and 158° jump to about 1.3, and injecting the filter's own covariance at each phase reproduces the jump while its apolune covariance does not.">
           </div>
         </article>
 
@@ -2014,7 +2026,7 @@
             </div>
             <p>Stationkeeping on the 9:2 NRHO under navigation, execution and SRP errors: x-axis crossing, Floquet and
               LQ control, a Kalman filter in the loop on simulated DSN tracking, Monte Carlo against linear covariance
-              analysis, checked against published NASA studies. 355 tests.</p>
+              analysis, where and how often to burn, checked against published NASA studies. 551 tests.</p>
             <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">stationkeeping</span><span
                 class="tag plain">covariance analysis</span></div>
           </a>

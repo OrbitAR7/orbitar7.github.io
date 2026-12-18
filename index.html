@@ -1168,7 +1168,8 @@
                   href="#proj-terrasarx">TerraSAR-X orbit control</a> · <a href="#proj-halo">lunar halo orbits &amp;
                   Mars transfers</a> · <a href="#proj-halokeeping">NRHO stationkeeping &amp; burn placement</a> · <a
                   href="#proj-picard">Picard-Chebyshev propagation</a> · <a href="#proj-mars">aerobraking corridor
-                  control</a> · <a href="#proj-leo">LEO debris forecasts</a> · <a href="#software">SGP4 &amp; propagators</a> ·
+                  control</a> · <a href="#proj-leo">LEO debris forecasts</a> · <a href="#proj-conjunction">collision
+                  probability</a> · <a href="#software">SGP4 &amp; propagators</a> ·
                 <a href="#courses">celestial mechanics</a></p>
             </div>
             <div class="interest">
@@ -1600,6 +1601,40 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/leo_calibration.jpg"
               data-full="assets/projects/leo_calibration.png"
               alt="Catalogued LEO stocks from 1957 to 2025 against the model before and after fitting, with 2011-2025 held out: before fitting the debris band sits far above the catalogue after 2000, while the fitted band follows it closely. A bar chart shows that the data fix the drag inputs and the density's solar response but leave fragments per breakup, the explosion rate, disposal, avoidance and lifetime almost unconstrained.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-conjunction">
+          <div>
+            <p class="p-kicker">Conjunction assessment · collision probability</p>
+            <h3>Which collision-probability formulas hold up, and where do they break?</h3>
+            <p>A Julia benchmark of the short-encounter collision probability, the quantity used in conjunction
+              assessment: the chance that two objects pass within their combined radius, given a Gaussian uncertainty in
+              the encounter plane. Foster and Estes' polar grid, Chan's equal-area series, Alfano's error-function series
+              and Serra et al.'s exact series are implemented from their published descriptions and checked against two
+              independent references, an exact chord integral and a two-dimensional adaptive cubature. The test set is
+              the fourteen published cases of Serra et al. (2016) plus a grid over aspect ratio, object size and miss
+              distance. The maximum probability over covariance scale shows dilution. A browser demo runs a port of
+              every method and is tested against the package before each deploy.</p>
+            <div class="tags"><span class="tag">Collision probability</span><span class="tag">Conjunction
+                assessment</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
+                TypeScript</span></div>
+            <p class="outcome"><b>Outcome:</b> the two references agree to about 1e-14 and give the reference values
+              NASA published for Chan's twelve cases to four digits. Foster's and Chan's published values are
+              reproduced exactly; Alfano's are not. Read from his 2007 summary, his method is about 0.5% low, an open
+              question until the 2005 paper is checked. Inside the domains their authors state, Foster's method stays
+              within 1% and Chan's within 1.1%; outside them Foster is off by up to 28% and Chan by up to a factor of 29.
+              On a very thin covariance (Alfano's case 5), a standard adaptive cubature reports convergence at half the
+              true value, and Serra's exact series needs 38.6 million terms and is limited by rounding, 0.05% off in
+              double precision. 490 tests.
+              <a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a>
+              · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and
+                write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab.jpg"
+              data-full="assets/projects/conjunction_lab.jpg"
+              alt="The ConjunctionLab browser demo: sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; the encounter plane with the hard body and the 1, 2 and 3σ ellipses; bars showing each published method's error against the reference, from 9 × 10⁻¹⁶ for Serra's series to about 0.5% for Chan's and Alfano's; and the probability against covariance scale, rising to a maximum and falling in the dilution region.">
           </div>
         </article>
 
@@ -2051,6 +2086,16 @@
               study of 50-to-200-year projections, fitted to the catalogue history by MCMC. 193 tests.</p>
             <div class="tags"><span class="tag plain">space debris</span><span class="tag plain">Sobol'</span><span
                 class="tag plain">space sustainability</span></div>
+          </a>
+          <a class="repo reveal" href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank"
+            rel="noopener noreferrer">
+            <div class="repo-top">
+              <h3>ConjunctionLab.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
+            </div>
+            <p>Short-encounter collision probability: Foster, Chan, Alfano and Serra et al. against two independent
+              references and the published test cases, with a browser demo. 490 tests.</p>
+            <div class="tags"><span class="tag plain">conjunction assessment</span><span class="tag plain">collision
+                probability</span><span class="tag plain">dilution</span></div>
           </a>
           <a class="repo reveal" href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank"
             rel="noopener noreferrer">

@@ -606,20 +606,159 @@
       border-color: var(--accent);
     }
 
-    /* Compact cards: the script adds .compact, so without it every card shows in full */
-    .compact .project {
-      padding: 36px 0;
+    /* Tiles: the script adds .compact, so without it every card shows in full */
+    .compact .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
     }
 
-    .compact .project:not(.open) h3 + p:not(.lede),
-    .compact .project:not(.open) .lede + p,
-    .compact .project:not(.open) .outcome:not(.keep),
-    .compact .project:not(.open) .p-media img:not(:first-child) {
+    .compact .project-grid.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .compact .project-grid .project {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .compact .project-grid .project > div:first-child {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 16px 20px 20px;
+    }
+
+    .compact .project-grid .p-media,
+    .compact .project-grid .project:nth-of-type(even) .p-media {
+      order: -1;
+      display: block;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compact .project-grid .p-media img:first-child {
+      display: block;
+      width: 100%;
+      height: 170px;
+      max-height: none;
+      object-fit: contain;
+      border: 0;
+      border-radius: 0;
+      padding: 8px;
+    }
+
+    .compact .project-grid.two .p-media img:first-child {
+      height: 250px;
+    }
+
+    .compact .project-grid h3 + p:not(.lede),
+    .compact .project-grid .lede + p,
+    .compact .project-grid .outcome:not(.keep),
+    .compact .project-grid .p-media img:not(:first-child) {
       display: none;
     }
 
-    .compact .project:not(.open) .p-media img:first-child {
-      max-height: 320px;
+    .compact .project-grid .p-kicker {
+      font-size: 0.7rem;
+      margin-bottom: 6px;
+    }
+
+    .compact .project-grid h3 {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .compact .project-grid .project p.lede,
+    .compact .project-grid .project p.outcome {
+      font-size: 0.9rem;
+      margin: 0 0 12px;
+    }
+
+    .compact .project-grid .outcome {
+      border-left: 0;
+      padding: 0;
+      color: var(--ink-2);
+    }
+
+    .compact .project-grid .tags {
+      order: 1;
+      margin-bottom: 4px;
+    }
+
+    .compact .project-grid .tag {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+    }
+
+    .compact .project-grid .tag:nth-child(n+4) {
+      display: none;
+    }
+
+    .compact .project-grid .p-links {
+      order: 2;
+      margin: auto 0 0;
+      padding-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .compact .project-grid .project:target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* Details overlay: the full card */
+    .p-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(11, 18, 32, 0.6);
+      display: none;
+      overflow-y: auto;
+      padding: 48px 20px;
+    }
+
+    .p-modal.open {
+      display: block;
+    }
+
+    .p-modal-panel {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 44px 40px 8px;
+    }
+
+    .p-modal-panel .project {
+      border-top: 0;
+      padding-top: 0;
+      align-items: start;
+    }
+
+    .p-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 1.6rem;
+      line-height: 1;
+      background: none;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .p-modal-close:hover {
+      color: var(--ink);
     }
 
     .group-head {
@@ -1062,6 +1201,10 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 1000px) {
+      .compact .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .course-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1145,6 +1288,24 @@
     @media (max-width: 600px) {
       .wrap {
         padding: 0 16px;
+      }
+
+      .compact .project-grid,
+      .compact .project-grid.two {
+        grid-template-columns: 1fr;
+      }
+
+      .compact .project-grid .p-media img:first-child,
+      .compact .project-grid.two .p-media img:first-child {
+        height: 150px;
+      }
+
+      .p-modal {
+        padding: 16px 10px;
+      }
+
+      .p-modal-panel {
+        padding: 40px 18px 4px;
       }
 
       .course-grid,
@@ -1383,6 +1544,7 @@
 
         <h4 class="group-head" id="demos">Interactive demos</h4>
 
+        <div class="project-grid two">
         <article class="project reveal" id="proj-cislunar-explain">
           <div>
             <p class="p-kicker">Astrodynamics · interactive explainer</p>
@@ -1439,9 +1601,11 @@
               alt="GNSS Explain: the four constellations' orbits around the Earth, the guided briefing on the left, and a simulated phone on the right showing a 3D fix in Riyadh from 35 satellites at PDOP 0.9.">
           </div>
         </article>
+        </div>
 
         <h4 class="group-head" id="cislunar">Cislunar orbits and navigation</h4>
 
+        <div class="project-grid">
         <article class="project reveal" id="proj-halokeeping">
           <div>
             <p class="p-kicker">Astrodynamics · cislunar stationkeeping under uncertainty</p>
@@ -1495,12 +1659,43 @@
           </div>
         </article>
 
+        <article class="project reveal" id="proj-lunar">
+          <div>
+            <p class="p-kicker">Navigation · lunar frames &amp; constellations</p>
+            <h3>A navigation constellation for the Moon: frames, frozen orbits and coverage</h3>
+            <p class="lede">Twelve satellites in south-pole frozen orbits give a median PDOP of 2.2 at the pole; 24 in circular orbits cover the whole Moon but are weaker at the poles.</p>
+            <p>A Python simulation of the layers under lunar navigation, starting from the lunar reference frames. It
+              realizes the Moon's Mean Earth and Principal Axis frames, propagates navigation satellites in a
+              degree-3 lunar gravity field with Earth and Sun perturbations, and computes visibility, dilution of
+              precision and single-point position fixes for users anywhere on the surface. The frames and orbits are
+              checked against NAIF SPICE with the DE440 kernels. It models geometry, not signals; the
+              lunar-odts follow-up adds clocks and orbit determination.</p>
+            <div class="tags"><span class="tag">Lunar reference frames</span><span class="tag">Frozen orbits</span><span
+                class="tag">DOP</span><span class="tag">SPICE · DE440</span></div>
+            <p class="outcome"><b>Outcome:</b> the PA-to-ME rotation matches SPICE to 10⁻¹⁹ and gives the 875 m
+              surface offset NAIF quotes. The frozen-orbit design only freezes when inclination is measured from the
+              Earth–Moon orbit plane rather than the lunar equator: over 90 days the argument of periapsis drifts
+              −0.026°/day instead of +0.133°/day. Over 28 days, 12 satellites in south-pole frozen orbits give a median
+              PDOP of 2.2 at the pole and no service at the north pole, while 24 in circular orbits cover the whole
+              Moon (PDOP ≤ 6 for 99.5% of users and times) but are weaker at the poles. 40 tests.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/lunar_south_pole.jpg"
+              data-full="assets/projects/lunar_south_pole.png"
+              alt="User at the lunar south pole over three days: the 12-satellite frozen-orbit constellation keeps 9 to 11 satellites in view and PDOP near 2; the 24-satellite circular one keeps 5 to 8 in view with PDOP spikes up to 20.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/lunar_frozen_orbit.jpg"
+              data-full="assets/projects/lunar_frozen_orbit.png"
+              alt="A 24-hour frozen orbit propagated for 90 days: with inclination measured from the Earth–Moon orbit plane, eccentricity, inclination and argument of periapsis stay bounded; measured from the lunar equator, inclination climbs from 55 to 62 degrees.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-odts">
           <div>
             <p class="p-kicker">Navigation · lunar orbit determination &amp; timing</p>
             <h3>What limits a lunar navigation signal: the orbit, the clock or the reference frame?</h3>
             <p class="lede">With Earth tracking alone the orbit sets the error (3.0 m at the 95th percentile, mostly along-track at perilune); with GPS only, the chip-scale atomic clock does.</p>
-            <p>A follow-up to the constellation study above. For six navigation satellites in lunar frozen orbits, a
+            <p>A follow-up to the lunar constellation study. For six navigation satellites in lunar frozen orbits, a
               covariance analysis of orbit determination and time synchronisation with high-degree lunar gravity
               (GRGM1200A), SPICE frames, lunar time scales and four clock classes, under four tracking options: Earth
               ground stations, GPS received at lunar distance, inter-satellite links and a south-polar station. A
@@ -1572,37 +1767,6 @@
           </div>
         </article>
 
-        <article class="project reveal" id="proj-lunar">
-          <div>
-            <p class="p-kicker">Navigation · lunar frames &amp; constellations</p>
-            <h3>A navigation constellation for the Moon: frames, frozen orbits and coverage</h3>
-            <p class="lede">Twelve satellites in south-pole frozen orbits give a median PDOP of 2.2 at the pole; 24 in circular orbits cover the whole Moon but are weaker at the poles.</p>
-            <p>A Python simulation of the layers under lunar navigation, starting from the lunar reference frames. It
-              realizes the Moon's Mean Earth and Principal Axis frames, propagates navigation satellites in a
-              degree-3 lunar gravity field with Earth and Sun perturbations, and computes visibility, dilution of
-              precision and single-point position fixes for users anywhere on the surface. The frames and orbits are
-              checked against NAIF SPICE with the DE440 kernels. It models geometry, not signals; the
-              <a href="#proj-odts">follow-up below</a> adds clocks and orbit determination.</p>
-            <div class="tags"><span class="tag">Lunar reference frames</span><span class="tag">Frozen orbits</span><span
-                class="tag">DOP</span><span class="tag">SPICE · DE440</span></div>
-            <p class="outcome"><b>Outcome:</b> the PA-to-ME rotation matches SPICE to 10⁻¹⁹ and gives the 875 m
-              surface offset NAIF quotes. The frozen-orbit design only freezes when inclination is measured from the
-              Earth–Moon orbit plane rather than the lunar equator: over 90 days the argument of periapsis drifts
-              −0.026°/day instead of +0.133°/day. Over 28 days, 12 satellites in south-pole frozen orbits give a median
-              PDOP of 2.2 at the pole and no service at the north pole, while 24 in circular orbits cover the whole
-              Moon (PDOP ≤ 6 for 99.5% of users and times) but are weaker at the poles. 40 tests.</p>
-            <p class="p-links"><a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">Code →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/lunar_south_pole.jpg"
-              data-full="assets/projects/lunar_south_pole.png"
-              alt="User at the lunar south pole over three days: the 12-satellite frozen-orbit constellation keeps 9 to 11 satellites in view and PDOP near 2; the 24-satellite circular one keeps 5 to 8 in view with PDOP spikes up to 20.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/lunar_frozen_orbit.jpg"
-              data-full="assets/projects/lunar_frozen_orbit.png"
-              alt="A 24-hour frozen orbit propagated for 90 days: with inclination measured from the Earth–Moon orbit plane, eccentricity, inclination and argument of periapsis stay bounded; measured from the lunar equator, inclination climbs from 55 to 62 degrees.">
-          </div>
-        </article>
-
         <article class="project reveal" id="proj-halo">
           <div>
             <p class="p-kicker">Astrodynamics · cislunar &amp; interplanetary</p>
@@ -1632,41 +1796,11 @@
               alt="Earth–Mars launch energy for the 2020 and 2026 opportunities; the three 2020 missions sit in the low-energy valley.">
           </div>
         </article>
+        </div>
 
         <h4 class="group-head" id="estimation">Estimation and uncertainty</h4>
 
-        <article class="project reveal" id="proj-liouville">
-          <div>
-            <p class="p-kicker">Estimation · uncertainty propagation · cislunar</p>
-            <h3>Why refitting a Gaussian only ever adds uncertainty, and when it matters</h3>
-            <p class="lede">On the NRHO the non-Gaussianity peaks at perilune (7.2 nats) and is almost all gone by apolune, so a refit at perilune locks the error in while one at apolune costs 0.036 nats.</p>
-            <p>A follow-up to the NRHO result above, as its own Julia package. On orbital flows that preserve phase
-              volume (Kepler, J2 and the Earth–Moon three-body problem), the entropy of the propagated uncertainty is
-              conserved. So its non-Gaussianity equals the growth of its covariance volume, and a filter that refits a
-              Gaussian can only gain volume, never give it back. The package derives and tests a leading-order
-              predictor of that non-Gaussianity from second-order state transition tensors. It also measures how much of the NRHO's
-              perilune non-Gaussianity undoes itself, and tests split-and-merge rules for Gaussian mixtures against
-              the exact posterior.</p>
-            <div class="tags"><span class="tag">Liouville / entropy</span><span class="tag">State transition
-                tensors</span><span class="tag">Gaussian mixtures</span><span class="tag">NRHO</span></div>
-            <p class="outcome"><b>Outcome:</b> for a 10 km, 10 cm/s prior the non-Gaussianity at perilune is 7.2 nats,
-              and 99.9–100% of it is gone again by apolune. A single refit at perilune locks that in for good, while a
-              refit at apolune costs 0.036 nats over three revolutions; repeated perilune refits even put 17–34% of
-              the probability on trajectories that hit the Moon. The predictor is within 10% up to 0.1 nats. Beyond
-              that the exact value follows a closed-form bound that holds for quadratic maps. My hypothesis that
-              splitting in measurement space beats the standard entropy trigger was refuted, and the write-up says so.</p>
-            <p class="p-links"><a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_nrho_negentropy.jpg"
-              data-full="assets/projects/liouville_nrho_negentropy.png"
-              alt="Negentropy along three NRHO revolutions for five prior sizes: it spikes by four to eight orders of magnitude at every perilune and falls back by apolune; the irreversible part, dashed, grows slowly.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_refit_ratchet.jpg"
-              data-full="assets/projects/liouville_refit_ratchet.png"
-              alt="Covariance volume of a Gaussian refitted on a schedule against the exact volume: refits at apolune track the exact curve, while any refit at perilune locks in tens of nats.">
-          </div>
-        </article>
-
+        <div class="project-grid">
         <article class="project reveal" id="proj-mixture">
           <div>
             <p class="p-kicker">Estimation · uncertainty propagation</p>
@@ -1725,6 +1859,38 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/nrho_tracking.jpg"
               data-full="assets/projects/nrho_tracking.png"
               alt="100 tracking trials with a station outage across perilune: the EKF's NEES briefly exceeds the others at perilune; after tracking resumes the UKF is less accurate for a day.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-liouville">
+          <div>
+            <p class="p-kicker">Estimation · uncertainty propagation · cislunar</p>
+            <h3>Why refitting a Gaussian only ever adds uncertainty, and when it matters</h3>
+            <p class="lede">On the NRHO the non-Gaussianity peaks at perilune (7.2 nats) and is almost all gone by apolune, so a refit at perilune locks the error in while one at apolune costs 0.036 nats.</p>
+            <p>A follow-up to the NRHO EKF result, as its own Julia package. On orbital flows that preserve phase
+              volume (Kepler, J2 and the Earth–Moon three-body problem), the entropy of the propagated uncertainty is
+              conserved. So its non-Gaussianity equals the growth of its covariance volume, and a filter that refits a
+              Gaussian can only gain volume, never give it back. The package derives and tests a leading-order
+              predictor of that non-Gaussianity from second-order state transition tensors. It also measures how much of the NRHO's
+              perilune non-Gaussianity undoes itself, and tests split-and-merge rules for Gaussian mixtures against
+              the exact posterior.</p>
+            <div class="tags"><span class="tag">Liouville / entropy</span><span class="tag">State transition
+                tensors</span><span class="tag">Gaussian mixtures</span><span class="tag">NRHO</span></div>
+            <p class="outcome"><b>Outcome:</b> for a 10 km, 10 cm/s prior the non-Gaussianity at perilune is 7.2 nats,
+              and 99.9–100% of it is gone again by apolune. A single refit at perilune locks that in for good, while a
+              refit at apolune costs 0.036 nats over three revolutions; repeated perilune refits even put 17–34% of
+              the probability on trajectories that hit the Moon. The predictor is within 10% up to 0.1 nats. Beyond
+              that the exact value follows a closed-form bound that holds for quadratic maps. My hypothesis that
+              splitting in measurement space beats the standard entropy trigger was refuted, and the write-up says so.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_nrho_negentropy.jpg"
+              data-full="assets/projects/liouville_nrho_negentropy.png"
+              alt="Negentropy along three NRHO revolutions for five prior sizes: it spikes by four to eight orders of magnitude at every perilune and falls back by apolune; the irreversible part, dashed, grows slowly.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_refit_ratchet.jpg"
+              data-full="assets/projects/liouville_refit_ratchet.png"
+              alt="Covariance volume of a Gaussian refitted on a schedule against the exact volume: refits at apolune track the exact curve, while any refit at perilune locks in tens of nats.">
           </div>
         </article>
 
@@ -1802,9 +1968,11 @@
               alt="Heat-rate corridor control over 120-pass aerobraking campaigns, 300 per point: the share of passes above the corridor against the orbit-to-orbit density correlation falls from about 24% to 14% for the pass-to-pass filter while open loop stays near 30% and the oracle near 8 to 9%, with persistence above open loop at zero correlation; maneuver ΔV per campaign for each controller; and, at correlation 0.8, exceedances against apoapsis reduction as the corridor target moves from 10% to 70%.">
           </div>
         </article>
+        </div>
 
         <h4 class="group-head" id="sda">Space domain awareness</h4>
 
+        <div class="project-grid">
         <article class="project reveal" id="proj-leo">
           <div>
             <p class="p-kicker">Space sustainability · debris environment &amp; uncertainty</p>
@@ -1914,9 +2082,11 @@
               alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent at every class and length.">
           </div>
         </article>
+        </div>
 
         <h3 class="sub-head" id="graduate">Graduate projects <span>UT Austin</span></h3>
 
+        <div class="project-grid">
         <article class="project reveal" id="proj-jahsat">
           <div>
             <p class="p-kicker">Orbit determination</p>
@@ -2044,6 +2214,8 @@
               alt="Training curves">
           </div>
         </article>
+        </div>
+
       </div>
     </section>
 
@@ -2676,25 +2848,51 @@
     }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
 
-    // Project cards open compact; "Details" shows the write-up and the other figures
-    document.getElementById('projects').classList.add('compact');
-    document.querySelectorAll('#projects .project').forEach(card => {
+    // Project cards show as tiles; "Details" opens the full card in an overlay
+    const projects = document.getElementById('projects');
+    projects.classList.add('compact');
+    const modal = document.createElement('div');
+    modal.className = 'p-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = '<div class="p-modal-panel"><button type="button" class="p-modal-close" aria-label="Close">&times;</button><div class="p-modal-body"></div></div>';
+    document.body.appendChild(modal);
+    const modalBody = modal.querySelector('.p-modal-body');
+    const modalClose = modal.querySelector('.p-modal-close');
+    let opener = null;
+    function openCard(card, btn) {
+      const full = card.cloneNode(true);
+      full.removeAttribute('id');
+      full.classList.remove('reveal');
+      full.querySelectorAll('.more').forEach(b => b.remove());
+      modalBody.replaceChildren(full);
+      modal.setAttribute('aria-label', card.querySelector('h3').textContent);
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      opener = btn;
+      modalClose.focus();
+    }
+    function closeCard() {
+      modal.classList.remove('open');
+      modalBody.replaceChildren();
+      document.body.style.overflow = '';
+      if (opener) opener.focus();
+    }
+    modalClose.addEventListener('click', closeCard);
+    modal.addEventListener('click', e => { if (e.target === modal) closeCard(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open') && !document.getElementById('lightbox').classList.contains('open')) closeCard();
+    });
+    projects.querySelectorAll('.project').forEach(card => {
       const text = card.firstElementChild;
       let row = text.querySelector('.p-links');
       if (!row) { row = document.createElement('p'); row.className = 'p-links'; text.appendChild(row); }
-      const more = card.querySelectorAll('.p-media img').length - 1;
-      const label = 'Details' + (more > 0 ? ` · ${more} more figure${more > 1 ? 's' : ''}` : '');
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'more';
-      btn.textContent = label;
-      btn.setAttribute('aria-expanded', 'false');
-      btn.addEventListener('click', () => {
-        const open = card.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open);
-        btn.textContent = open ? 'Hide details' : label;
-        if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
-      });
+      btn.textContent = 'Details';
+      btn.addEventListener('click', () => openCard(card, btn));
       row.appendChild(btn);
     });
 

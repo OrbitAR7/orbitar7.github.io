@@ -305,13 +305,18 @@
       border-bottom: 1px solid var(--line);
     }
 
-    /* Section tints: each section has its own near-white colour; cards stay white */
-    #about { --tint: #FFFBEB; --tint-mark: #FCD34D; }
-    #experience { --tint: #F0FDF4; --tint-mark: #86EFAC; }
-    #projects { --tint: #EFF6FF; --tint-mark: #93C5FD; }
-    #software { --tint: #F5F3FF; --tint-mark: #C4B5FD; }
-    #courses { --tint: #FFF7ED; --tint-mark: #FDBA74; }
-    #outside { --tint: #F0FDFA; --tint-mark: #5EEAD4; }
+    /* Sections alternate white and pale blue; cards stay white */
+    #about,
+    #projects,
+    #courses {
+      background: #fff;
+    }
+
+    #experience,
+    #software,
+    #outside {
+      background: #EFF6FF;
+    }
 
     #about,
     #experience,
@@ -319,7 +324,6 @@
     #software,
     #courses,
     #outside {
-      background: var(--tint);
       border-top: 1px solid rgba(15, 23, 42, 0.06);
       border-bottom: 0;
     }
@@ -330,7 +334,7 @@
       width: 18px;
       height: 3px;
       border-radius: 2px;
-      background: var(--tint-mark, var(--accent));
+      background: #93C5FD;
       vertical-align: middle;
       margin: -2px 8px 0 0;
     }

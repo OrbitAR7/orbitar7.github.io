@@ -912,6 +912,52 @@
     }
 
     /* ---------- Courses ---------- */
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 32px;
+    }
+
+    .course-col h3 {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .course-col h3 span {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .course-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .course-col li {
+      font-size: 0.92rem;
+      color: var(--ink-2);
+      padding: 6px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .course-col li span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .course-toggle {
+      margin: 28px 0 0;
+    }
+
+    #course-details .sub-head:first-child {
+      margin-top: 36px;
+    }
+
     .course-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1188,6 +1234,10 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 1000px) {
+      .course-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .compact .project-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1293,6 +1343,10 @@
       }
 
       .repo-list {
+        grid-template-columns: 1fr;
+      }
+
+      .course-list {
         grid-template-columns: 1fr;
       }
 
@@ -2272,7 +2326,47 @@
           </div>
         </div>
 
-        <h3 class="sub-head sub-head-first" id="courses-astro">Astrodynamics &amp; orbit design</h3>
+        <div class="course-list reveal">
+        <div class="course-col">
+          <h3>Astrodynamics &amp; orbit design</h3>
+          <ul>
+            <li>Celestial Mechanics I <span>ASE 388P.2</span></li>
+            <li>Optimal Control Theory <span>ASE 381P.3</span></li>
+            <li>LEO Satellites for Earth Observation <span>ASE 389</span></li>
+          </ul>
+        </div>
+        <div class="course-col">
+          <h3>Estimation, navigation &amp; control</h3>
+          <ul>
+            <li>Methods of Orbit Determination <span>ASE 389P.4</span></li>
+            <li>Stochastic Systems, Estimation &amp; Control <span>ME 384Q.7</span></li>
+            <li>Satellite Control Systems <span>ASE 389P.8</span></li>
+          </ul>
+        </div>
+        <div class="course-col">
+          <h3>Earth observation &amp; geodesy</h3>
+          <ul>
+            <li>Satellite Geodesy <span>ASE 389P.2</span></li>
+            <li>Radar Systems for Earth Observation <span>ASE 389</span></li>
+            <li>3D Remote Sensing: LiDAR <span>ASE 389</span></li>
+            <li>ML Applications in the Geosciences <span>GEO 398D</span></li>
+          </ul>
+        </div>
+        <div class="course-col">
+          <h3>Undergraduate projects <span>UW–Madison</span></h3>
+          <ul>
+            <li>Senior Design: Reusable Lunar Lander</li>
+            <li>Mechanical Vibrations</li>
+            <li>Experimental Mechanics</li>
+          </ul>
+        </div>
+        </div>
+
+        <p class="course-toggle"><button type="button" class="more" aria-expanded="true"
+            aria-controls="course-details" hidden>Hide coursework details</button></p>
+
+        <div id="course-details">
+        <h3 class="sub-head" id="courses-astro">Astrodynamics &amp; orbit design</h3>
         <div class="course-grid">
           <div class="course reveal">
             <div class="c-thumbs">
@@ -2513,6 +2607,7 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -2682,6 +2777,27 @@
       btn.addEventListener('click', () => openCard(card, btn));
       row.appendChild(btn);
     });
+
+    // Coursework: names by default, the cards behind a toggle (opened for links into them)
+    (function () {
+      const details = document.getElementById('course-details');
+      const btn = document.querySelector('.course-toggle button');
+      if (!details || !btn) return;
+      const set = open => {
+        details.hidden = !open;
+        btn.setAttribute('aria-expanded', open);
+        btn.textContent = open ? 'Hide coursework details' : 'Show coursework details';
+      };
+      const fromHash = () => {
+        const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (t && details.contains(t)) { set(true); t.scrollIntoView(); }
+      };
+      btn.hidden = false;
+      set(false);
+      btn.addEventListener('click', () => set(details.hidden));
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
 
     // Lightbox
     const box = document.getElementById('lightbox');

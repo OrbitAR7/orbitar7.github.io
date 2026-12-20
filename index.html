@@ -1708,6 +1708,36 @@
           </div>
         </article>
 
+        <article class="project reveal" id="proj-cislunar-explain">
+          <div>
+            <p class="p-kicker">Astrodynamics · interactive explainer</p>
+            <h3>Cislunar Explain: the Gateway's orbit in 3D, from the three-body problem to lunar navigation</h3>
+            <p>A full-screen browser app that puts the NRHO work in one place, as six guided chapters. It opens on a
+              spacecraft coming over the Moon's north pole on the 9:2 near-rectilinear halo orbit, with the Earth
+              behind, and then pulls back to the zero-velocity walls of the three-body problem. Later chapters follow
+              the L2 halo family down to the NRHO, then 1,000 possible spacecraft integrated in a web worker as their
+              cloud bends into a banana through perilune. After that comes a year of stationkeeping played back from
+              eight Monte Carlo trials with their real deviations magnified, then Deep Space Network tracking with the
+              Kalman filter's covariance riding along. The last chapter covers two proposed navigation constellations
+              for the lunar south pole. Each chapter is built on one of my packages (orbital-mechanics-jl,
+              LiouvilleMixtures.jl, HaloKeeping.jl, lunar-gnss-sim, lunar-odts) and takes its numbers from them.</p>
+            <div class="tags"><span class="tag">CR3BP · NRHO</span><span class="tag">Uncertainty
+                propagation</span><span class="tag">Stationkeeping · navigation</span><span class="tag">TypeScript ·
+                three.js</span></div>
+            <p class="outcome"><b>Outcome:</b> runs in any browser with no install. The orbits are integrated live by
+              a DOP853 port that matches the Julia trajectory of the NRHO to 1e-9 at 201 epochs, and 40 tests check
+              the browser against the pinned packages: particles and mixtures at perilune, the stationkeeping
+              playback, the filter's knowledge at each burn and the constellation's DOP.
+              <a href="https://orbitar7.github.io/Cislunar_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a>
+              · <a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain.jpg"
+              data-full="assets/projects/cislunar_explain.jpg"
+              alt="Cislunar Explain, chapter 1: a spacecraft on the 9:2 NRHO coming over the textured Moon with the Earth behind, and the guided briefing on the left.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-gnss-explain">
           <div>
             <p class="p-kicker">Navigation · teaching</p>
@@ -2065,6 +2095,17 @@
               analysis, where and how often to burn, checked against published NASA studies. 551 tests.</p>
             <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">stationkeeping</span><span
                 class="tag plain">covariance analysis</span></div>
+          </a>
+          <a class="repo reveal" href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank"
+            rel="noopener noreferrer">
+            <div class="repo-top">
+              <h3>Cislunar_Explain</h3><span class="lang"><i style="background:#3178c6"></i>TypeScript</span>
+            </div>
+            <p>Interactive 3D explainer of the 9:2 NRHO in six chapters: three-body dynamics, the halo family,
+              uncertainty, stationkeeping, DSN navigation and a lunar navigation constellation, tested against the
+              research packages it draws on. Runs online with no install.</p>
+            <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">three.js</span><span
+                class="tag plain">interactive</span></div>
           </a>
           <a class="repo reveal" href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank"
             rel="noopener noreferrer">

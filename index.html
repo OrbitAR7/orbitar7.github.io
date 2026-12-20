@@ -572,6 +572,97 @@
       color: var(--ink);
     }
 
+    .project .lede {
+      color: var(--ink);
+      font-size: 1.02rem;
+    }
+
+    .p-links {
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+
+    .p-links .more {
+      margin-left: 12px;
+    }
+
+    .p-links .more:first-child {
+      margin-left: 0;
+    }
+
+    .more {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .more:hover {
+      border-color: var(--accent);
+    }
+
+    /* Compact cards: the script adds .compact, so without it every card shows in full */
+    .compact .project {
+      padding: 36px 0;
+    }
+
+    .compact .project:not(.open) h3 + p:not(.lede),
+    .compact .project:not(.open) .lede + p,
+    .compact .project:not(.open) .outcome:not(.keep),
+    .compact .project:not(.open) .p-media img:not(:first-child) {
+      display: none;
+    }
+
+    .compact .project:not(.open) .p-media img:first-child {
+      max-height: 320px;
+    }
+
+    .group-head {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 40px 0 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sub-head + .group-head {
+      margin-top: 0;
+    }
+
+    .group-head + .project {
+      border-top: 0;
+    }
+
+    .jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jump a {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 4px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink-2);
+    }
+
+    .jump a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
     .p-media {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1279,16 +1370,24 @@
           <p class="sec-num">03 · Projects</p>
           <div>
             <h2>Selected projects</h2>
-            <p>Recent independent work, then graduate projects from UT Austin. Click any figure to enlarge it.</p>
+            <p>Recent independent work grouped by theme, then graduate projects from UT Austin. Each card gives the
+              main result; open the details for the full write-up and the other figures, and click any figure to
+              enlarge it.</p>
+            <p class="jump"><a href="#demos">Interactive demos</a><a href="#cislunar">Cislunar orbits and
+                navigation</a><a href="#estimation">Estimation and uncertainty</a><a href="#sda">Space domain
+                awareness</a><a href="#graduate">Graduate projects</a></p>
           </div>
         </div>
 
         <h3 class="sub-head sub-head-first" id="recent">Recent work <span>independent · 2026</span></h3>
 
+        <h4 class="group-head" id="demos">Interactive demos</h4>
+
         <article class="project reveal" id="proj-cislunar-explain">
           <div>
             <p class="p-kicker">Astrodynamics · interactive explainer</p>
             <h3>Cislunar Explain: the Gateway's orbit in 3D, from the three-body problem to lunar navigation</h3>
+            <p class="lede">Six guided chapters from the three-body problem to lunar navigation, integrated live in the browser and checked against my Julia and Python packages.</p>
             <p>A full-screen browser app that puts the NRHO work in one place, as six guided chapters. It opens on a
               spacecraft coming over the Moon's north pole on the 9:2 near-rectilinear halo orbit, with the Earth
               behind, and then pulls back to the zero-velocity walls of the three-body problem. Later chapters follow
@@ -1304,9 +1403,8 @@
             <p class="outcome"><b>Outcome:</b> runs in any browser with no install. The orbits are integrated live by
               a DOP853 port that matches the Julia trajectory of the NRHO to 1e-9 at 201 epochs, and 40 tests check
               the browser against the pinned packages: particles and mixtures at perilune, the stationkeeping
-              playback, the filter's knowledge at each burn and the constellation's DOP.
-              <a href="https://orbitar7.github.io/Cislunar_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a>
-              · <a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
+              playback, the filter's knowledge at each burn and the constellation's DOP.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/Cislunar_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain.jpg"
@@ -1319,6 +1417,7 @@
           <div>
             <p class="p-kicker">Navigation · teaching</p>
             <h3>GNSS Explain: a satellite navigation simulator for the classroom</h3>
+            <p class="lede">GPS, Galileo, GLONASS and BeiDou flown from today's element sets, and a full receiver model that gets a 3D fix over Riyadh in about 10 s.</p>
             <p>An interactive browser simulation I built as a teaching aid for courses on satellite
               navigation. GPS, Galileo, GLONASS and BeiDou satellites fly at positions propagated from today's CelesTrak
               element sets, and a simulated phone in Riyadh acquires their signals and solves for position and time.
@@ -1331,9 +1430,8 @@
             <p class="outcome"><b>Outcome:</b> a working classroom tool that runs in any browser with no install. In
               open sky over Riyadh it gets an assisted 3D fix in about 10 s from 35 satellites across four
               constellations (PDOP 0.9, about 6 m horizontal at 95%), and an instructor can move the receiver into a
-              street canyon or indoors and show the fix degrade. 39 tests.
-              <a href="https://orbitar7.github.io/GNSS_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a>
-              · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
+              street canyon or indoors and show the fix degrade. 39 tests.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/GNSS_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/gnss_explain.jpg"
@@ -1342,130 +1440,13 @@
           </div>
         </article>
 
-        <article class="project reveal" id="proj-mixture">
-          <div>
-            <p class="p-kicker">Estimation · uncertainty propagation</p>
-            <h3>When one Gaussian is not enough: orbit uncertainty after a tracking gap</h3>
-            <p>Added an adaptive Gaussian mixture filter to my Julia estimation toolkit. It starts from a single
-              Gaussian and splits a component in three when the dynamics become too nonlinear across it (an entropy
-              criterion after DeMars, Bishop &amp; Jah), keeping the mean and covariance of the mixture exactly. I tested
-              it on a 700 km satellite left untracked for two revolutions (3-D, two-body + J2), scoring each filter
-              against 20,000 Monte Carlo samples, then through a radar pass in 200 trials. Writing the tests also
-              exposed a Gaussian sum filter that had never worked and a likelihood underflow in nine particle and
-              mixture filters; both are fixed.</p>
-            <div class="tags"><span class="tag">Gaussian mixtures</span><span class="tag">EKF / UKF</span><span
-                class="tag">KL divergence</span><span class="tag">Monte Carlo · NEES</span></div>
-            <p class="outcome"><b>Outcome:</b> after the gap the KL divergence from the true distribution is 2,700
-              nats for the EKF, 19 for the UKF and 2.5 for the mixture. Through the pass the mixture stays consistent
-              (92–97% of trials inside the 99% bound, against 8% for the EKF and 34–63% for the UKF) and is 3 to 9
-              times more accurate than the UKF. <a href="https://github.com/OrbitAR7/EstimationToolkit.jl"
-                target="_blank" rel="noopener noreferrer">Code →</a></p>
-          </div>
-          <div class="p-media">
-            <img class="zoom" loading="lazy" src="assets/thumbs/gm_leo_cloud.jpg"
-              data-full="assets/projects/gm_leo_cloud.png"
-              alt="After two revolutions without tracking the uncertainty is a curved band several hundred km long; the EKF and UKF ellipses do not follow it, the 49 mixture components do.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/gm_leo_kl.jpg"
-              data-full="assets/projects/gm_leo_kl.png"
-              alt="KL divergence from the true distribution during the gap: thousands of nats for the EKF, tens for the UKF, a few for the mixture.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/gm_leo_tracking.jpg"
-              data-full="assets/projects/gm_leo_tracking.png"
-              alt="Radar pass after the gap: the mixture's NEES sits at the chi-square median while the EKF's is near 100,000; the mixture's position error falls below 300 m.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-halo">
-          <div>
-            <p class="p-kicker">Astrodynamics · cislunar &amp; interplanetary</p>
-            <h3>Lunar halo orbits and Mars launch windows from first principles</h3>
-            <p>Rebuilt my Julia orbital mechanics package around the circular restricted three-body problem: Lagrange
-              points, a differential corrector for periodic orbits and pseudo-arclength continuation. From the
-              Earth–Moon mass ratio alone it finds where the L2 halo family branches off the planar Lyapunov orbits and
-              follows it down to the near-rectilinear halo orbits (NRHOs), including the 9:2 resonant NRHO chosen for
-              the lunar Gateway. The same package maps Earth–Mars launch energy over departure and arrival dates.
-              Testing against textbook examples also exposed errors in my original Lambert solver and J2 propagation,
-              now fixed.</p>
-            <div class="tags"><span class="tag">CR3BP</span><span class="tag">Halo orbits / NRHO</span><span
-                class="tag">Continuation</span><span class="tag">Lambert</span></div>
-            <p class="outcome"><b>Outcome:</b> the 9:2 NRHO comes out with a 6.562-day period and a 3,249 km perilune,
-              its initial state within 1.5 × 10⁻⁵ of the published one; the corrector reproduces Howell's 1984 halo
-              orbit to six digits; and the 2020 Earth–Mars minimum falls in late July 2020, when Hope, Tianwen-1 and
-              Perseverance launched. 516 tests. <a href="https://github.com/OrbitAR7/orbital-mechanics-jl"
-                target="_blank" rel="noopener noreferrer">Code →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/cr3bp_halo_family.jpg"
-              data-full="assets/projects/cr3bp_halo_family.png"
-              alt="The Earth–Moon L2 southern halo family from its bifurcation down to the NRHOs, with the 9:2 NRHO highlighted; stability index and period along the family.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/mars_porkchop.jpg"
-              data-full="assets/projects/mars_porkchop.png"
-              alt="Earth–Mars launch energy for the 2020 and 2026 opportunities; the three 2020 missions sit in the low-energy valley.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-nrho">
-          <div>
-            <p class="p-kicker">Navigation · cislunar</p>
-            <h3>Navigating the Gateway's halo orbit: where the EKF is right</h3>
-            <p>Joined the two packages: an EKF, a UKF and the adaptive mixture tracking a spacecraft on the 9:2 NRHO
-              from one ground station, with the orbit and its state transition matrix from the astrodynamics package. A
-              three-revolution coast scored against Monte Carlo, then 100 tracking trials with a 3.5-day station outage
-              across a perilune.</p>
-            <div class="tags"><span class="tag">NRHO</span><span class="tag">EKF / UKF / mixture</span><span
-                class="tag">Covariance realism</span></div>
-            <p class="outcome"><b>Outcome:</b> the opposite of the low-orbit result. Away from perilune the EKF's
-              density is exact even after three revolutions, while the UKF and the mixture drift from the truth and do
-              not recover; at perilune the EKF is badly wrong for a few hours, then right again. The mixture's split
-              criterion cannot tell a bend that undoes itself from one that does not, a limitation the write-up spells
-              out. <a href="https://github.com/OrbitAR7/EstimationToolkit.jl#where-a-gaussian-fails-on-a-lunar-halo-orbit"
-                target="_blank" rel="noopener noreferrer">Write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/nrho_coast_kl.jpg"
-              data-full="assets/projects/nrho_coast_kl.png"
-              alt="Three revolutions of the NRHO without tracking: the EKF's KL divergence spikes at each perilune and returns to zero; the UKF's and the mixture's step up and stay up.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/nrho_tracking.jpg"
-              data-full="assets/projects/nrho_tracking.png"
-              alt="100 tracking trials with a station outage across perilune: the EKF's NEES briefly exceeds the others at perilune; after tracking resumes the UKF is less accurate for a day.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-liouville">
-          <div>
-            <p class="p-kicker">Estimation · uncertainty propagation · cislunar</p>
-            <h3>Why refitting a Gaussian only ever adds uncertainty, and when it matters</h3>
-            <p>A follow-up to the NRHO result above, as its own Julia package. On orbital flows that preserve phase
-              volume (Kepler, J2 and the Earth–Moon three-body problem), the entropy of the propagated uncertainty is
-              conserved. So its non-Gaussianity equals the growth of its covariance volume, and a filter that refits a
-              Gaussian can only gain volume, never give it back. The package derives and tests a leading-order
-              predictor of that non-Gaussianity from second-order state transition tensors. It also measures how much of the NRHO's
-              perilune non-Gaussianity undoes itself, and tests split-and-merge rules for Gaussian mixtures against
-              the exact posterior.</p>
-            <div class="tags"><span class="tag">Liouville / entropy</span><span class="tag">State transition
-                tensors</span><span class="tag">Gaussian mixtures</span><span class="tag">NRHO</span></div>
-            <p class="outcome"><b>Outcome:</b> for a 10 km, 10 cm/s prior the non-Gaussianity at perilune is 7.2 nats,
-              and 99.9–100% of it is gone again by apolune. A single refit at perilune locks that in for good, while a
-              refit at apolune costs 0.036 nats over three revolutions; repeated perilune refits even put 17–34% of
-              the probability on trajectories that hit the Moon. The predictor is within 10% up to 0.1 nats. Beyond
-              that the exact value follows a closed-form bound that holds for quadratic maps. My hypothesis that
-              splitting in measurement space beats the standard entropy trigger was refuted, and the write-up says so.
-              <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank"
-                rel="noopener noreferrer">Code and write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_nrho_negentropy.jpg"
-              data-full="assets/projects/liouville_nrho_negentropy.png"
-              alt="Negentropy along three NRHO revolutions for five prior sizes: it spikes by four to eight orders of magnitude at every perilune and falls back by apolune; the irreversible part, dashed, grows slowly.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_refit_ratchet.jpg"
-              data-full="assets/projects/liouville_refit_ratchet.png"
-              alt="Covariance volume of a Gaussian refitted on a schedule against the exact volume: refits at apolune track the exact curve, while any refit at perilune locks in tens of nats.">
-          </div>
-        </article>
+        <h4 class="group-head" id="cislunar">Cislunar orbits and navigation</h4>
 
         <article class="project reveal" id="proj-halokeeping">
           <div>
             <p class="p-kicker">Astrodynamics · cislunar stationkeeping under uncertainty</p>
             <h3>Keeping a spacecraft on the Gateway's orbit: what it costs, what navigation sets it, and when the linear analysis breaks</h3>
+            <p class="lede">On the Gateway baseline the desaturation impulses, not navigation, set the stationkeeping cost (83% of it in a budget by source), and the standard rule matches Davis et al. (2017) within 7 to 11%.</p>
             <p>The third piece of the NRHO work, as its own Julia package. A spacecraft on the 9:2 near-rectilinear
               halo orbit needs a small burn about once a revolution to stay on it. The package simulates a year of
               stationkeeping with navigation errors, burn execution errors and solar radiation pressure, and compares
@@ -1498,9 +1479,8 @@
               1.66 times apolune, because the cutoff falls before the desaturations at perilune: injecting the
               filter's own covariance at each phase reproduces the jump and holding its apolune covariance removes it,
               so what moves the best place is the filter's knowledge at the burn, not the location. A 4-hour cutoff makes 158°
-              cheapest again.
-              <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">Code and
-                write-up →</a></p>
+              cheapest again.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/halokeeping_annual_dv.jpg"
@@ -1515,10 +1495,45 @@
           </div>
         </article>
 
+        <article class="project reveal" id="proj-odts">
+          <div>
+            <p class="p-kicker">Navigation · lunar orbit determination &amp; timing</p>
+            <h3>What limits a lunar navigation signal: the orbit, the clock or the reference frame?</h3>
+            <p class="lede">With Earth tracking alone the orbit sets the error (3.0 m at the 95th percentile, mostly along-track at perilune); with GPS only, the chip-scale atomic clock does.</p>
+            <p>A follow-up to the constellation study above. For six navigation satellites in lunar frozen orbits, a
+              covariance analysis of orbit determination and time synchronisation with high-degree lunar gravity
+              (GRGM1200A), SPICE frames, lunar time scales and four clock classes, under four tracking options: Earth
+              ground stations, GPS received at lunar distance, inter-satellite links and a south-polar station. A
+              square-root information filter with consider parameters puts frame, ephemeris and time-scale errors in
+              the same budget as orbit and clock error, with the consider covariance checked against Monte Carlo. Each
+              option is scored by the LunaNet signal-in-space error (SISE) of the broadcast message.</p>
+            <div class="tags"><span class="tag">Consider covariance</span><span class="tag">SRIF</span><span
+                class="tag">Lunar time scales</span><span class="tag">LunaNet SISE</span></div>
+            <p class="outcome"><b>Outcome:</b> with Earth tracking alone the error is set by the orbit, mostly
+              along-track at perilune (3.0 m at the 95th percentile, 7.3 m with a deliberately pessimistic lunar-ephemeris
+              error); with GPS only the chip-scale atomic clock limits it.
+              Reading the mean-Earth frame as principal-axis costs 3 to 8 km, while the DE421–DE440 difference costs
+              under half a metre once the orbit is estimated. The periodic relativistic clock term is 31 m before the
+              broadcast fit and 3 cm after a 1-hour fit. On inter-satellite links alone the signal stays inside the
+              40 m target for 2.5 to 5 days, depending on how fast the rubidium clocks drift. Position errors are within a factor of three of published studies; the larger
+              velocity differences are listed, not explained away.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/odts_sise_vs_age.jpg"
+              data-full="assets/projects/odts_sise_vs_age.png"
+              alt="Position signal-in-space error against age of data for nine tracking architectures and two constellation designs: crosslinks alone sit near 7 km, the surface station alone near 70 to 130 m, and every combination with Earth or GPS tracking stays below the 40 m line.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/odts_crosslink_hold.jpg"
+              data-full="assets/projects/odts_crosslink_hold.png"
+              alt="Crosslinks only after the last ground data: the full 4-D error crosses 40 m after about five days with the assumed clock drift (about two and a half with the datasheet drift), while the error seen by positioning users, with the common clock removed, stays at a few metres for 14 days.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-picard">
           <div>
             <p class="p-kicker">Astrodynamics · numerical propagation</p>
             <h3>Propagating the Gateway's orbit for months: when Picard-Chebyshev iteration pays off, and whether the integrator matters</h3>
+            <p class="lede">Picard-Chebyshev iteration keeps up on the NRHO only in Sundman time, where it is the cheapest of the three methods at 10⁻⁹ STM error per revolution.</p>
             <p>A Julia package that propagates the 9:2 near-rectilinear halo orbit and its state transition matrix with
               three integrators: Picard-Chebyshev iteration (MCPI) written from the Bai and Junkins papers, a
               Gauss-Legendre symplectic method stepping in Sundman time through a Poincaré transformation, and Vern9.
@@ -1544,9 +1559,8 @@
               integrator error stays below 2×10<sup>−6</sup> standard deviations of the propagated navigation
               uncertainty for twenty revolutions, so for covariance propagation it does not matter. The
               symplectic defect of the matrix is smaller than its actual error in all 247 runs of the main sweep and
-              is no check of its accuracy.
-              <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">Code and
-                write-up →</a></p>
+              is no check of its accuracy.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/picard_work_precision.jpg"
@@ -1562,6 +1576,7 @@
           <div>
             <p class="p-kicker">Navigation · lunar frames &amp; constellations</p>
             <h3>A navigation constellation for the Moon: frames, frozen orbits and coverage</h3>
+            <p class="lede">Twelve satellites in south-pole frozen orbits give a median PDOP of 2.2 at the pole; 24 in circular orbits cover the whole Moon but are weaker at the poles.</p>
             <p>A Python simulation of the layers under lunar navigation, starting from the lunar reference frames. It
               realizes the Moon's Mean Earth and Principal Axis frames, propagates navigation satellites in a
               degree-3 lunar gravity field with Earth and Sun perturbations, and computes visibility, dilution of
@@ -1575,8 +1590,8 @@
               Earth–Moon orbit plane rather than the lunar equator: over 90 days the argument of periapsis drifts
               −0.026°/day instead of +0.133°/day. Over 28 days, 12 satellites in south-pole frozen orbits give a median
               PDOP of 2.2 at the pole and no service at the north pole, while 24 in circular orbits cover the whole
-              Moon (PDOP ≤ 6 for 99.5% of users and times) but are weaker at the poles. 40 tests.
-              <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">Code →</a></p>
+              Moon (PDOP ≤ 6 for 99.5% of users and times) but are weaker at the poles. 40 tests.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/lunar_south_pole.jpg"
@@ -1588,110 +1603,128 @@
           </div>
         </article>
 
-        <article class="project reveal" id="proj-odts">
+        <article class="project reveal" id="proj-halo">
           <div>
-            <p class="p-kicker">Navigation · lunar orbit determination &amp; timing</p>
-            <h3>What limits a lunar navigation signal: the orbit, the clock or the reference frame?</h3>
-            <p>A follow-up to the constellation study above. For six navigation satellites in lunar frozen orbits, a
-              covariance analysis of orbit determination and time synchronisation with high-degree lunar gravity
-              (GRGM1200A), SPICE frames, lunar time scales and four clock classes, under four tracking options: Earth
-              ground stations, GPS received at lunar distance, inter-satellite links and a south-polar station. A
-              square-root information filter with consider parameters puts frame, ephemeris and time-scale errors in
-              the same budget as orbit and clock error, with the consider covariance checked against Monte Carlo. Each
-              option is scored by the LunaNet signal-in-space error (SISE) of the broadcast message.</p>
-            <div class="tags"><span class="tag">Consider covariance</span><span class="tag">SRIF</span><span
-                class="tag">Lunar time scales</span><span class="tag">LunaNet SISE</span></div>
-            <p class="outcome"><b>Outcome:</b> with Earth tracking alone the error is set by the orbit, mostly
-              along-track at perilune (3.0 m at the 95th percentile, 7.3 m with a deliberately pessimistic lunar-ephemeris
-              error); with GPS only the chip-scale atomic clock limits it.
-              Reading the mean-Earth frame as principal-axis costs 3 to 8 km, while the DE421–DE440 difference costs
-              under half a metre once the orbit is estimated. The periodic relativistic clock term is 31 m before the
-              broadcast fit and 3 cm after a 1-hour fit. On inter-satellite links alone the signal stays inside the
-              40 m target for 2.5 to 5 days, depending on how fast the rubidium clocks drift. Position errors are within a factor of three of published studies; the larger
-              velocity differences are listed, not explained away.
-              <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">Code and
-                write-up →</a></p>
+            <p class="p-kicker">Astrodynamics · cislunar &amp; interplanetary</p>
+            <h3>Lunar halo orbits and Mars launch windows from first principles</h3>
+            <p class="lede">The 9:2 NRHO comes out with a 6.562-day period and a 3,249 km perilune, and the 2020 Earth–Mars minimum falls in late July, when Hope, Tianwen-1 and Perseverance launched.</p>
+            <p>Rebuilt my Julia orbital mechanics package around the circular restricted three-body problem: Lagrange
+              points, a differential corrector for periodic orbits and pseudo-arclength continuation. From the
+              Earth–Moon mass ratio alone it finds where the L2 halo family branches off the planar Lyapunov orbits and
+              follows it down to the near-rectilinear halo orbits (NRHOs), including the 9:2 resonant NRHO chosen for
+              the lunar Gateway. The same package maps Earth–Mars launch energy over departure and arrival dates.
+              Testing against textbook examples also exposed errors in my original Lambert solver and J2 propagation,
+              now fixed.</p>
+            <div class="tags"><span class="tag">CR3BP</span><span class="tag">Halo orbits / NRHO</span><span
+                class="tag">Continuation</span><span class="tag">Lambert</span></div>
+            <p class="outcome"><b>Outcome:</b> the 9:2 NRHO comes out with a 6.562-day period and a 3,249 km perilune,
+              its initial state within 1.5 × 10⁻⁵ of the published one; the corrector reproduces Howell's 1984 halo
+              orbit to six digits; and the 2020 Earth–Mars minimum falls in late July 2020, when Hope, Tianwen-1 and
+              Perseverance launched. 516 tests.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/odts_sise_vs_age.jpg"
-              data-full="assets/projects/odts_sise_vs_age.png"
-              alt="Position signal-in-space error against age of data for nine tracking architectures and two constellation designs: crosslinks alone sit near 7 km, the surface station alone near 70 to 130 m, and every combination with Earth or GPS tracking stays below the 40 m line.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/odts_crosslink_hold.jpg"
-              data-full="assets/projects/odts_crosslink_hold.png"
-              alt="Crosslinks only after the last ground data: the full 4-D error crosses 40 m after about five days with the assumed clock drift (about two and a half with the datasheet drift), while the error seen by positioning users, with the common clock removed, stays at a few metres for 14 days.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/cr3bp_halo_family.jpg"
+              data-full="assets/projects/cr3bp_halo_family.png"
+              alt="The Earth–Moon L2 southern halo family from its bifurcation down to the NRHOs, with the 9:2 NRHO highlighted; stability index and period along the family.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/mars_porkchop.jpg"
+              data-full="assets/projects/mars_porkchop.png"
+              alt="Earth–Mars launch energy for the 2020 and 2026 opportunities; the three 2020 missions sit in the low-energy valley.">
           </div>
         </article>
 
-        <article class="project reveal" id="proj-leo">
+        <h4 class="group-head" id="estimation">Estimation and uncertainty</h4>
+
+        <article class="project reveal" id="proj-liouville">
           <div>
-            <p class="p-kicker">Space sustainability · debris environment &amp; uncertainty</p>
-            <h3>What actually drives long-term debris forecasts in low Earth orbit?</h3>
-            <p>A Python source-sink model of the LEO population: 36 altitude shells, active satellites, derelicts and
-              tracked fragments, with drag, collisions and the NASA breakup model. It is driven by the public catalogue
-              (CelesTrak and GCAT, about 71,500 objects), observed solar activity since 1957 and the large known
-              breakups, and checked against ESA and NASA tallies and against MIT's MOCAT-3 capacity results. A
-              variance-based (Sobol') sensitivity study over about 55,000 runs asks which assumptions control the
-              50-to-200-year projections, under two different collision outcome rules. The model's inputs are then
-              fitted to the catalogue's 1957-2010 decays and breakup fragments by MCMC, checked on 2011-2025, and the
-              study is repeated with the fitted values.</p>
-            <div class="tags"><span class="tag">Debris environment</span><span class="tag">Sobol' sensitivity</span><span
-                class="tag">Source-sink model</span><span class="tag">Bayesian calibration</span><span class="tag">Public catalogue</span></div>
-            <p class="outcome"><b>Outcome:</b> over the assumed input ranges, how many fragments a breakup produces
-              carries most of the uncertainty (total index 0.56 for the 100-year fragment count), with the explosion
-              rate of derelicts second (0.23) and drag leading below 700 km; collision avoidance barely registers, and
-              both collision rules agree. Run from 1957 before fitting, the model keeps too much debris (16,400
-              against about 10,000 in 2025). The catalogue history pins down drag and the atmosphere's response to
-              solar activity, but barely narrows fragments per breakup, the explosion rate, disposal or collision
-              avoidance. Fitted, the model holds 11,200 debris objects in 2025, a year it never saw. With drag fixed
-              by the data, the explosion rate (0.61) and constellation disposal (0.21, leading at 200 years with 0.49)
-              drive the projection, and the median 100-year fragment count falls from 40,000 to 27,000. The fit also
-              exposes a limit: one drag value for rocket stages and dead payloads undercounts intact objects after
-              2001. The model reproduces MOCAT-3's satellite capacity within about 20%.
-              <a href="https://orbitar7.github.io/leo-capacity-uq/" target="_blank" rel="noopener noreferrer">Try it →</a>
-              · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and
-                write-up →</a></p>
+            <p class="p-kicker">Estimation · uncertainty propagation · cislunar</p>
+            <h3>Why refitting a Gaussian only ever adds uncertainty, and when it matters</h3>
+            <p class="lede">On the NRHO the non-Gaussianity peaks at perilune (7.2 nats) and is almost all gone by apolune, so a refit at perilune locks the error in while one at apolune costs 0.036 nats.</p>
+            <p>A follow-up to the NRHO result above, as its own Julia package. On orbital flows that preserve phase
+              volume (Kepler, J2 and the Earth–Moon three-body problem), the entropy of the propagated uncertainty is
+              conserved. So its non-Gaussianity equals the growth of its covariance volume, and a filter that refits a
+              Gaussian can only gain volume, never give it back. The package derives and tests a leading-order
+              predictor of that non-Gaussianity from second-order state transition tensors. It also measures how much of the NRHO's
+              perilune non-Gaussianity undoes itself, and tests split-and-merge rules for Gaussian mixtures against
+              the exact posterior.</p>
+            <div class="tags"><span class="tag">Liouville / entropy</span><span class="tag">State transition
+                tensors</span><span class="tag">Gaussian mixtures</span><span class="tag">NRHO</span></div>
+            <p class="outcome"><b>Outcome:</b> for a 10 km, 10 cm/s prior the non-Gaussianity at perilune is 7.2 nats,
+              and 99.9–100% of it is gone again by apolune. A single refit at perilune locks that in for good, while a
+              refit at apolune costs 0.036 nats over three revolutions; repeated perilune refits even put 17–34% of
+              the probability on trajectories that hit the Moon. The predictor is within 10% up to 0.1 nats. Beyond
+              that the exact value follows a closed-form bound that holds for quadratic maps. My hypothesis that
+              splitting in measurement space beats the standard entropy trigger was refuted, and the write-up says so.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
-              data-full="assets/projects/leo_sobol_total_by_band.png"
-              alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: fragments per breakup leads above 700 km, rising to about 0.64 above 1200 km, with the explosion rate second; fragment ballistic coefficient and air density lead below 700 km, and the two rules agree closely.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/leo_calibration.jpg"
-              data-full="assets/projects/leo_calibration.png"
-              alt="Catalogued LEO stocks from 1957 to 2025 against the model before and after fitting, with 2011-2025 held out: before fitting the debris band sits far above the catalogue after 2000, while the fitted band follows it closely. A bar chart shows that the data fix the drag inputs and the density's solar response but leave fragments per breakup, the explosion rate, disposal, avoidance and lifetime almost unconstrained.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_nrho_negentropy.jpg"
+              data-full="assets/projects/liouville_nrho_negentropy.png"
+              alt="Negentropy along three NRHO revolutions for five prior sizes: it spikes by four to eight orders of magnitude at every perilune and falls back by apolune; the irreversible part, dashed, grows slowly.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_refit_ratchet.jpg"
+              data-full="assets/projects/liouville_refit_ratchet.png"
+              alt="Covariance volume of a Gaussian refitted on a schedule against the exact volume: refits at apolune track the exact curve, while any refit at perilune locks in tens of nats.">
           </div>
         </article>
 
-        <article class="project reveal" id="proj-conjunction">
+        <article class="project reveal" id="proj-mixture">
           <div>
-            <p class="p-kicker">Conjunction assessment · collision probability</p>
-            <h3>Which collision-probability formulas hold up, and where do they break?</h3>
-            <p>A Julia benchmark of the short-encounter collision probability, the quantity used in conjunction
-              assessment: the chance that two objects pass within their combined radius, given a Gaussian uncertainty in
-              the encounter plane. Foster and Estes' polar grid, Chan's equal-area series, Alfano's error-function series
-              and Serra et al.'s exact series are implemented from their published descriptions and checked against two
-              independent references, an exact chord integral and a two-dimensional adaptive cubature. The test set is
-              the fourteen published cases of Serra et al. (2016) plus a grid over aspect ratio, object size and miss
-              distance. The maximum probability over covariance scale shows dilution. A browser demo runs a port of
-              every method and is tested against the package before each deploy.</p>
-            <div class="tags"><span class="tag">Collision probability</span><span class="tag">Conjunction
-                assessment</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
-                TypeScript</span></div>
-            <p class="outcome"><b>Outcome:</b> the two references agree to about 1e-14 and give the reference values
-              NASA published for Chan's twelve cases to four digits. Foster's and Chan's published values are
-              reproduced exactly; Alfano's are not. Read from his 2007 summary, his method is about 0.5% low, an open
-              question until the 2005 paper is checked. Inside the domains their authors state, Foster's method stays
-              within 1% and Chan's within 1.1%; outside them Foster is off by up to 28% and Chan by up to a factor of 29.
-              On a very thin covariance (Alfano's case 5), a standard adaptive cubature reports convergence at half the
-              true value, and Serra's exact series needs 38.6 million terms and is limited by rounding, 0.05% off in
-              double precision. 490 tests.
-              <a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a>
-              · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and
-                write-up →</a></p>
+            <p class="p-kicker">Estimation · uncertainty propagation</p>
+            <h3>When one Gaussian is not enough: orbit uncertainty after a tracking gap</h3>
+            <p class="lede">After two untracked revolutions the KL divergence from the true distribution is 2,700 nats for the EKF, 19 for the UKF and 2.5 for the adaptive mixture.</p>
+            <p>Added an adaptive Gaussian mixture filter to my Julia estimation toolkit. It starts from a single
+              Gaussian and splits a component in three when the dynamics become too nonlinear across it (an entropy
+              criterion after DeMars, Bishop &amp; Jah), keeping the mean and covariance of the mixture exactly. I tested
+              it on a 700 km satellite left untracked for two revolutions (3-D, two-body + J2), scoring each filter
+              against 20,000 Monte Carlo samples, then through a radar pass in 200 trials. Writing the tests also
+              exposed a Gaussian sum filter that had never worked and a likelihood underflow in nine particle and
+              mixture filters; both are fixed.</p>
+            <div class="tags"><span class="tag">Gaussian mixtures</span><span class="tag">EKF / UKF</span><span
+                class="tag">KL divergence</span><span class="tag">Monte Carlo · NEES</span></div>
+            <p class="outcome"><b>Outcome:</b> after the gap the KL divergence from the true distribution is 2,700
+              nats for the EKF, 19 for the UKF and 2.5 for the mixture. Through the pass the mixture stays consistent
+              (92–97% of trials inside the 99% bound, against 8% for the EKF and 34–63% for the UKF) and is 3 to 9
+              times more accurate than the UKF.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media">
+            <img class="zoom" loading="lazy" src="assets/thumbs/gm_leo_cloud.jpg"
+              data-full="assets/projects/gm_leo_cloud.png"
+              alt="After two revolutions without tracking the uncertainty is a curved band several hundred km long; the EKF and UKF ellipses do not follow it, the 49 mixture components do.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/gm_leo_kl.jpg"
+              data-full="assets/projects/gm_leo_kl.png"
+              alt="KL divergence from the true distribution during the gap: thousands of nats for the EKF, tens for the UKF, a few for the mixture.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/gm_leo_tracking.jpg"
+              data-full="assets/projects/gm_leo_tracking.png"
+              alt="Radar pass after the gap: the mixture's NEES sits at the chi-square median while the EKF's is near 100,000; the mixture's position error falls below 300 m.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-nrho">
+          <div>
+            <p class="p-kicker">Navigation · cislunar</p>
+            <h3>Navigating the Gateway's halo orbit: where the EKF is right</h3>
+            <p class="lede">On the Gateway's orbit the EKF's density stays exact away from perilune, the opposite of the low-orbit result, while the UKF and the mixture drift and do not recover.</p>
+            <p>Joined the two packages: an EKF, a UKF and the adaptive mixture tracking a spacecraft on the 9:2 NRHO
+              from one ground station, with the orbit and its state transition matrix from the astrodynamics package. A
+              three-revolution coast scored against Monte Carlo, then 100 tracking trials with a 3.5-day station outage
+              across a perilune.</p>
+            <div class="tags"><span class="tag">NRHO</span><span class="tag">EKF / UKF / mixture</span><span
+                class="tag">Covariance realism</span></div>
+            <p class="outcome"><b>Outcome:</b> the opposite of the low-orbit result. Away from perilune the EKF's
+              density is exact even after three revolutions, while the UKF and the mixture drift from the truth and do
+              not recover; at perilune the EKF is badly wrong for a few hours, then right again. The mixture's split
+              criterion cannot tell a bend that undoes itself from one that does not, a limitation the write-up spells
+              out.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/EstimationToolkit.jl#where-a-gaussian-fails-on-a-lunar-halo-orbit" target="_blank" rel="noopener noreferrer">Write-up →</a></p>
           </div>
           <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab.jpg"
-              data-full="assets/projects/conjunction_lab.jpg"
-              alt="The ConjunctionLab browser demo: sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/nrho_coast_kl.jpg"
+              data-full="assets/projects/nrho_coast_kl.png"
+              alt="Three revolutions of the NRHO without tracking: the EKF's KL divergence spikes at each perilune and returns to zero; the UKF's and the mixture's step up and stay up.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/nrho_tracking.jpg"
+              data-full="assets/projects/nrho_tracking.png"
+              alt="100 tracking trials with a station outage across perilune: the EKF's NEES briefly exceeds the others at perilune; after tracking resumes the UKF is less accurate for a day.">
           </div>
         </article>
 
@@ -1699,6 +1732,7 @@
           <div>
             <p class="p-kicker">Space domain awareness · set-membership estimation</p>
             <h3>A filter that notices when its prior is wrong: the Epistemic Abductive Filter, by example</h3>
+            <p class="lede">When a stale prior is contradicted, the EAF flags it at the first measurement and keeps the truth inside its region all night, while the UKF is confidently wrong. Its region is about 14 times larger.</p>
             <p>An independent, readable implementation of Jah's 2026 Epistemic Abductive Filter (EAF), tested on a
               geostationary satellite that makes an unannounced burn before a ground telescope reacquires it. Instead
               of a Gaussian, the EAF carries the set of states still consistent with what the user declared, intersects
@@ -1712,9 +1746,8 @@
               (truth inside its region at 0% of epochs in the 3 m/s run, against 100% for the EAF). It pays with a
               region about 14 times larger. The write-up also maps where it fails: a contradiction that builds up
               slowly is never caught, a widened region can be too large to linearise, and a filter told of a possible
-              burn is more accurate. It ends with a table of when to use which.
-              <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">Code and
-                write-up →</a></p>
+              burn is more accurate. It ends with a table of when to use which.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/eaf_quiet_burn_3ms.jpg"
@@ -1726,49 +1759,11 @@
           </div>
         </article>
 
-        <article class="project reveal" id="proj-shortarc">
-          <div>
-            <p class="p-kicker">Space domain awareness · Bayesian orbit determination</p>
-            <h3>What a few seconds of angles say about an orbit, and which samplers can be trusted with it</h3>
-            <p>A Python study of the exact posterior of an orbit seen only as a short arc of telescope angles, the case
-              where classical orbit determination has too little data. The posterior in range and range rate is
-              computed on an adaptive grid that follows its ridge inside the admissible region, checked by grid
-              doubling and six-dimensional importance sampling. Three MCMC samplers are written from their papers
-              (delayed-rejection adaptive Metropolis, an affine-invariant ensemble and parallel tempering), and all
-              three pass simulation-based calibration on LEO, GTO and GEO. Least-squares Gaussians in three coordinate
-              sets and an admissible-region Gaussian mixture are then measured against the posterior.</p>
-            <div class="tags"><span class="tag">Admissible region</span><span class="tag">MCMC</span><span
-                class="tag">Simulation-based calibration</span><span class="tag">Too-short arcs</span></div>
-            <p class="outcome"><b>Outcome:</b> on short arcs the orbit-class prior, not the data, sets the range. On a
-              GEO tracklet the posterior range spread stays at the prior's 144–149 km from 30 s to 10 minutes, while
-              the data alone would give 1,900 km even at 10 minutes. Two of the four starting hypotheses were refuted.
-              Equinoctial elements were expected to become Gaussian soonest and are the slowest: their least-squares
-              ellipsoid holds at most 1% of the GEO 10-minute posterior. Two tracklets hours apart gave one mode, not one
-              per revolution number; a second appeared only with 30-second arcs, 5″ noise and a loose prior, and held
-              about 1% of the mass. Least squares does undercover on short arcs: its 95% region contains the truth
-              36–77% of the time on the shortest arcs. The admissible-region mixture covers 95% once each component
-              lets its angles and angular rates co-vary with range and range rate; without that term, as in DeMars and Jah's
-              construction, it covered 0–4% on LEO.
-              Started across the first tracklet's posterior, random-walk and ensemble samplers get stuck away from the true
-              revolution number in most runs on three of the two-tracklet cases; parallel tempering recovers two of
-              those three. Where two modes really exist, none of the three samplers weights them correctly.
-              <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">Code and
-                write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_posterior_gallery.jpg"
-              data-full="assets/projects/shortarc_posterior_gallery.png"
-              alt="Reference posteriors of range and range rate for LEO, GTO and GEO objects at five tracklet lengths: the LEO posterior shrinks to a small ellipse around the truth by 80 seconds, the GTO one narrows to a thin diagonal band by 10 minutes, and the GEO one fills the same rectangle set by the class prior at every length.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
-              data-full="assets/projects/shortarc_coverage.png"
-              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent at every class and length.">
-          </div>
-        </article>
-
         <article class="project reveal" id="proj-mars">
           <div>
             <p class="p-kicker">Estimation &amp; control · Mars entry &amp; aerobraking</p>
             <h3>Estimating the Martian atmosphere from on board, and using it to steer aerobraking</h3>
+            <p class="lede">Scaling process noise by altitude cuts the entry filter's NEES swing from 36× to 5×, and a pass-to-pass density filter cuts aerobraking passes above the corridor from 30% to 14–24%.</p>
             <p>Three Monte Carlo studies built on both of my Julia packages. In the first, an MSL-class vehicle enters
               Mars and a filter estimates how far the real density is from the model. In the second, an Odyssey-class
               spacecraft makes an aerobraking pass and an accelerometer-fed filter tries to predict the heat rate at
@@ -1792,8 +1787,8 @@
               one of the methods Odyssey's operations used, does worse than the open-loop model when the correlation
               is zero (33% of passes above the corridor) and spends 25 m/s of maneuvers doing it. The next pass is
               better predicted from the density averaged over the whole pass than from its value at periapsis,
-              because the local waves do not carry over. <a href="https://github.com/OrbitAR7/mars-density-estimation"
-                target="_blank" rel="noopener noreferrer">Code →</a></p>
+              because the local waves do not carry over.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/mars_entry_consistency.jpg"
@@ -1805,6 +1800,118 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/mars_campaign_corridor.jpg"
               data-full="assets/projects/mars_campaign_corridor.png"
               alt="Heat-rate corridor control over 120-pass aerobraking campaigns, 300 per point: the share of passes above the corridor against the orbit-to-orbit density correlation falls from about 24% to 14% for the pass-to-pass filter while open loop stays near 30% and the oracle near 8 to 9%, with persistence above open loop at zero correlation; maneuver ΔV per campaign for each controller; and, at correlation 0.8, exceedances against apoapsis reduction as the corridor target moves from 10% to 70%.">
+          </div>
+        </article>
+
+        <h4 class="group-head" id="sda">Space domain awareness</h4>
+
+        <article class="project reveal" id="proj-leo">
+          <div>
+            <p class="p-kicker">Space sustainability · debris environment &amp; uncertainty</p>
+            <h3>What actually drives long-term debris forecasts in low Earth orbit?</h3>
+            <p class="lede">How many fragments a breakup produces carries most of the uncertainty in 100-year debris forecasts (total index 0.56), and the catalogue history barely narrows it.</p>
+            <p>A Python source-sink model of the LEO population: 36 altitude shells, active satellites, derelicts and
+              tracked fragments, with drag, collisions and the NASA breakup model. It is driven by the public catalogue
+              (CelesTrak and GCAT, about 71,500 objects), observed solar activity since 1957 and the large known
+              breakups, and checked against ESA and NASA tallies and against MIT's MOCAT-3 capacity results. A
+              variance-based (Sobol') sensitivity study over about 55,000 runs asks which assumptions control the
+              50-to-200-year projections, under two different collision outcome rules. The model's inputs are then
+              fitted to the catalogue's 1957-2010 decays and breakup fragments by MCMC, checked on 2011-2025, and the
+              study is repeated with the fitted values.</p>
+            <div class="tags"><span class="tag">Debris environment</span><span class="tag">Sobol' sensitivity</span><span
+                class="tag">Source-sink model</span><span class="tag">Bayesian calibration</span><span class="tag">Public catalogue</span></div>
+            <p class="outcome"><b>Outcome:</b> over the assumed input ranges, how many fragments a breakup produces
+              carries most of the uncertainty (total index 0.56 for the 100-year fragment count), with the explosion
+              rate of derelicts second (0.23) and drag leading below 700 km; collision avoidance barely registers, and
+              both collision rules agree. Run from 1957 before fitting, the model keeps too much debris (16,400
+              against about 10,000 in 2025). The catalogue history pins down drag and the atmosphere's response to
+              solar activity, but barely narrows fragments per breakup, the explosion rate, disposal or collision
+              avoidance. Fitted, the model holds 11,200 debris objects in 2025, a year it never saw. With drag fixed
+              by the data, the explosion rate (0.61) and constellation disposal (0.21, leading at 200 years with 0.49)
+              drive the projection, and the median 100-year fragment count falls from 40,000 to 27,000. The fit also
+              exposes a limit: one drag value for rocket stages and dead payloads undercounts intact objects after
+              2001. The model reproduces MOCAT-3's satellite capacity within about 20%.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/leo-capacity-uq/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
+              data-full="assets/projects/leo_sobol_total_by_band.png"
+              alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: fragments per breakup leads above 700 km, rising to about 0.64 above 1200 km, with the explosion rate second; fragment ballistic coefficient and air density lead below 700 km, and the two rules agree closely.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_calibration.jpg"
+              data-full="assets/projects/leo_calibration.png"
+              alt="Catalogued LEO stocks from 1957 to 2025 against the model before and after fitting, with 2011-2025 held out: before fitting the debris band sits far above the catalogue after 2000, while the fitted band follows it closely. A bar chart shows that the data fix the drag inputs and the density's solar response but leave fragments per breakup, the explosion rate, disposal, avoidance and lifetime almost unconstrained.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-conjunction">
+          <div>
+            <p class="p-kicker">Conjunction assessment · collision probability</p>
+            <h3>Which collision-probability formulas hold up, and where do they break?</h3>
+            <p class="lede">Foster's and Chan's collision-probability methods stay within about 1% inside the domains their authors state, and are off by up to 28% and a factor of 29 outside them.</p>
+            <p>A Julia benchmark of the short-encounter collision probability, the quantity used in conjunction
+              assessment: the chance that two objects pass within their combined radius, given a Gaussian uncertainty in
+              the encounter plane. Foster and Estes' polar grid, Chan's equal-area series, Alfano's error-function series
+              and Serra et al.'s exact series are implemented from their published descriptions and checked against two
+              independent references, an exact chord integral and a two-dimensional adaptive cubature. The test set is
+              the fourteen published cases of Serra et al. (2016) plus a grid over aspect ratio, object size and miss
+              distance. The maximum probability over covariance scale shows dilution. A browser demo runs a port of
+              every method and is tested against the package before each deploy.</p>
+            <div class="tags"><span class="tag">Collision probability</span><span class="tag">Conjunction
+                assessment</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
+                TypeScript</span></div>
+            <p class="outcome"><b>Outcome:</b> the two references agree to about 1e-14 and give the reference values
+              NASA published for Chan's twelve cases to four digits. Foster's and Chan's published values are
+              reproduced exactly; Alfano's are not. Read from his 2007 summary, his method is about 0.5% low, an open
+              question until the 2005 paper is checked. Inside the domains their authors state, Foster's method stays
+              within 1% and Chan's within 1.1%; outside them Foster is off by up to 28% and Chan by up to a factor of 29.
+              On a very thin covariance (Alfano's case 5), a standard adaptive cubature reports convergence at half the
+              true value, and Serra's exact series needs 38.6 million terms and is limited by rounding, 0.05% off in
+              double precision. 490 tests.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab.jpg"
+              data-full="assets/projects/conjunction_lab.jpg"
+              alt="The ConjunctionLab browser demo: sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-shortarc">
+          <div>
+            <p class="p-kicker">Space domain awareness · Bayesian orbit determination</p>
+            <h3>What a few seconds of angles say about an orbit, and which samplers can be trusted with it</h3>
+            <p class="lede">On short arcs the orbit-class prior, not the data, sets the range, and the least-squares 95% region holds the truth only 36–77% of the time on the shortest arcs.</p>
+            <p>A Python study of the exact posterior of an orbit seen only as a short arc of telescope angles, the case
+              where classical orbit determination has too little data. The posterior in range and range rate is
+              computed on an adaptive grid that follows its ridge inside the admissible region, checked by grid
+              doubling and six-dimensional importance sampling. Three MCMC samplers are written from their papers
+              (delayed-rejection adaptive Metropolis, an affine-invariant ensemble and parallel tempering), and all
+              three pass simulation-based calibration on LEO, GTO and GEO. Least-squares Gaussians in three coordinate
+              sets and an admissible-region Gaussian mixture are then measured against the posterior.</p>
+            <div class="tags"><span class="tag">Admissible region</span><span class="tag">MCMC</span><span
+                class="tag">Simulation-based calibration</span><span class="tag">Too-short arcs</span></div>
+            <p class="outcome"><b>Outcome:</b> on short arcs the orbit-class prior, not the data, sets the range. On a
+              GEO tracklet the posterior range spread stays at the prior's 144–149 km from 30 s to 10 minutes, while
+              the data alone would give 1,900 km even at 10 minutes. Two of the four starting hypotheses were refuted.
+              Equinoctial elements were expected to become Gaussian soonest and are the slowest: their least-squares
+              ellipsoid holds at most 1% of the GEO 10-minute posterior. Two tracklets hours apart gave one mode, not one
+              per revolution number; a second appeared only with 30-second arcs, 5″ noise and a loose prior, and held
+              about 1% of the mass. Least squares does undercover on short arcs: its 95% region contains the truth
+              36–77% of the time on the shortest arcs. The admissible-region mixture covers 95% once each component
+              lets its angles and angular rates co-vary with range and range rate; without that term, as in DeMars and Jah's
+              construction, it covered 0–4% on LEO.
+              Started across the first tracklet's posterior, random-walk and ensemble samplers get stuck away from the true
+              revolution number in most runs on three of the two-tracklet cases; parallel tempering recovers two of
+              those three. Where two modes really exist, none of the three samplers weights them correctly.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_posterior_gallery.jpg"
+              data-full="assets/projects/shortarc_posterior_gallery.png"
+              alt="Reference posteriors of range and range rate for LEO, GTO and GEO objects at five tracklet lengths: the LEO posterior shrinks to a small ellipse around the truth by 80 seconds, the GTO one narrows to a thin diagonal band by 10 minutes, and the GEO one fills the same rectangle set by the class prior at every length.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
+              data-full="assets/projects/shortarc_coverage.png"
+              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent at every class and length.">
           </div>
         </article>
 
@@ -1822,7 +1929,7 @@
               matched the actual RIC error.</p>
             <div class="tags"><span class="tag">EKF / UKF</span><span class="tag">Unscented smoother</span><span
                 class="tag">Batch least squares</span><span class="tag">Maneuver detection</span></div>
-            <p class="outcome"><b>Outcome:</b> the smoother cut epoch position uncertainty from 7.9 m to 29 cm; drag
+            <p class="outcome keep"><b>Outcome:</b> the smoother cut epoch position uncertainty from 7.9 m to 29 cm; drag
               estimates exposed an unannounced maneuver (|ΔV| ≈ 0.4 mm/s) in the day-3/4 data gap; and residuals
               revealed unmodelled per-station range-rate biases. This project is where my interest in covariance
               realism started.</p>
@@ -1850,7 +1957,7 @@
               analytic model across the solar cycle.</p>
             <div class="tags"><span class="tag">Orbit propagation</span><span class="tag">Sun-sync / repeat</span><span
                 class="tag">Differential correction</span><span class="tag">Control budget</span></div>
-            <p class="outcome"><b>Outcome:</b> 13 burns in 66 days (3.1 m/s per year) kept the orbit inside the tube
+            <p class="outcome keep"><b>Outcome:</b> 13 burns in 66 days (3.1 m/s per year) kept the orbit inside the tube
               99.7% of the time; without control, the ground track leaves the tube after 1.9 days.</p>
           </div>
           <div class="p-media">
@@ -1877,7 +1984,7 @@
               thruster error.</p>
             <div class="tags"><span class="tag">MEKF</span><span class="tag">RCS phase-plane control</span><span
                 class="tag">Sensor fusion</span><span class="tag">Monte Carlo</span></div>
-            <p class="outcome"><b>Outcome:</b> after a ~100 s start-up transient, every Monte Carlo run stays inside the
+            <p class="outcome keep"><b>Outcome:</b> after a ~100 s start-up transient, every Monte Carlo run stays inside the
               0.5° dead band; the MEKF finds the gyro bias within about 200 s, and its predicted σ matches the actual
               error spread over 100 runs, so its error bounds can be trusted.</p>
           </div>
@@ -1903,7 +2010,7 @@
               filter, then focused in azimuth and multi-looked a 14.5 km × 2.5 km strip.</p>
             <div class="tags"><span class="tag">SAR</span><span class="tag">Back-projection</span><span class="tag">Matched
                 filtering</span><span class="tag">ALOS PALSAR</span></div>
-            <p class="outcome"><b>Outcome:</b> raw echoes with no visible structure became a sharp image in which the
+            <p class="outcome keep"><b>Outcome:</b> raw echoes with no visible structure became a sharp image in which the
               river, the street grid and individual bright structures stand out.</p>
           </div>
           <div class="p-media">
@@ -1927,7 +2034,7 @@
               and prepared a dataset protocol for a fair comparison.</p>
             <div class="tags"><span class="tag">Detection</span><span class="tag">CNN</span><span
                 class="tag">PyTorch</span></div>
-            <p class="outcome"><b>Outcome:</b> a standardized pipeline for precision/recall benchmarking on EO imagery.
+            <p class="outcome keep"><b>Outcome:</b> a standardized pipeline for precision/recall benchmarking on EO imagery.
             </p>
           </div>
           <div class="p-media two">
@@ -2568,6 +2675,28 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
     }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
     document.querySelectorAll('.reveal').forEach(el => rev.observe(el));
+
+    // Project cards open compact; "Details" shows the write-up and the other figures
+    document.getElementById('projects').classList.add('compact');
+    document.querySelectorAll('#projects .project').forEach(card => {
+      const text = card.firstElementChild;
+      let row = text.querySelector('.p-links');
+      if (!row) { row = document.createElement('p'); row.className = 'p-links'; text.appendChild(row); }
+      const more = card.querySelectorAll('.p-media img').length - 1;
+      const label = 'Details' + (more > 0 ? ` · ${more} more figure${more > 1 ? 's' : ''}` : '');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'more';
+      btn.textContent = label;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        const open = card.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open);
+        btn.textContent = open ? 'Hide details' : label;
+        if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
+      });
+      row.appendChild(btn);
+    });
 
     // Lightbox
     const box = document.getElementById('lightbox');

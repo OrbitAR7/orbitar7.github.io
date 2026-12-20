@@ -781,6 +781,22 @@
       border-top: 0;
     }
 
+    .flagship {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 0 6px;
+      border: 1px solid #c7cfdb;
+      border-radius: 4px;
+      color: var(--ink-2);
+      letter-spacing: 0.06em;
+    }
+
+    .group-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 14px 0 0;
+    }
+
     .jump {
       display: flex;
       flex-wrap: wrap;
@@ -1642,6 +1658,77 @@
               alt="GNSS Explain: the four constellations' orbits around the Earth, the guided briefing on the left, and a simulated phone on the right showing a 3D fix in Riyadh from 35 satellites at PDOP 0.9.">
           </div>
         </article>
+
+        <article class="project reveal" id="proj-leo">
+          <div>
+            <p class="p-kicker">Space sustainability · debris environment &amp; uncertainty</p>
+            <h3>What actually drives long-term debris forecasts in low Earth orbit?</h3>
+            <p class="lede">How many fragments a breakup produces carries most of the uncertainty in 100-year debris forecasts (total index 0.56), and the catalogue history barely narrows it.</p>
+            <p>A Python source-sink model of the LEO population: 36 altitude shells, active satellites, derelicts and
+              tracked fragments, with drag, collisions and the NASA breakup model. It is driven by the public catalogue
+              (CelesTrak and GCAT, about 71,500 objects), observed solar activity since 1957 and the large known
+              breakups, and checked against ESA and NASA tallies and against MIT's MOCAT-3 capacity results. A
+              variance-based (Sobol') sensitivity study over about 55,000 runs asks which assumptions control the
+              50-to-200-year projections, under two different collision outcome rules. The model's inputs are then
+              fitted to the catalogue's 1957-2010 decays and breakup fragments by MCMC, checked on 2011-2025, and the
+              study is repeated with the fitted values.</p>
+            <div class="tags"><span class="tag">Debris environment</span><span class="tag">Sobol' sensitivity</span><span
+                class="tag">Source-sink model</span><span class="tag">Bayesian calibration</span><span class="tag">Public catalogue</span></div>
+            <p class="outcome"><b>Outcome:</b> over the assumed input ranges, how many fragments a breakup produces
+              carries most of the uncertainty (total index 0.56 for the 100-year fragment count), with the explosion
+              rate of derelicts second (0.23) and drag leading below 700 km; collision avoidance barely registers, and
+              both collision rules agree. Run from 1957 before fitting, the model keeps too much debris (16,400
+              against about 10,000 in 2025). The catalogue history pins down drag and the atmosphere's response to
+              solar activity, but barely narrows fragments per breakup, the explosion rate, disposal or collision
+              avoidance. Fitted, the model holds 11,200 debris objects in 2025, a year it never saw. With drag fixed
+              by the data, the explosion rate (0.61) and constellation disposal (0.21, leading at 200 years with 0.49)
+              drive the projection, and the median 100-year fragment count falls from 40,000 to 27,000. The fit also
+              exposes a limit: one drag value for rocket stages and dead payloads undercounts intact objects after
+              2001. The model reproduces MOCAT-3's satellite capacity within about 20%.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/leo-capacity-uq/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
+              data-full="assets/projects/leo_sobol_total_by_band.png"
+              alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: fragments per breakup leads above 700 km, rising to about 0.64 above 1200 km, with the explosion rate second; fragment ballistic coefficient and air density lead below 700 km, and the two rules agree closely.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_calibration.jpg"
+              data-full="assets/projects/leo_calibration.png"
+              alt="Catalogued LEO stocks from 1957 to 2025 against the model before and after fitting, with 2011-2025 held out: before fitting the debris band sits far above the catalogue after 2000, while the fitted band follows it closely. A bar chart shows that the data fix the drag inputs and the density's solar response but leave fragments per breakup, the explosion rate, disposal, avoidance and lifetime almost unconstrained.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-conjunction">
+          <div>
+            <p class="p-kicker">Conjunction assessment · collision probability</p>
+            <h3>Which collision-probability formulas hold up, and where do they break?</h3>
+            <p class="lede">Foster's and Chan's collision-probability methods stay within about 1% inside the domains their authors state, and are off by up to 28% and a factor of 29 outside them.</p>
+            <p>A Julia benchmark of the short-encounter collision probability, the quantity used in conjunction
+              assessment: the chance that two objects pass within their combined radius, given a Gaussian uncertainty in
+              the encounter plane. Foster and Estes' polar grid, Chan's equal-area series, Alfano's error-function series
+              and Serra et al.'s exact series are implemented from their published descriptions and checked against two
+              independent references, an exact chord integral and a two-dimensional adaptive cubature. The test set is
+              the fourteen published cases of Serra et al. (2016) plus a grid over aspect ratio, object size and miss
+              distance. The maximum probability over covariance scale shows dilution. A browser demo runs a port of
+              every method and is tested against the package before each deploy.</p>
+            <div class="tags"><span class="tag">Collision probability</span><span class="tag">Conjunction
+                assessment</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
+                TypeScript</span></div>
+            <p class="outcome"><b>Outcome:</b> the two references agree to about 1e-14 and give the reference values
+              NASA published for Chan's twelve cases to four digits. Foster's and Chan's published values are
+              reproduced exactly; Alfano's are not. Read from his 2007 summary, his method is about 0.5% low, an open
+              question until the 2005 paper is checked. Inside the domains their authors state, Foster's method stays
+              within 1% and Chan's within 1.1%; outside them Foster is off by up to 28% and Chan by up to a factor of 29.
+              On a very thin covariance (Alfano's case 5), a standard adaptive cubature reports convergence at half the
+              true value, and Serra's exact series needs 38.6 million terms and is limited by rounding, 0.05% off in
+              double precision. 490 tests.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab.jpg"
+              data-full="assets/projects/conjunction_lab.jpg"
+              alt="The ConjunctionLab browser demo: sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
+          </div>
+        </article>
         </div>
 
         <h4 class="group-head" id="cislunar">Cislunar orbits and navigation</h4>
@@ -1649,7 +1736,7 @@
         <div class="project-grid">
         <article class="project reveal" id="proj-halokeeping">
           <div>
-            <p class="p-kicker">Astrodynamics · cislunar stationkeeping under uncertainty</p>
+            <p class="p-kicker"><span class="flagship">Flagship</span>Astrodynamics · cislunar stationkeeping under uncertainty</p>
             <h3>Keeping a spacecraft on the Gateway's orbit: what it costs, what navigation sets it, and when the linear analysis breaks</h3>
             <p class="lede">On the Gateway baseline the desaturation impulses, not navigation, set the stationkeeping cost (83% of it in a budget by source), and the standard rule matches Davis et al. (2017) within 7 to 11%.</p>
             <p>The third piece of the NRHO work, as its own Julia package. A spacecraft on the 9:2 near-rectilinear
@@ -1700,40 +1787,9 @@
           </div>
         </article>
 
-        <article class="project reveal" id="proj-lunar">
-          <div>
-            <p class="p-kicker">Navigation · lunar frames &amp; constellations</p>
-            <h3>A navigation constellation for the Moon: frames, frozen orbits and coverage</h3>
-            <p class="lede">Twelve satellites in south-pole frozen orbits give a median PDOP of 2.2 at the pole; 24 in circular orbits cover the whole Moon but are weaker at the poles.</p>
-            <p>A Python simulation of the layers under lunar navigation, starting from the lunar reference frames. It
-              realizes the Moon's Mean Earth and Principal Axis frames, propagates navigation satellites in a
-              degree-3 lunar gravity field with Earth and Sun perturbations, and computes visibility, dilution of
-              precision and single-point position fixes for users anywhere on the surface. The frames and orbits are
-              checked against NAIF SPICE with the DE440 kernels. It models geometry, not signals; the
-              lunar-odts follow-up adds clocks and orbit determination.</p>
-            <div class="tags"><span class="tag">Lunar reference frames</span><span class="tag">Frozen orbits</span><span
-                class="tag">DOP</span><span class="tag">SPICE · DE440</span></div>
-            <p class="outcome"><b>Outcome:</b> the PA-to-ME rotation matches SPICE to 10⁻¹⁹ and gives the 875 m
-              surface offset NAIF quotes. The frozen-orbit design only freezes when inclination is measured from the
-              Earth–Moon orbit plane rather than the lunar equator: over 90 days the argument of periapsis drifts
-              −0.026°/day instead of +0.133°/day. Over 28 days, 12 satellites in south-pole frozen orbits give a median
-              PDOP of 2.2 at the pole and no service at the north pole, while 24 in circular orbits cover the whole
-              Moon (PDOP ≤ 6 for 99.5% of users and times) but are weaker at the poles. 40 tests.</p>
-            <p class="p-links"><a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">Code →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/lunar_south_pole.jpg"
-              data-full="assets/projects/lunar_south_pole.png"
-              alt="User at the lunar south pole over three days: the 12-satellite frozen-orbit constellation keeps 9 to 11 satellites in view and PDOP near 2; the 24-satellite circular one keeps 5 to 8 in view with PDOP spikes up to 20.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/lunar_frozen_orbit.jpg"
-              data-full="assets/projects/lunar_frozen_orbit.png"
-              alt="A 24-hour frozen orbit propagated for 90 days: with inclination measured from the Earth–Moon orbit plane, eccentricity, inclination and argument of periapsis stay bounded; measured from the lunar equator, inclination climbs from 55 to 62 degrees.">
-          </div>
-        </article>
-
         <article class="project reveal" id="proj-odts">
           <div>
-            <p class="p-kicker">Navigation · lunar orbit determination &amp; timing</p>
+            <p class="p-kicker"><span class="flagship">Flagship</span>Navigation · lunar orbit determination &amp; timing</p>
             <h3>What limits a lunar navigation signal: the orbit, the clock or the reference frame?</h3>
             <p class="lede">With Earth tracking alone the orbit sets the error (3.0 m at the 95th percentile, mostly along-track at perilune); with GPS only, the chip-scale atomic clock does.</p>
             <p>A follow-up to the lunar constellation study. For six navigation satellites in lunar frozen orbits, a
@@ -1762,6 +1818,37 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/odts_crosslink_hold.jpg"
               data-full="assets/projects/odts_crosslink_hold.png"
               alt="Crosslinks only after the last ground data: the full 4-D error crosses 40 m after about five days with the assumed clock drift (about two and a half with the datasheet drift), while the error seen by positioning users, with the common clock removed, stays at a few metres for 14 days.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-lunar">
+          <div>
+            <p class="p-kicker">Navigation · lunar frames &amp; constellations</p>
+            <h3>A navigation constellation for the Moon: frames, frozen orbits and coverage</h3>
+            <p class="lede">Twelve satellites in south-pole frozen orbits give a median PDOP of 2.2 at the pole; 24 in circular orbits cover the whole Moon but are weaker at the poles.</p>
+            <p>A Python simulation of the layers under lunar navigation, starting from the lunar reference frames. It
+              realizes the Moon's Mean Earth and Principal Axis frames, propagates navigation satellites in a
+              degree-3 lunar gravity field with Earth and Sun perturbations, and computes visibility, dilution of
+              precision and single-point position fixes for users anywhere on the surface. The frames and orbits are
+              checked against NAIF SPICE with the DE440 kernels. It models geometry, not signals; the
+              lunar-odts follow-up adds clocks and orbit determination.</p>
+            <div class="tags"><span class="tag">Lunar reference frames</span><span class="tag">Frozen orbits</span><span
+                class="tag">DOP</span><span class="tag">SPICE · DE440</span></div>
+            <p class="outcome"><b>Outcome:</b> the PA-to-ME rotation matches SPICE to 10⁻¹⁹ and gives the 875 m
+              surface offset NAIF quotes. The frozen-orbit design only freezes when inclination is measured from the
+              Earth–Moon orbit plane rather than the lunar equator: over 90 days the argument of periapsis drifts
+              −0.026°/day instead of +0.133°/day. Over 28 days, 12 satellites in south-pole frozen orbits give a median
+              PDOP of 2.2 at the pole and no service at the north pole, while 24 in circular orbits cover the whole
+              Moon (PDOP ≤ 6 for 99.5% of users and times) but are weaker at the poles. 40 tests.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/lunar_south_pole.jpg"
+              data-full="assets/projects/lunar_south_pole.png"
+              alt="User at the lunar south pole over three days: the 12-satellite frozen-orbit constellation keeps 9 to 11 satellites in view and PDOP near 2; the 24-satellite circular one keeps 5 to 8 in view with PDOP spikes up to 20.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/lunar_frozen_orbit.jpg"
+              data-full="assets/projects/lunar_frozen_orbit.png"
+              alt="A 24-hour frozen orbit propagated for 90 days: with inclination measured from the Earth–Moon orbit plane, eccentricity, inclination and argument of periapsis stay bounded; measured from the lunar equator, inclination climbs from 55 to 62 degrees.">
           </div>
         </article>
 
@@ -1842,6 +1929,38 @@
         <h4 class="group-head" id="estimation">Estimation and uncertainty</h4>
 
         <div class="project-grid">
+        <article class="project reveal" id="proj-liouville">
+          <div>
+            <p class="p-kicker"><span class="flagship">Flagship</span>Estimation · uncertainty propagation · cislunar</p>
+            <h3>Why refitting a Gaussian only ever adds uncertainty, and when it matters</h3>
+            <p class="lede">On the NRHO the non-Gaussianity peaks at perilune (7.2 nats) and is almost all gone by apolune, so a refit at perilune locks the error in while one at apolune costs 0.036 nats.</p>
+            <p>A follow-up to the NRHO EKF result, as its own Julia package. On orbital flows that preserve phase
+              volume (Kepler, J2 and the Earth–Moon three-body problem), the entropy of the propagated uncertainty is
+              conserved. So its non-Gaussianity equals the growth of its covariance volume, and a filter that refits a
+              Gaussian can only gain volume, never give it back. The package derives and tests a leading-order
+              predictor of that non-Gaussianity from second-order state transition tensors. It also measures how much of the NRHO's
+              perilune non-Gaussianity undoes itself, and tests split-and-merge rules for Gaussian mixtures against
+              the exact posterior.</p>
+            <div class="tags"><span class="tag">Liouville / entropy</span><span class="tag">State transition
+                tensors</span><span class="tag">Gaussian mixtures</span><span class="tag">NRHO</span></div>
+            <p class="outcome"><b>Outcome:</b> for a 10 km, 10 cm/s prior the non-Gaussianity at perilune is 7.2 nats,
+              and 99.9–100% of it is gone again by apolune. A single refit at perilune locks that in for good, while a
+              refit at apolune costs 0.036 nats over three revolutions; repeated perilune refits even put 17–34% of
+              the probability on trajectories that hit the Moon. The predictor is within 10% up to 0.1 nats. Beyond
+              that the exact value follows a closed-form bound that holds for quadratic maps. My hypothesis that
+              splitting in measurement space beats the standard entropy trigger was refuted, and the write-up says so.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_nrho_negentropy.jpg"
+              data-full="assets/projects/liouville_nrho_negentropy.png"
+              alt="Negentropy along three NRHO revolutions for five prior sizes: it spikes by four to eight orders of magnitude at every perilune and falls back by apolune; the irreversible part, dashed, grows slowly.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_refit_ratchet.jpg"
+              data-full="assets/projects/liouville_refit_ratchet.png"
+              alt="Covariance volume of a Gaussian refitted on a schedule against the exact volume: refits at apolune track the exact curve, while any refit at perilune locks in tens of nats.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-mixture">
           <div>
             <p class="p-kicker">Estimation · uncertainty propagation</p>
@@ -1903,69 +2022,6 @@
           </div>
         </article>
 
-        <article class="project reveal" id="proj-liouville">
-          <div>
-            <p class="p-kicker">Estimation · uncertainty propagation · cislunar</p>
-            <h3>Why refitting a Gaussian only ever adds uncertainty, and when it matters</h3>
-            <p class="lede">On the NRHO the non-Gaussianity peaks at perilune (7.2 nats) and is almost all gone by apolune, so a refit at perilune locks the error in while one at apolune costs 0.036 nats.</p>
-            <p>A follow-up to the NRHO EKF result, as its own Julia package. On orbital flows that preserve phase
-              volume (Kepler, J2 and the Earth–Moon three-body problem), the entropy of the propagated uncertainty is
-              conserved. So its non-Gaussianity equals the growth of its covariance volume, and a filter that refits a
-              Gaussian can only gain volume, never give it back. The package derives and tests a leading-order
-              predictor of that non-Gaussianity from second-order state transition tensors. It also measures how much of the NRHO's
-              perilune non-Gaussianity undoes itself, and tests split-and-merge rules for Gaussian mixtures against
-              the exact posterior.</p>
-            <div class="tags"><span class="tag">Liouville / entropy</span><span class="tag">State transition
-                tensors</span><span class="tag">Gaussian mixtures</span><span class="tag">NRHO</span></div>
-            <p class="outcome"><b>Outcome:</b> for a 10 km, 10 cm/s prior the non-Gaussianity at perilune is 7.2 nats,
-              and 99.9–100% of it is gone again by apolune. A single refit at perilune locks that in for good, while a
-              refit at apolune costs 0.036 nats over three revolutions; repeated perilune refits even put 17–34% of
-              the probability on trajectories that hit the Moon. The predictor is within 10% up to 0.1 nats. Beyond
-              that the exact value follows a closed-form bound that holds for quadratic maps. My hypothesis that
-              splitting in measurement space beats the standard entropy trigger was refuted, and the write-up says so.</p>
-            <p class="p-links"><a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_nrho_negentropy.jpg"
-              data-full="assets/projects/liouville_nrho_negentropy.png"
-              alt="Negentropy along three NRHO revolutions for five prior sizes: it spikes by four to eight orders of magnitude at every perilune and falls back by apolune; the irreversible part, dashed, grows slowly.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/liouville_refit_ratchet.jpg"
-              data-full="assets/projects/liouville_refit_ratchet.png"
-              alt="Covariance volume of a Gaussian refitted on a schedule against the exact volume: refits at apolune track the exact curve, while any refit at perilune locks in tens of nats.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-eaf">
-          <div>
-            <p class="p-kicker">Space domain awareness · set-membership estimation</p>
-            <h3>A filter that notices when its prior is wrong: the Epistemic Abductive Filter, by example</h3>
-            <p class="lede">When a stale prior is contradicted, the EAF flags it at the first measurement and keeps the truth inside its region all night, while the UKF is confidently wrong. Its region is about 14 times larger.</p>
-            <p>An independent, readable implementation of Jah's 2026 Epistemic Abductive Filter (EAF), tested on a
-              geostationary satellite that makes an unannounced burn before a ground telescope reacquires it. Instead
-              of a Gaussian, the EAF carries the set of states still consistent with what the user declared, intersects
-              it with each measurement, and when the two do not meet it treats one declaration as false and widens
-              the set to admit the simplest explanation. It is compared with a UKF and with a UKF that was told a burn
-              might have happened, over 20 runs at each burn size from 0 to 10 m/s, with angles-only measurements.</p>
-            <div class="tags"><span class="tag">EAF</span><span class="tag">Set-membership</span><span class="tag">UKF
-                baseline</span><span class="tag">Maneuver detection</span></div>
-            <p class="outcome"><b>Outcome:</b> when the stale prior is contradicted decisively, the EAF detects it at the
-              first measurement and keeps the truth inside its region all night, while the UKF is confidently wrong
-              (truth inside its region at 0% of epochs in the 3 m/s run, against 100% for the EAF). It pays with a
-              region about 14 times larger. The write-up also maps where it fails: a contradiction that builds up
-              slowly is never caught, a widened region can be too large to linearise, and a filter told of a possible
-              burn is more accurate. It ends with a table of when to use which.</p>
-            <p class="p-links"><a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/eaf_quiet_burn_3ms.jpg"
-              data-full="assets/projects/eaf_quiet_burn_3ms.png"
-              alt="One 3 m/s run over eight hours of tracking: the UKF's error stays several times larger than its own region, while the EAF's error stays inside its region throughout.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/eaf_burn_sweep.jpg"
-              data-full="assets/projects/eaf_burn_sweep.png"
-              alt="Twenty runs per burn size from 0 to 10 m/s: the UKF's share of epochs with the truth inside falls steadily with burn size, the EAF's stays at 100% up to 1 m/s and is uneven above, and its region is ten to a hundred times larger.">
-          </div>
-        </article>
-
         <article class="project reveal" id="proj-mars">
           <div>
             <p class="p-kicker">Estimation &amp; control · Mars entry &amp; aerobraking</p>
@@ -2012,79 +2068,10 @@
         </div>
 
         <h4 class="group-head" id="sda">Space domain awareness</h4>
+        <p class="group-note">Two more in this area are with the interactive demos: <a href="#proj-leo">LEO debris
+            forecasts</a> and <a href="#proj-conjunction">collision-probability formulas</a>.</p>
 
         <div class="project-grid">
-        <article class="project reveal" id="proj-leo">
-          <div>
-            <p class="p-kicker">Space sustainability · debris environment &amp; uncertainty</p>
-            <h3>What actually drives long-term debris forecasts in low Earth orbit?</h3>
-            <p class="lede">How many fragments a breakup produces carries most of the uncertainty in 100-year debris forecasts (total index 0.56), and the catalogue history barely narrows it.</p>
-            <p>A Python source-sink model of the LEO population: 36 altitude shells, active satellites, derelicts and
-              tracked fragments, with drag, collisions and the NASA breakup model. It is driven by the public catalogue
-              (CelesTrak and GCAT, about 71,500 objects), observed solar activity since 1957 and the large known
-              breakups, and checked against ESA and NASA tallies and against MIT's MOCAT-3 capacity results. A
-              variance-based (Sobol') sensitivity study over about 55,000 runs asks which assumptions control the
-              50-to-200-year projections, under two different collision outcome rules. The model's inputs are then
-              fitted to the catalogue's 1957-2010 decays and breakup fragments by MCMC, checked on 2011-2025, and the
-              study is repeated with the fitted values.</p>
-            <div class="tags"><span class="tag">Debris environment</span><span class="tag">Sobol' sensitivity</span><span
-                class="tag">Source-sink model</span><span class="tag">Bayesian calibration</span><span class="tag">Public catalogue</span></div>
-            <p class="outcome"><b>Outcome:</b> over the assumed input ranges, how many fragments a breakup produces
-              carries most of the uncertainty (total index 0.56 for the 100-year fragment count), with the explosion
-              rate of derelicts second (0.23) and drag leading below 700 km; collision avoidance barely registers, and
-              both collision rules agree. Run from 1957 before fitting, the model keeps too much debris (16,400
-              against about 10,000 in 2025). The catalogue history pins down drag and the atmosphere's response to
-              solar activity, but barely narrows fragments per breakup, the explosion rate, disposal or collision
-              avoidance. Fitted, the model holds 11,200 debris objects in 2025, a year it never saw. With drag fixed
-              by the data, the explosion rate (0.61) and constellation disposal (0.21, leading at 200 years with 0.49)
-              drive the projection, and the median 100-year fragment count falls from 40,000 to 27,000. The fit also
-              exposes a limit: one drag value for rocket stages and dead payloads undercounts intact objects after
-              2001. The model reproduces MOCAT-3's satellite capacity within about 20%.</p>
-            <p class="p-links"><a href="https://orbitar7.github.io/leo-capacity-uq/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
-              data-full="assets/projects/leo_sobol_total_by_band.png"
-              alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: fragments per breakup leads above 700 km, rising to about 0.64 above 1200 km, with the explosion rate second; fragment ballistic coefficient and air density lead below 700 km, and the two rules agree closely.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/leo_calibration.jpg"
-              data-full="assets/projects/leo_calibration.png"
-              alt="Catalogued LEO stocks from 1957 to 2025 against the model before and after fitting, with 2011-2025 held out: before fitting the debris band sits far above the catalogue after 2000, while the fitted band follows it closely. A bar chart shows that the data fix the drag inputs and the density's solar response but leave fragments per breakup, the explosion rate, disposal, avoidance and lifetime almost unconstrained.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-conjunction">
-          <div>
-            <p class="p-kicker">Conjunction assessment · collision probability</p>
-            <h3>Which collision-probability formulas hold up, and where do they break?</h3>
-            <p class="lede">Foster's and Chan's collision-probability methods stay within about 1% inside the domains their authors state, and are off by up to 28% and a factor of 29 outside them.</p>
-            <p>A Julia benchmark of the short-encounter collision probability, the quantity used in conjunction
-              assessment: the chance that two objects pass within their combined radius, given a Gaussian uncertainty in
-              the encounter plane. Foster and Estes' polar grid, Chan's equal-area series, Alfano's error-function series
-              and Serra et al.'s exact series are implemented from their published descriptions and checked against two
-              independent references, an exact chord integral and a two-dimensional adaptive cubature. The test set is
-              the fourteen published cases of Serra et al. (2016) plus a grid over aspect ratio, object size and miss
-              distance. The maximum probability over covariance scale shows dilution. A browser demo runs a port of
-              every method and is tested against the package before each deploy.</p>
-            <div class="tags"><span class="tag">Collision probability</span><span class="tag">Conjunction
-                assessment</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
-                TypeScript</span></div>
-            <p class="outcome"><b>Outcome:</b> the two references agree to about 1e-14 and give the reference values
-              NASA published for Chan's twelve cases to four digits. Foster's and Chan's published values are
-              reproduced exactly; Alfano's are not. Read from his 2007 summary, his method is about 0.5% low, an open
-              question until the 2005 paper is checked. Inside the domains their authors state, Foster's method stays
-              within 1% and Chan's within 1.1%; outside them Foster is off by up to 28% and Chan by up to a factor of 29.
-              On a very thin covariance (Alfano's case 5), a standard adaptive cubature reports convergence at half the
-              true value, and Serra's exact series needs 38.6 million terms and is limited by rounding, 0.05% off in
-              double precision. 490 tests.</p>
-            <p class="p-links"><a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab.jpg"
-              data-full="assets/projects/conjunction_lab.jpg"
-              alt="The ConjunctionLab browser demo: sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
-          </div>
-        </article>
-
         <article class="project reveal" id="proj-shortarc">
           <div>
             <p class="p-kicker">Space domain awareness · Bayesian orbit determination</p>
@@ -2121,6 +2108,37 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
               data-full="assets/projects/shortarc_coverage.png"
               alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent at every class and length.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-eaf">
+          <div>
+            <p class="p-kicker">Space domain awareness · set-membership estimation</p>
+            <h3>A filter that notices when its prior is wrong: the Epistemic Abductive Filter, by example</h3>
+            <p class="lede">When a stale prior is contradicted, the EAF flags it at the first measurement and keeps the truth inside its region all night, while the UKF is confidently wrong. Its region is about 14 times larger.</p>
+            <p>An independent, readable implementation of Jah's 2026 Epistemic Abductive Filter (EAF), tested on a
+              geostationary satellite that makes an unannounced burn before a ground telescope reacquires it. Instead
+              of a Gaussian, the EAF carries the set of states still consistent with what the user declared, intersects
+              it with each measurement, and when the two do not meet it treats one declaration as false and widens
+              the set to admit the simplest explanation. It is compared with a UKF and with a UKF that was told a burn
+              might have happened, over 20 runs at each burn size from 0 to 10 m/s, with angles-only measurements.</p>
+            <div class="tags"><span class="tag">EAF</span><span class="tag">Set-membership</span><span class="tag">UKF
+                baseline</span><span class="tag">Maneuver detection</span></div>
+            <p class="outcome"><b>Outcome:</b> when the stale prior is contradicted decisively, the EAF detects it at the
+              first measurement and keeps the truth inside its region all night, while the UKF is confidently wrong
+              (truth inside its region at 0% of epochs in the 3 m/s run, against 100% for the EAF). It pays with a
+              region about 14 times larger. The write-up also maps where it fails: a contradiction that builds up
+              slowly is never caught, a widened region can be too large to linearise, and a filter told of a possible
+              burn is more accurate. It ends with a table of when to use which.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/eaf_quiet_burn_3ms.jpg"
+              data-full="assets/projects/eaf_quiet_burn_3ms.png"
+              alt="One 3 m/s run over eight hours of tracking: the UKF's error stays several times larger than its own region, while the EAF's error stays inside its region throughout.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/eaf_burn_sweep.jpg"
+              data-full="assets/projects/eaf_burn_sweep.png"
+              alt="Twenty runs per burn size from 0 to 10 m/s: the UKF's share of epochs with the truth inside falls steadily with burn size, the EAF's stays at 100% up to 1 m/s and is uneven above, and its region is ten to a hundred times larger.">
           </div>
         </article>
         </div>

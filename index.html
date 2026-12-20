@@ -1285,6 +1285,63 @@
 
         <h3 class="sub-head sub-head-first" id="recent">Recent work <span>independent · 2026</span></h3>
 
+        <article class="project reveal" id="proj-cislunar-explain">
+          <div>
+            <p class="p-kicker">Astrodynamics · interactive explainer</p>
+            <h3>Cislunar Explain: the Gateway's orbit in 3D, from the three-body problem to lunar navigation</h3>
+            <p>A full-screen browser app that puts the NRHO work in one place, as six guided chapters. It opens on a
+              spacecraft coming over the Moon's north pole on the 9:2 near-rectilinear halo orbit, with the Earth
+              behind, and then pulls back to the zero-velocity walls of the three-body problem. Later chapters follow
+              the L2 halo family down to the NRHO, then 1,000 possible spacecraft integrated in a web worker as their
+              cloud bends into a banana through perilune. After that comes a year of stationkeeping played back from
+              eight Monte Carlo trials with their real deviations magnified, then Deep Space Network tracking with the
+              Kalman filter's covariance riding along. The last chapter covers two proposed navigation constellations
+              for the lunar south pole. Each chapter is built on one of my packages (orbital-mechanics-jl,
+              LiouvilleMixtures.jl, HaloKeeping.jl, lunar-gnss-sim, lunar-odts) and takes its numbers from them.</p>
+            <div class="tags"><span class="tag">CR3BP · NRHO</span><span class="tag">Uncertainty
+                propagation</span><span class="tag">Stationkeeping · navigation</span><span class="tag">TypeScript ·
+                three.js</span></div>
+            <p class="outcome"><b>Outcome:</b> runs in any browser with no install. The orbits are integrated live by
+              a DOP853 port that matches the Julia trajectory of the NRHO to 1e-9 at 201 epochs, and 40 tests check
+              the browser against the pinned packages: particles and mixtures at perilune, the stationkeeping
+              playback, the filter's knowledge at each burn and the constellation's DOP.
+              <a href="https://orbitar7.github.io/Cislunar_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a>
+              · <a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain.jpg"
+              data-full="assets/projects/cislunar_explain.jpg"
+              alt="Cislunar Explain, chapter 1: a spacecraft on the 9:2 NRHO coming over the textured Moon with the Earth behind, and the guided briefing on the left.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-gnss-explain">
+          <div>
+            <p class="p-kicker">Navigation · teaching</p>
+            <h3>GNSS Explain: a satellite navigation simulator for the classroom</h3>
+            <p>An interactive browser simulation I built as a teaching aid for courses on satellite
+              navigation. GPS, Galileo, GLONASS and BeiDou satellites fly at positions propagated from today's CelesTrak
+              element sets, and a simulated phone in Riyadh acquires their signals and solves for position and time.
+              Between the two sits a full receiver model: link budget and C/N₀, assisted and cold-start acquisition,
+              Sagnac-corrected light time, ionosphere, troposphere, multipath and street-canyon reflections, and a
+              weighted least-squares solver with one clock per constellation. Thirteen guided chapters use the live
+              simulation, from why a receiver needs four satellites to how geometry and buildings degrade a fix.</p>
+            <div class="tags"><span class="tag">GNSS receiver model</span><span class="tag">Weighted least
+                squares</span><span class="tag">SGP4</span><span class="tag">TypeScript · CesiumJS</span></div>
+            <p class="outcome"><b>Outcome:</b> a working classroom tool that runs in any browser with no install. In
+              open sky over Riyadh it gets an assisted 3D fix in about 10 s from 35 satellites across four
+              constellations (PDOP 0.9, about 6 m horizontal at 95%), and an instructor can move the receiver into a
+              street canyon or indoors and show the fix degrade. 39 tests.
+              <a href="https://orbitar7.github.io/GNSS_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a>
+              · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/gnss_explain.jpg"
+              data-full="assets/projects/gnss_explain.jpg"
+              alt="GNSS Explain: the four constellations' orbits around the Earth, the guided briefing on the left, and a simulated phone on the right showing a 3D fix in Riyadh from 35 satellites at PDOP 0.9.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-mixture">
           <div>
             <p class="p-kicker">Estimation · uncertainty propagation</p>
@@ -1705,63 +1762,6 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
               data-full="assets/projects/shortarc_coverage.png"
               alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent at every class and length.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-cislunar-explain">
-          <div>
-            <p class="p-kicker">Astrodynamics · interactive explainer</p>
-            <h3>Cislunar Explain: the Gateway's orbit in 3D, from the three-body problem to lunar navigation</h3>
-            <p>A full-screen browser app that puts the NRHO work in one place, as six guided chapters. It opens on a
-              spacecraft coming over the Moon's north pole on the 9:2 near-rectilinear halo orbit, with the Earth
-              behind, and then pulls back to the zero-velocity walls of the three-body problem. Later chapters follow
-              the L2 halo family down to the NRHO, then 1,000 possible spacecraft integrated in a web worker as their
-              cloud bends into a banana through perilune. After that comes a year of stationkeeping played back from
-              eight Monte Carlo trials with their real deviations magnified, then Deep Space Network tracking with the
-              Kalman filter's covariance riding along. The last chapter covers two proposed navigation constellations
-              for the lunar south pole. Each chapter is built on one of my packages (orbital-mechanics-jl,
-              LiouvilleMixtures.jl, HaloKeeping.jl, lunar-gnss-sim, lunar-odts) and takes its numbers from them.</p>
-            <div class="tags"><span class="tag">CR3BP · NRHO</span><span class="tag">Uncertainty
-                propagation</span><span class="tag">Stationkeeping · navigation</span><span class="tag">TypeScript ·
-                three.js</span></div>
-            <p class="outcome"><b>Outcome:</b> runs in any browser with no install. The orbits are integrated live by
-              a DOP853 port that matches the Julia trajectory of the NRHO to 1e-9 at 201 epochs, and 40 tests check
-              the browser against the pinned packages: particles and mixtures at perilune, the stationkeeping
-              playback, the filter's knowledge at each burn and the constellation's DOP.
-              <a href="https://orbitar7.github.io/Cislunar_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a>
-              · <a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain.jpg"
-              data-full="assets/projects/cislunar_explain.jpg"
-              alt="Cislunar Explain, chapter 1: a spacecraft on the 9:2 NRHO coming over the textured Moon with the Earth behind, and the guided briefing on the left.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-gnss-explain">
-          <div>
-            <p class="p-kicker">Navigation · teaching</p>
-            <h3>GNSS Explain: a satellite navigation simulator for the classroom</h3>
-            <p>An interactive browser simulation I built as a teaching aid for courses on satellite
-              navigation. GPS, Galileo, GLONASS and BeiDou satellites fly at positions propagated from today's CelesTrak
-              element sets, and a simulated phone in Riyadh acquires their signals and solves for position and time.
-              Between the two sits a full receiver model: link budget and C/N₀, assisted and cold-start acquisition,
-              Sagnac-corrected light time, ionosphere, troposphere, multipath and street-canyon reflections, and a
-              weighted least-squares solver with one clock per constellation. Thirteen guided chapters use the live
-              simulation, from why a receiver needs four satellites to how geometry and buildings degrade a fix.</p>
-            <div class="tags"><span class="tag">GNSS receiver model</span><span class="tag">Weighted least
-                squares</span><span class="tag">SGP4</span><span class="tag">TypeScript · CesiumJS</span></div>
-            <p class="outcome"><b>Outcome:</b> a working classroom tool that runs in any browser with no install. In
-              open sky over Riyadh it gets an assisted 3D fix in about 10 s from 35 satellites across four
-              constellations (PDOP 0.9, about 6 m horizontal at 95%), and an instructor can move the receiver into a
-              street canyon or indoors and show the fix degrade. 39 tests.
-              <a href="https://orbitar7.github.io/GNSS_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a>
-              · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/gnss_explain.jpg"
-              data-full="assets/projects/gnss_explain.jpg"
-              alt="GNSS Explain: the four constellations' orbits around the Earth, the guided briefing on the left, and a simulated phone on the right showing a 3D fix in Riyadh from 35 satellites at PDOP 0.9.">
           </div>
         </article>
 

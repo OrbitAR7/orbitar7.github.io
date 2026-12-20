@@ -847,47 +847,6 @@
     }
 
     /* ---------- Software ---------- */
-    .repo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .repo {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      background: #fff;
-      color: inherit;
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-    }
-
-    .repo:hover {
-      text-decoration: none;
-      border-color: #b9c6dd;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      transform: translateY(-2px);
-    }
-
-    .repo-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px 12px;
-      margin-bottom: 8px;
-    }
-
-    .repo h3 {
-      font-family: var(--mono);
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--accent);
-      word-break: break-word;
-    }
-
     .lang {
       display: inline-flex;
       align-items: center;
@@ -904,13 +863,6 @@
       display: inline-block;
     }
 
-    .repo p {
-      color: var(--ink-2);
-      font-size: 0.95rem;
-      flex: 1;
-      margin-bottom: 14px;
-    }
-
     .repo-group {
       font-family: var(--mono);
       font-size: 0.78rem;
@@ -922,6 +874,41 @@
 
     .repo-group:first-child {
       margin-top: 0;
+    }
+
+    .repo-behind {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 980px;
+    }
+
+    .repo-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 40px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .repo-list li {
+      padding-left: 14px;
+      border-left: 2px solid var(--line);
+    }
+
+    .r-name {
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      margin-right: 10px;
+    }
+
+    .repo-list p {
+      color: var(--ink-2);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-top: 2px;
     }
 
     /* ---------- Courses ---------- */
@@ -1213,9 +1200,6 @@
         grid-template-columns: 1fr;
       }
 
-      .repo-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     @media (max-width: 860px) {
@@ -1308,8 +1292,11 @@
         padding: 40px 18px 4px;
       }
 
-      .course-grid,
-      .repo-grid {
+      .repo-list {
+        grid-template-columns: 1fr;
+      }
+
+      .course-grid {
         grid-template-columns: 1fr;
       }
 
@@ -2232,244 +2219,44 @@
           </div>
         </div>
 
-        <p class="repo-group">Navigation &amp; GNSS</p>
-        <div class="repo-grid">
-          <a class="repo reveal" href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>GNSS_Explain</h3><span class="lang"><i style="background:#3178c6"></i>TypeScript</span>
-            </div>
-            <p>Browser simulator of multi-constellation GNSS positioning for teaching: live orbits, receiver link
-              budget and acquisition, error models and a weighted least-squares fix. Runs online with no install.</p>
-            <div class="tags"><span class="tag plain">GNSS</span><span class="tag plain">teaching</span><span
-                class="tag plain">CesiumJS</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>lunar-gnss-sim</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>Lunar ME and PA frames checked against SPICE/DE440, frozen elliptical orbits, and south-pole versus
-              global navigation constellations with DOP and single-point fixes. 40 tests.</p>
-            <div class="tags"><span class="tag plain">lunar navigation</span><span class="tag plain">frames</span><span
-                class="tag plain">DOP</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/lunar-odts" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>lunar-odts</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>Orbit determination and time synchronisation for a lunar navigation constellation: a square-root
-              information filter with consider parameters, lunar time scales, clock models and the LunaNet
-              signal-in-space error. 473 tests.</p>
-            <div class="tags"><span class="tag plain">lunar navigation</span><span class="tag plain">consider
-                covariance</span><span class="tag plain">clocks</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/gnss-integrity-raim" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>gnss-integrity-raim</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>Snapshot RAIM: chi-square fault detection and exclusion, slope-based protection levels and a Monte Carlo
-              Stanford diagram. Tests confirm the false-alarm and missed-detection rates match Pfa and Pmd.</p>
-            <div class="tags"><span class="tag plain">integrity</span><span class="tag plain">FDE</span><span
-                class="tag plain">protection levels</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/gnss-pseudorange-solver" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>gnss-pseudorange-solver</h3><span class="lang"><i style="background:#f34b7d"></i>C++</span>
-            </div>
-            <p>Header-only single-point positioning: Gauss–Newton least squares with Sagnac correction and DOP, tested
-              against known truth (Monte Carlo error matches PDOP × σ).</p>
-            <div class="tags"><span class="tag plain">GNSS</span><span class="tag plain">least squares</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/constellation-dop-analyzer" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>constellation-dop-analyzer</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>Dilution of precision from real TLEs (GPS, Galileo, BeiDou, Starlink) across latitude and elevation mask,
-              for comparing LEO and MEO navigation geometry.</p>
-            <div class="tags"><span class="tag plain">SGP4</span><span class="tag plain">DOP</span><span
-                class="tag plain">LEO-PNT</span></div>
-          </a>
-        </div>
+        <p class="repo-group">Code behind the projects above</p>
+        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a></p>
 
-        <p class="repo-group">Estimation &amp; attitude</p>
-        <div class="repo-grid">
-          <a class="repo reveal" href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>EstimationToolkit.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
-            </div>
-            <p>37 estimation filters behind one interface (sigma-point, IMM/GPB multiple-model, particle flow, adaptive
-              Gaussian mixture), 869 tests, and orbit examples on maneuver detection, non-Gaussian uncertainty and
-              navigation on a lunar halo orbit.</p>
-            <div class="tags"><span class="tag plain">Kalman</span><span class="tag plain">particle filters</span><span
-                class="tag plain">Gaussian mixtures</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>LiouvilleMixtures.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
-            </div>
-            <p>Entropy accounting for Gaussian and mixture uncertainty propagation on volume-preserving orbits: the
-              refit ratchet, reversible non-Gaussianity on the NRHO, a tensor-based predictor and its bound.</p>
-            <div class="tags"><span class="tag plain">uncertainty</span><span class="tag plain">NRHO</span><span
-                class="tag plain">Gaussian mixtures</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/eaf-explained" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>eaf-explained</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>The Epistemic Abductive Filter by example: set-membership updates, the emptiness test and widening,
-              against a UKF on an unannounced GEO maneuver; where it works and where it fails.</p>
-            <div class="tags"><span class="tag plain">EAF</span><span class="tag plain">set-membership</span><span
-                class="tag plain">SDA</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>short-arc-posterior</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>Exact Bayesian posteriors of orbits from angles-only too-short arcs: a reference posterior, three MCMC
-              samplers with simulation-based calibration, and Gaussian and admissible-region approximations measured
-              against it. 203 tests.</p>
-            <div class="tags"><span class="tag plain">MCMC</span><span class="tag plain">admissible region</span><span
-                class="tag plain">initial orbit determination</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/attitude-triad-quest-mekf" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>attitude-triad-quest-mekf</h3><span class="lang"><i style="background:#e16737"></i>MATLAB</span>
-            </div>
-            <p>Attitude determination compared three ways: TRIAD, the SVD solution of Wahba's problem, and a
-              multiplicative EKF with gyro-bias estimation.</p>
-            <div class="tags"><span class="tag plain">attitude</span><span class="tag plain">MEKF</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>mars-density-estimation</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
-            </div>
-            <p>Estimating Mars atmosphere density during entry and aerobraking: process-noise design for a consistent
-              filter, how early a filter can predict the heat rate at periapsis, and what its estimates buy in
-              aerobraking corridor control.</p>
-            <div class="tags"><span class="tag plain">Mars</span><span class="tag plain">EKF / UKF</span><span
-                class="tag plain">aerobraking</span></div>
-          </a>
-        </div>
-
-        <p class="repo-group">Astrodynamics</p>
-        <div class="repo-grid">
-          <a class="repo reveal" href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>HaloKeeping.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
-            </div>
-            <p>Stationkeeping on the 9:2 NRHO under navigation, execution and SRP errors: x-axis crossing, Floquet and
-              LQ control, a Kalman filter in the loop on simulated DSN tracking, Monte Carlo against linear covariance
-              analysis, where and how often to burn, checked against published NASA studies. 551 tests.</p>
-            <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">stationkeeping</span><span
-                class="tag plain">covariance analysis</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>Cislunar_Explain</h3><span class="lang"><i style="background:#3178c6"></i>TypeScript</span>
-            </div>
-            <p>Interactive 3D explainer of the 9:2 NRHO in six chapters: three-body dynamics, the halo family,
-              uncertainty, stationkeeping, DSN navigation and a lunar navigation constellation, tested against the
-              research packages it draws on. Runs online with no install.</p>
-            <div class="tags"><span class="tag plain">NRHO</span><span class="tag plain">three.js</span><span
-                class="tag plain">interactive</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>PicardChebyshevNRHO.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
-            </div>
-            <p>Picard-Chebyshev iteration, a Gauss-Legendre symplectic method in Sundman time and Vern9 on the 9:2 NRHO:
-              state and STM accuracy, symplectic defect and cost over many revolutions, checked against a
-              double-double reference and published navigation uncertainty. 190 tests.</p>
-            <div class="tags"><span class="tag plain">MCPI</span><span class="tag plain">symplectic
-                integration</span><span class="tag plain">NRHO</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>leo-capacity-uq</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>Source-sink model of the LEO debris environment driven by the public catalogue, with a Sobol' sensitivity
-              study of 50-to-200-year projections, fitted to the catalogue history by MCMC. 193 tests.</p>
-            <div class="tags"><span class="tag plain">space debris</span><span class="tag plain">Sobol'</span><span
-                class="tag plain">space sustainability</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>ConjunctionLab.jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
-            </div>
-            <p>Short-encounter collision probability: Foster, Chan, Alfano and Serra et al. against two independent
-              references and the published test cases, with a browser demo. 490 tests.</p>
-            <div class="tags"><span class="tag plain">conjunction assessment</span><span class="tag plain">collision
-                probability</span><span class="tag plain">dilution</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>orbital-mechanics-jl</h3><span class="lang"><i style="background:#a270ba"></i>Julia</span>
-            </div>
-            <p>Three-body dynamics: Lagrange points, halo-orbit correction and continuation down to the 9:2 NRHO, with
-              Lambert transfers and Earth–Mars launch-energy maps. 516 tests against textbook and published values.</p>
-            <div class="tags"><span class="tag plain">CR3BP</span><span class="tag plain">halo orbits</span><span
-                class="tag plain">Lambert</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/tle-sgp4-cpp" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>tle-sgp4-cpp</h3><span class="lang"><i style="background:#f34b7d"></i>C++</span>
-            </div>
-            <p>Header-only SGP4 for near-Earth TLEs, written from Vallado et al. (2006) and matching the reference
-              implementation to under a micrometre over three days.</p>
-            <div class="tags"><span class="tag plain">SGP4</span><span class="tag plain">TLE</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/orbit-propagator-cpp" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>orbit-propagator-cpp</h3><span class="lang"><i style="background:#f34b7d"></i>C++</span>
-            </div>
-            <p>Header-only two-body + J2 propagator (RK4), validated against analytic results: 0.2 m closure over 10
-              orbits and J2 nodal drift within 0.2% of theory.</p>
-            <div class="tags"><span class="tag plain">J2</span><span class="tag plain">RK4</span></div>
-          </a>
-        </div>
-
-        <p class="repo-group">Simulation &amp; geodesy</p>
-        <div class="repo-grid">
-          <a class="repo reveal" href="https://github.com/OrbitAR7/basilisk-link-budget" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>basilisk-link-budget</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>Tests for Basilisk's ground-station and downlink modules against an independent analytic model (range and
-              elevation agree to 1e-12), plus an RF link budget showing where geometry-only access overstates data
-              return.</p>
-            <div class="tags"><span class="tag plain">Basilisk</span><span class="tag plain">link budget</span></div>
-          </a>
-          <a class="repo reveal" href="https://github.com/OrbitAR7/gibbs-phenomenon-visualizer" target="_blank"
-            rel="noopener noreferrer">
-            <div class="repo-top">
-              <h3>gibbs-phenomenon-visualizer</h3><span class="lang"><i style="background:#3572A5"></i>Python</span>
-            </div>
-            <p>Truncation ringing when regional masks are expanded in spherical harmonics, a problem related to leakage
-              in basin-scale gravity estimates.</p>
-            <div class="tags"><span class="tag plain">spherical harmonics</span><span class="tag plain">geodesy</span>
-            </div>
-          </a>
-        </div>
+        <p class="repo-group">Other tools</p>
+        <ul class="repo-list">
+          <li class="reveal"><a class="r-name" href="https://github.com/OrbitAR7/gnss-integrity-raim" target="_blank" rel="noopener noreferrer">gnss-integrity-raim</a><span
+              class="lang"><i style="background:#3572A5"></i>Python</span>
+            <p>Snapshot RAIM with chi-square fault detection and exclusion and slope-based protection levels; tests check the false-alarm and missed-detection rates against Pfa and Pmd.</p>
+          </li>
+          <li class="reveal"><a class="r-name" href="https://github.com/OrbitAR7/gnss-pseudorange-solver" target="_blank" rel="noopener noreferrer">gnss-pseudorange-solver</a><span
+              class="lang"><i style="background:#f34b7d"></i>C++</span>
+            <p>Header-only single-point positioning with Gauss–Newton least squares, Sagnac correction and DOP; its Monte Carlo error matches PDOP × σ.</p>
+          </li>
+          <li class="reveal"><a class="r-name" href="https://github.com/OrbitAR7/constellation-dop-analyzer" target="_blank" rel="noopener noreferrer">constellation-dop-analyzer</a><span
+              class="lang"><i style="background:#3572A5"></i>Python</span>
+            <p>Dilution of precision from real TLEs for GPS, Galileo, BeiDou and Starlink, by latitude and elevation mask.</p>
+          </li>
+          <li class="reveal"><a class="r-name" href="https://github.com/OrbitAR7/attitude-triad-quest-mekf" target="_blank" rel="noopener noreferrer">attitude-triad-quest-mekf</a><span
+              class="lang"><i style="background:#e16737"></i>MATLAB</span>
+            <p>TRIAD, the SVD solution of Wahba's problem and a multiplicative EKF with gyro-bias estimation, compared on the same attitude problem.</p>
+          </li>
+          <li class="reveal"><a class="r-name" href="https://github.com/OrbitAR7/tle-sgp4-cpp" target="_blank" rel="noopener noreferrer">tle-sgp4-cpp</a><span
+              class="lang"><i style="background:#f34b7d"></i>C++</span>
+            <p>Header-only SGP4 written from Vallado et al. (2006), matching the reference implementation to under a micrometre over three days.</p>
+          </li>
+          <li class="reveal"><a class="r-name" href="https://github.com/OrbitAR7/orbit-propagator-cpp" target="_blank" rel="noopener noreferrer">orbit-propagator-cpp</a><span
+              class="lang"><i style="background:#f34b7d"></i>C++</span>
+            <p>Header-only two-body + J2 propagator: 0.2 m closure over 10 orbits and J2 nodal drift within 0.2% of theory.</p>
+          </li>
+          <li class="reveal"><a class="r-name" href="https://github.com/OrbitAR7/basilisk-link-budget" target="_blank" rel="noopener noreferrer">basilisk-link-budget</a><span
+              class="lang"><i style="background:#3572A5"></i>Python</span>
+            <p>Tests for Basilisk's ground-station and downlink modules against an analytic model, plus a link budget showing where geometry-only access overstates data return.</p>
+          </li>
+          <li class="reveal"><a class="r-name" href="https://github.com/OrbitAR7/gibbs-phenomenon-visualizer" target="_blank" rel="noopener noreferrer">gibbs-phenomenon-visualizer</a><span
+              class="lang"><i style="background:#3572A5"></i>Python</span>
+            <p>Truncation ringing when regional masks are expanded in spherical harmonics, a problem related to leakage in basin-scale gravity estimates.</p>
+          </li>
+        </ul>
       </div>
     </section>
 

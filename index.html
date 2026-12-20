@@ -305,12 +305,55 @@
       border-bottom: 1px solid var(--line);
     }
 
+    /* Section tints: each section has its own near-white colour; cards stay white */
+    #about { --tint: #FFFBEB; --tint-mark: #FCD34D; }
+    #experience { --tint: #F0FDF4; --tint-mark: #86EFAC; }
+    #projects { --tint: #EFF6FF; --tint-mark: #93C5FD; }
+    #software { --tint: #F5F3FF; --tint-mark: #C4B5FD; }
+    #courses { --tint: #FFF7ED; --tint-mark: #FDBA74; }
+    #outside { --tint: #F0FDFA; --tint-mark: #5EEAD4; }
+
+    #about,
+    #experience,
+    #projects,
+    #software,
+    #courses,
+    #outside {
+      background: var(--tint);
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      border-bottom: 0;
+    }
+
+    .sec-num::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--tint-mark, var(--accent));
+      vertical-align: middle;
+      margin: -2px 8px 0 0;
+    }
+
     .sec-head {
       display: grid;
       grid-template-columns: 220px 1fr;
       gap: 40px;
       margin-bottom: 48px;
-      align-items: end;
+      align-items: start;
+    }
+
+    /* side labels sit level with the first line of the section heading */
+    @media (min-width: 861px) {
+
+      .sec-head .sec-num,
+      .about-grid .sec-num {
+        padding-top: 0.85rem;
+      }
+
+      .outside .sec-num {
+        padding-top: 0.3rem;
+      }
     }
 
     .sec-num {
@@ -615,7 +658,7 @@
     }
 
     .compact .project-grid.two {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .compact .project-grid .project {
@@ -646,7 +689,7 @@
     .compact .project-grid .p-media img:first-child {
       display: block;
       width: 100%;
-      height: 170px;
+      height: 140px;
       max-height: none;
       object-fit: contain;
       border: 0;
@@ -655,7 +698,11 @@
     }
 
     .compact .project-grid.two .p-media img:first-child {
-      height: 250px;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      padding: 0;
+      background: #0b1220;
     }
 
     .compact .project-grid h3 + p:not(.lede),
@@ -665,9 +712,18 @@
       display: none;
     }
 
+    /* the group heading already names the area, so tiles drop the kicker but keep the Flagship label */
     .compact .project-grid .p-kicker {
-      font-size: 0.7rem;
-      margin-bottom: 6px;
+      font-size: 0;
+      margin-bottom: 8px;
+    }
+
+    .compact .project-grid .p-kicker:not(:has(.flagship)) {
+      display: none;
+    }
+
+    .compact .project-grid .p-kicker .flagship {
+      font-size: 0.66rem;
     }
 
     .compact .project-grid h3 {
@@ -698,7 +754,7 @@
       padding: 2px 8px;
     }
 
-    .compact .project-grid .tag:nth-child(n+4) {
+    .compact .project-grid .tag:nth-child(n+3) {
       display: none;
     }
 
@@ -804,6 +860,7 @@
     }
 
     .jump a {
+      background: #fff;
       font-family: var(--mono);
       font-size: 0.76rem;
       padding: 4px 11px;
@@ -1254,7 +1311,8 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .compact .project-grid {
+      .compact .project-grid,
+      .compact .project-grid.two {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -1345,9 +1403,11 @@
         grid-template-columns: 1fr;
       }
 
-      .compact .project-grid .p-media img:first-child,
-      .compact .project-grid.two .p-media img:first-child {
-        height: 150px;
+      /* phones: study figures are too small to read in a tile, so they wait for Details;
+         the four demos keep their scene */
+      .compact .project-grid:not(.two) .project .p-media,
+      .compact .project-grid .project .tags {
+        display: none;
       }
 
       .p-modal {
@@ -1626,9 +1686,9 @@
             <p class="p-links"><a href="https://orbitar7.github.io/Cislunar_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain.jpg"
-              data-full="assets/projects/cislunar_explain.jpg"
-              alt="Cislunar Explain, chapter 1: a spacecraft on the 9:2 NRHO coming over the textured Moon with the Earth behind, and the guided briefing on the left.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain_scene.jpg"
+              data-full="assets/projects/cislunar_explain_ch3.jpg"
+              alt="Cislunar Explain, chapter 3: a cloud of 1,000 possible spacecraft, each integrated in the browser, bending into a banana along the 9:2 NRHO as it passes over the Moon, with the best single Gaussian drawn as a green ellipse and the Earth in the distance.">
           </div>
         </article>
 
@@ -1653,9 +1713,9 @@
             <p class="p-links"><a href="https://orbitar7.github.io/GNSS_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/gnss_explain.jpg"
+            <img class="zoom" loading="lazy" src="assets/thumbs/gnss_explain_scene.jpg"
               data-full="assets/projects/gnss_explain.jpg"
-              alt="GNSS Explain: the four constellations' orbits around the Earth, the guided briefing on the left, and a simulated phone on the right showing a 3D fix in Riyadh from 35 satellites at PDOP 0.9.">
+              alt="GNSS Explain: the GPS, Galileo, GLONASS and BeiDou orbits around the Earth, with lines from the receiver in Riyadh to the satellites it tracks; the full view adds the guided briefing and a simulated phone showing a 3D fix from 35 satellites at PDOP 0.9.">
           </div>
         </article>
 
@@ -1688,6 +1748,9 @@
             <p class="p-links"><a href="https://orbitar7.github.io/leo-capacity-uq/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_capacity_demo.jpg"
+              data-full="assets/projects/leo_capacity_demo.jpg"
+              alt="The leo-capacity-uq browser demo: the Earth in 2026 surrounded by the LEO population, one dot per ten catalogued-size objects, coloured as active satellites, derelicts and fragments.">
             <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
               data-full="assets/projects/leo_sobol_total_by_band.png"
               alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: fragments per breakup leads above 700 km, rising to about 0.64 above 1200 km, with the explosion rate second; fragment ballistic coefficient and air density lead below 700 km, and the two rules agree closely.">
@@ -1724,9 +1787,9 @@
             <p class="p-links"><a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab.jpg"
+            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab_scene.jpg"
               data-full="assets/projects/conjunction_lab.jpg"
-              alt="The ConjunctionLab browser demo: sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
+              alt="The ConjunctionLab browser demo, 3D encounter view: the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane, with the collision tube around the primary. The full view adds sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
           </div>
         </article>
         </div>
@@ -2630,7 +2693,7 @@
     </section>
 
     <!-- Outside -->
-    <section class="alt">
+    <section class="alt" id="outside">
       <div class="wrap outside">
         <p class="sec-num">06 · Outside work</p>
         <div class="reveal">

@@ -1540,7 +1540,8 @@
               <p class="evidence"><a href="#proj-jahsat">EKF/UKF orbit determination</a> · <a
                   href="#proj-terrasarx">TerraSAR-X orbit control</a> · <a href="#proj-halo">lunar halo orbits &amp;
                   Mars transfers</a> · <a href="#proj-halokeeping">NRHO stationkeeping &amp; burn placement</a> · <a
-                  href="#proj-picard">Picard-Chebyshev propagation</a> · <a href="#proj-mars">aerobraking corridor
+                  href="#proj-picard">Picard-Chebyshev propagation</a> · <a href="#proj-lowthrust">low-thrust
+                  transfers</a> · <a href="#proj-mars">aerobraking corridor
                   control</a> · <a href="#proj-leo">LEO debris forecasts</a> · <a href="#proj-conjunction">collision
                   probability</a> · <a href="#software">SGP4 &amp; propagators</a> ·
                 <a href="#courses">celestial mechanics</a></p>
@@ -1964,6 +1965,38 @@
           </div>
         </article>
 
+        <article class="project reveal" id="proj-lowthrust">
+          <div>
+            <p class="p-kicker">Astrodynamics · trajectory optimization</p>
+            <h3>Low-thrust transfers near the Moon: can you trust a convex solver's answer?</h3>
+            <p class="lede">A convex solver converged from 64 of 80 cold starts. Testing each answer against the optimality conditions confirmed 62 and rejected two.</p>
+            <p>A Julia package that solves minimum-fuel low-thrust transfers in the Earth–Moon three-body problem in two
+              ways: indirect shooting on Pontryagin's conditions, and sequential convex programming. The multipliers of
+              the convex solver give the costates that shooting needs to start, so each convex answer can be handed to
+              the shooting method, which either confirms it or doesn't. There are two test cases with published
+              solutions: a 12.7-day transfer from an L2 to an L1 halo orbit (2,000 kg, 1.5 N), and one from a
+              geostationary transfer orbit to an L1 halo.</p>
+            <div class="tags"><span class="tag">Low thrust</span><span class="tag">Pontryagin / indirect
+                shooting</span><span class="tag">Sequential convex programming</span><span class="tag">CR3BP</span></div>
+            <p class="outcome"><b>Outcome:</b> shooting reproduces all three published halo solutions (35.34, 61.27 and
+              81.28 kg of fuel) and five of the six from the transfer orbit. With 60 intervals, the confirmed convex
+              answers from cold starts burn 0.01 to 0.14 kg more than the exact ones. Convergence and low fuel are not
+              enough on their own: from one converged answer at 35.5 kg, shooting went to a different transfer that
+              burns 61.3 kg. More intervals help, but not steadily. The 81.28 kg solution converged on 8 of 11 meshes
+              and passed the check on 4. The check covers first-order conditions, so it can confirm a local solution
+              but can't prove that no cheaper one exists. 497 tests.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/LowThrustCertify.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/lowthrust_transfers.jpg"
+              data-full="assets/projects/lowthrust_two_methods.png"
+              alt="Three minimum-fuel transfers from an L2 to an L1 halo orbit around the Moon, burning 35.34, 61.27 and 81.28 kg, with thrust arcs in black and coast arcs in gray. The full figure adds the throttle and switching function of each from both methods: they agree closely for the first two, while the convex switching function of the third sits about 0.45 too low after the pass by the Moon.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/lowthrust_mesh.jpg"
+              data-full="assets/projects/lowthrust_mesh.png"
+              alt="Costate error and extra fuel of the convex solutions against the number of intervals, from 10 to 160: extra fuel falls at about second order, from between 0.4 and 2.5 kg to about 0.01 kg or less, while the costate error scatters around first order. Hollow markers show six runs that did not pass the check.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-halo">
           <div>
             <p class="p-kicker">Astrodynamics · cislunar &amp; interplanetary</p>
@@ -2361,7 +2394,7 @@
         </div>
 
         <p class="repo-group">Code behind the projects above</p>
-        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a></p>
+        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/LowThrustCertify.jl" target="_blank" rel="noopener noreferrer">LowThrustCertify.jl</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a></p>
 
         <p class="repo-group">Other tools</p>
         <ul class="repo-list">

@@ -661,8 +661,17 @@
       margin-top: 18px;
     }
 
+    /* demos: two wide tiles, then three */
     .compact .project-grid.two {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .compact .project-grid.two .project {
+      grid-column: span 2;
+    }
+
+    .compact .project-grid.two .project:nth-of-type(-n+2) {
+      grid-column: span 3;
     }
 
     .compact .project-grid .project {
@@ -707,6 +716,11 @@
       object-fit: cover;
       padding: 0;
       background: #0b1220;
+    }
+
+    .compact .project-grid.two .project:nth-of-type(-n+2) .p-media img:first-child {
+      aspect-ratio: 2 / 1;
+      object-position: 50% 15%;
     }
 
     .compact .project-grid h3 + p:not(.lede),
@@ -1320,6 +1334,19 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
+      .compact .project-grid.two .project,
+      .compact .project-grid.two .project:nth-of-type(-n+2) {
+        grid-column: auto;
+      }
+
+      .compact .project-grid.two .project:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .compact .project-grid.two .project:nth-of-type(2) .p-media img:first-child {
+        aspect-ratio: 16 / 9;
+      }
+
       .course-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1407,8 +1434,12 @@
         grid-template-columns: 1fr;
       }
 
+      .compact .project-grid.two .project:nth-of-type(-n+2) .p-media img:first-child {
+        aspect-ratio: 16 / 9;
+      }
+
       /* phones: study figures are too small to read in a tile, so they wait for Details;
-         the four demos keep their scene */
+         the demos keep their scene */
       .compact .project-grid:not(.two) .project .p-media,
       .compact .project-grid .project .tags {
         display: none;
@@ -1544,7 +1575,7 @@
                   transfers</a> · <a href="#proj-mars">aerobraking corridor
                   control</a> · <a href="#proj-leo">LEO debris forecasts</a> · <a href="#proj-conjunction">collision
                   probability</a> · <a href="#software">SGP4 &amp; propagators</a> ·
-                <a href="#courses">celestial mechanics</a></p>
+                <a href="#proj-saturn-explain">celestial mechanics</a></p>
             </div>
             <div class="interest">
               <p class="k">02 · Estimation &amp; autonomy</p>
@@ -1559,7 +1590,7 @@
                   href="#proj-gnss-explain">GNSS teaching simulator</a> · <a
                   href="#proj-mars">Mars density
                   estimation</a> · <a href="#proj-mekf">ADCS with MEKF</a> · <a
-                  href="#software">37-filter Julia toolkit</a> · <a href="#software">GNSS integrity (RAIM)</a> · <a
+                  href="#software">36-filter Julia toolkit</a> · <a href="#software">GNSS integrity (RAIM)</a> · <a
                   href="#courses">optimal control</a>
               </p>
             </div>
@@ -1665,7 +1696,7 @@
         <h3 class="sub-head sub-head-first" id="recent">Recent work <span>independent · 2026</span></h3>
 
         <h4 class="group-head" id="demos">Interactive demos</h4>
-        <p class="group-note">There is a fifth demo with its study under space domain awareness: <a
+        <p class="group-note">There is a sixth demo with its study under space domain awareness: <a
             href="#proj-shortarc">every orbit that fits a short arc of telescope angles</a>.</p>
 
         <div class="project-grid two">
@@ -1696,6 +1727,35 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain_scene.jpg"
               data-full="assets/projects/cislunar_explain_ch3.jpg"
               alt="Cislunar Explain, chapter 3: a cloud of 1,000 possible spacecraft, each integrated in the browser, bending into a banana along the 9:2 NRHO as it passes over the Moon, with the best single Gaussian drawn as a green ellipse and the Earth in the distance.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-saturn-explain">
+          <div>
+            <p class="p-kicker">Celestial mechanics · interactive explainer</p>
+            <h3>Saturn Explain: six ideas from orbital mechanics, each as a 3D orbit beside its map</h3>
+            <p class="lede">Drag a point on the phase portrait and the orbit changes with it, from the velocity circle of a Kepler ellipse to the chaotic tumbling of Hyperion.</p>
+            <p>A browser app about reading phase portraits. Each of its six chapters puts a motion around Saturn next
+              to the map that governs it, and moving one moves the other. It starts with the circle that a Kepler
+              orbit's velocity traces, then flattens Saturn and lets the ellipse turn into a rosette. The third chapter
+              flies a spacecraft around Enceladus, where Saturn's pull stretches a steep orbit until it hits the ice.
+              After that Janus and Epimetheus trade orbits every four years, one of Saturn's far moons trades tilt for
+              eccentricity under the Sun's pull (Kozai-Lidov), and Hyperion tumbles chaotically. It was inspired by a
+              celestial mechanics course I took at UT Austin.</p>
+            <div class="tags"><span class="tag">Hamiltonian dynamics</span><span class="tag">Phase
+                portraits · chaos</span><span class="tag">Kozai-Lidov · co-orbital moons</span><span class="tag">TypeScript ·
+                three.js</span></div>
+            <p class="outcome"><b>Outcome:</b> runs in any browser with no install, and its 52 tests compare it with
+              separate SciPy solutions and published results. The orbits of Prometheus and Pandora turn at JPL's rates
+              to within 0.4%, the Janus and Epimetheus swaps land in January 2006, 2010 and 2014, as Cassini saw, and
+              Kiviuq and Ijiraq stay locked around 90° for 2,000 years. A round orbit 48 km above Enceladus, tilted by
+              65°, hits the surface after 2.6 days.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/Saturn_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/Saturn_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/saturn_explain_scene.jpg"
+              data-full="assets/projects/saturn_explain.jpg"
+              alt="Saturn Explain, chapter 3: a spacecraft's orange orbit around the icy moon Enceladus, with Saturn and its rings filling the sky behind. The full view adds the map of every starting shape, coloured by how many days the spacecraft lasts before it hits the surface.">
           </div>
         </article>
 
@@ -1809,7 +1869,7 @@
             <p class="p-kicker"><span class="flagship">Flagship</span>Astrodynamics · cislunar stationkeeping under uncertainty</p>
             <h3>Keeping a spacecraft on the Gateway's orbit: what it costs, what navigation sets it, and when the linear analysis breaks</h3>
             <p class="lede">On the Gateway baseline the desaturation impulses, not navigation, set the stationkeeping cost (83% of it in a budget by source), and the standard rule matches Davis et al. (2017) within 7 to 11%.</p>
-            <p>The third piece of the NRHO work, as its own Julia package. A spacecraft on the 9:2 near-rectilinear
+            <p>A Julia package about staying on the Gateway's orbit. A spacecraft on the 9:2 near-rectilinear
               halo orbit needs a small burn about once a revolution to stay on it. The package simulates a year of
               stationkeeping with navigation errors, burn execution errors and solar radiation pressure, and compares
               the standard x-axis crossing rule with a Floquet-mode controller and a tuned linear-quadratic one. Each
@@ -2036,7 +2096,7 @@
             <p class="p-kicker"><span class="flagship">Flagship</span>Estimation · uncertainty propagation · cislunar</p>
             <h3>Why refitting a Gaussian only ever adds uncertainty, and when it matters</h3>
             <p class="lede">On the NRHO the non-Gaussianity peaks at perilune (7.2 nats) and is almost all gone by apolune, so a refit at perilune locks the error in while one at apolune costs 0.036 nats.</p>
-            <p>A follow-up to the NRHO EKF result, as its own Julia package. On orbital flows that preserve phase
+            <p>A Julia package that explains why the EKF's Gaussian becomes exact again away from perilune on the NRHO. On orbital flows that preserve phase
               volume (Kepler, J2 and the Earth–Moon three-body problem), the entropy of the propagated uncertainty is
               conserved. So its non-Gaussianity equals the growth of its covariance volume, and a filter that refits a
               Gaussian can only gain volume, never give it back. The package derives and tests a leading-order
@@ -2101,8 +2161,8 @@
             <p class="p-kicker">Navigation · cislunar</p>
             <h3>Navigating the Gateway's halo orbit: where the EKF is right</h3>
             <p class="lede">On the Gateway's orbit the EKF's density stays exact away from perilune, the opposite of the low-orbit result, while the UKF and the mixture drift and do not recover.</p>
-            <p>Joined the two packages: an EKF, a UKF and the adaptive mixture tracking a spacecraft on the 9:2 NRHO
-              from one ground station, with the orbit and its state transition matrix from the astrodynamics package. A
+            <p>Joined my astrodynamics and estimation packages (orbital-mechanics-jl and EstimationToolkit.jl): an EKF, a UKF and the adaptive mixture tracking a spacecraft on the 9:2 NRHO
+              from one ground station. A
               three-revolution coast scored against Monte Carlo, then 100 tracking trials with a 3.5-day station outage
               across a perilune.</p>
             <div class="tags"><span class="tag">NRHO</span><span class="tag">EKF / UKF / mixture</span><span
@@ -2132,8 +2192,7 @@
               density with 18.5% lower error than averaging the last ten passes (0.212 against 0.260 in log density).
               The data are accelerometer densities from Mars Global Surveyor, Odyssey and MRO.</p>
             <p>Four studies. The newest runs on those flight data, with the model chosen on Mars Global Surveyor and
-              Odyssey and committed before MRO was scored. The other three are Monte Carlo simulations built on both of
-              my Julia packages, with simplified planar dynamics and synthetic density errors, not Mars-GRAM: an entry
+              Odyssey and committed before MRO was scored. The other three are Monte Carlo simulations built on orbital-mechanics-jl and EstimationToolkit.jl, with simplified planar dynamics and synthetic density errors, not Mars-GRAM: an entry
               filter, density prediction on one aerobraking pass, and heat-rate corridor control over 120-pass
               campaigns.</p>
             <div class="tags"><span class="tag">Gaussian process</span><span class="tag">Flight data</span><span
@@ -2195,7 +2254,8 @@
               ellipsoid holds at most 1% of the GEO 10-minute posterior. Two tracklets hours apart gave one mode, not one
               per revolution number; a second appeared only with 30-second arcs, 5″ noise and a loose prior, and held
               about 1% of the mass. Least squares does undercover on short arcs: its 95% region contains the truth
-              36–77% of the time on the shortest arcs. The admissible-region mixture covers 95% once each component
+              36–77% of the time on the shortest arcs. The admissible-region mixture covers 95–96%, except on the longest
+              LEO arc (89%), once each component
               lets its angles and angular rates co-vary with range and range rate; without that term, as in DeMars and Jah's
               construction, it covered 0–4% on LEO.
               Started across the first tracklet's posterior, random-walk and ensemble samplers get stuck away from the true
@@ -2209,7 +2269,7 @@
               alt="Reference posteriors of range and range rate for LEO, GTO and GEO objects at five tracklet lengths: the LEO posterior shrinks to a small ellipse around the truth by 80 seconds, the GTO one narrows to a thin diagonal band by 10 minutes, and the GEO one fills the same rectangle set by the class prior at every length.">
             <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
               data-full="assets/projects/shortarc_coverage.png"
-              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent at every class and length.">
+              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent everywhere except the longest LEO arc, where it covers 89 percent.">
           </div>
         </article>
 
@@ -2217,7 +2277,7 @@
           <div>
             <p class="p-kicker">Space domain awareness · set-membership estimation</p>
             <h3>A filter that notices when its prior is wrong: the Epistemic Abductive Filter, by example</h3>
-            <p class="lede">When a stale prior is contradicted, the EAF flags it at the first measurement and keeps the truth inside its region all night, while the UKF is confidently wrong. Its region is about 14 times larger.</p>
+            <p class="lede">After an unannounced 3 m/s burn, the EAF keeps the truth inside its region at 75% of epochs over 20 runs, against 19% for a UKF. The cost is a much larger region, and five of the runs end far off.</p>
             <p>An independent, readable implementation of Jah's 2026 Epistemic Abductive Filter (EAF), tested on a
               geostationary satellite that makes an unannounced burn before a ground telescope reacquires it. Instead
               of a Gaussian, the EAF carries the set of states still consistent with what the user declared, intersects
@@ -2226,10 +2286,10 @@
               might have happened, over 20 runs at each burn size from 0 to 10 m/s, with angles-only measurements.</p>
             <div class="tags"><span class="tag">EAF</span><span class="tag">Set-membership</span><span class="tag">UKF
                 baseline</span><span class="tag">Maneuver detection</span></div>
-            <p class="outcome"><b>Outcome:</b> when the stale prior is contradicted decisively, the EAF detects it at the
-              first measurement and keeps the truth inside its region all night, while the UKF is confidently wrong
-              (truth inside its region at 0% of epochs in the 3 m/s run, against 100% for the EAF). It pays with a
-              region about 14 times larger. The write-up also maps where it fails: a contradiction that builds up
+            <p class="outcome"><b>Outcome:</b> in the 3 m/s run shown, the EAF detects the stale prior at the first
+              measurement and keeps the truth inside its region all night, while the UKF is confidently wrong (truth
+              inside its region at 100% of epochs against 0%). It pays with a region about 14 times larger. Over 20 runs
+              at that burn size it is less even: 75% of epochs against 19%, and five EAF runs end more than 5 km off. The write-up also maps where it fails: a contradiction that builds up
               slowly is never caught, a widened region can be too large to linearise, and a filter told of a possible
               burn is more accurate. It ends with a table of when to use which.</p>
             <p class="p-links"><a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
@@ -2394,7 +2454,7 @@
         </div>
 
         <p class="repo-group">Code behind the projects above</p>
-        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/LowThrustCertify.jl" target="_blank" rel="noopener noreferrer">LowThrustCertify.jl</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a></p>
+        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/Saturn_Explain" target="_blank" rel="noopener noreferrer">Saturn_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/LowThrustCertify.jl" target="_blank" rel="noopener noreferrer">LowThrustCertify.jl</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a></p>
 
         <p class="repo-group">Other tools</p>
         <ul class="repo-list">

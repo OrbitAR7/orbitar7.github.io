@@ -2095,34 +2095,34 @@
           <div>
             <p class="p-kicker">Estimation &amp; control · Mars entry &amp; aerobraking</p>
             <h3>Estimating the Martian atmosphere from on board, and using it to steer aerobraking</h3>
-            <p class="lede">Scaling process noise by altitude cuts the entry filter's NEES swing from 36× to 5×, and a pass-to-pass density filter cuts aerobraking passes above the corridor from 30% to 14–24%.</p>
-            <p>Three Monte Carlo studies built on both of my Julia packages. In the first, an MSL-class vehicle enters
-              Mars and a filter estimates how far the real density is from the model. In the second, an Odyssey-class
-              spacecraft makes an aerobraking pass and an accelerometer-fed filter tries to predict the heat rate at
-              periapsis before it gets there. In the third, that filter's estimates feed the periapsis maneuvers that
-              keep a 120-pass aerobraking campaign inside its heat-rate corridor. The study compares them with an
-              open-loop density model, with predicting each pass from the last one, and with daily ground-style
-              maneuvers, while sweeping how strongly density is correlated from one orbit to the next. All three use
-              simplified planar dynamics and synthetic density errors, not Mars-GRAM or flight data.</p>
-            <div class="tags"><span class="tag">EKF / UKF</span><span class="tag">Process noise tuning</span><span
+            <p class="lede">On MRO, a mission held out from the model's design, a Gaussian process predicts the next pass's
+              density with 18.5% lower error than averaging the last ten passes (0.212 against 0.260 in log density).
+              The data are accelerometer densities from Mars Global Surveyor, Odyssey and MRO.</p>
+            <p>Four studies. The newest runs on those flight data, with the model chosen on Mars Global Surveyor and
+              Odyssey and committed before MRO was scored. The other three are Monte Carlo simulations built on both of
+              my Julia packages, with simplified planar dynamics and synthetic density errors, not Mars-GRAM: an entry
+              filter, density prediction on one aerobraking pass, and heat-rate corridor control over 120-pass
+              campaigns.</p>
+            <div class="tags"><span class="tag">Gaussian process</span><span class="tag">Flight data</span><span
+                class="tag">EKF / UKF</span><span class="tag">Process noise tuning</span><span
                 class="tag">Monte Carlo · NEES</span><span class="tag">Aerobraking</span><span class="tag">Corridor
                 control</span></div>
-            <p class="outcome"><b>Outcome:</b> during entry the descent rate drops from 1.3 to 0.14 km/s, so process
-              noise that is constant in time makes the filter's NEES swing 36× over the descent; scaling it by altitude
-              instead cuts the swing to 5× at equal or better accuracy. In aerobraking, a filter that also estimates
-              the density slope reaches 10% heat-rate error 105 s before periapsis, against 64 s for a scalar filter.
-              With 15% density waves along the track that lead drops to a few seconds, within 2 to 3 points of the
-              Bayes-optimal predictor. Over the campaign, how much the estimates help depends on that orbit-to-orbit
-              correlation. A pass-to-pass Kalman filter cuts the share of passes above the corridor from 30% with the
-              open-loop model to 24% when density is uncorrelated from orbit to orbit, and to 14% when the correlation
-              is 0.95; an oracle that knows each pass's density gets 8 to 9%. Predicting each pass from the last one,
-              one of the methods Odyssey's operations used, does worse than the open-loop model when the correlation
-              is zero (33% of passes above the corridor) and spends 25 m/s of maneuvers doing it. The next pass is
-              better predicted from the density averaged over the whole pass than from its value at periapsis,
-              because the local waves do not carry over.</p>
+            <p class="outcome"><b>Outcome:</b> on MRO the gain comes from longitude. With the longitudes shuffled, the
+              error goes back to 0.261. The model's 95% intervals cover 94.1% of passes. On Odyssey the improvement is
+              not significant (3.6% lower error, but the 95% interval on the change runs from −9.7 to +3.3%). I also
+              flew it through MRO's recorded densities in the corridor simulation, where it leaves 5 points fewer
+              passes outside the corridor than the ten-pass average. The drop in too-hot passes alone, the measure I
+              fixed beforehand, is not significant, and it spends more maneuver ΔV. In the simulations, scaling
+              process noise by altitude cuts the entry filter's NEES swing from 36× to 5×. A filter that also estimates
+              the density slope reaches 10% heat-rate error 105 s before periapsis, against 64 s. A pass-to-pass filter
+              cuts too-hot passes from 30% to 24% when density is uncorrelated between orbits (the case
+              closest to the flight data) and to 14% at a correlation of 0.95.</p>
             <p class="p-links"><a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/mars_next_pass_density.jpg"
+              data-full="assets/projects/mars_next_pass_density.png"
+              alt="Next-pass density on Mars flight data: RMS error of predicted log density with 95% intervals for persistence, the mean of the last 10 passes and the Gaussian process on MRO (held out), MGS and Odyssey; and observed over predicted density for each MRO pass against the predicted 95% range, which contains 94.1% of passes.">
             <img class="zoom" loading="lazy" src="assets/thumbs/mars_entry_consistency.jpg"
               data-full="assets/projects/mars_entry_consistency.png"
               alt="Mars entry, 200 runs: with process noise constant in time the EKF's NEES is far from 1 across the descent; with process noise scaled by altitude it stays close to 1, and its RMS error matches the matched-noise filter.">

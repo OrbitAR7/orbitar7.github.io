@@ -1584,6 +1584,7 @@
                 methods, GNSS navigation and integrity, and attitude determination and control.</p>
               <p class="evidence"><a href="#proj-mixture">non-Gaussian orbit uncertainty</a> · <a
                   href="#proj-shortarc">short-arc orbit posteriors &amp; MCMC</a> · <a
+                  href="#proj-tracklet">satellite track linking</a> · <a
                   href="#proj-nrho">navigation on a lunar halo orbit</a> · <a href="#proj-lunar">lunar navigation
                   constellation</a> · <a href="#proj-odts">lunar orbit determination &amp; timing</a> · <a
                   href="#proj-eaf">Epistemic Abductive Filter</a> · <a
@@ -1733,19 +1734,20 @@
         <article class="project reveal" id="proj-saturn-explain">
           <div>
             <p class="p-kicker">Celestial mechanics · interactive explainer</p>
-            <h3>Saturn Explain: six ideas from orbital mechanics, each as a 3D orbit beside its map</h3>
-            <p class="lede">Drag a point on the phase portrait and the orbit changes with it, from the velocity circle of a Kepler ellipse to the chaotic tumbling of Hyperion.</p>
-            <p>A browser app about reading phase portraits. Each of its six chapters puts a motion around Saturn next
-              to the map that governs it, and moving one moves the other. It starts with the circle that a Kepler
-              orbit's velocity traces, then flattens Saturn and lets the ellipse turn into a rosette. The third chapter
-              flies a spacecraft around Enceladus, where Saturn's pull stretches a steep orbit until it hits the ice.
-              After that Janus and Epimetheus trade orbits every four years, one of Saturn's far moons trades tilt for
-              eccentricity under the Sun's pull (Kozai-Lidov), and Hyperion tumbles chaotically. It was inspired by a
-              celestial mechanics course I took at UT Austin.</p>
+            <h3>Saturn Explain: what keeps an orbit the way it is, and what can change it?</h3>
+            <p class="lede">A 3D tour in 19 short steps that starts from zero: first why nothing falls into Saturn, then what can turn, stretch, swap or tilt an orbit.</p>
+            <p>A browser app for people who have never studied orbits. Each step shows one idea and gives you one thing to
+              try. It starts with a probe pushed sideways above Saturn: too slow and it falls in, fast enough and it
+              keeps missing. Then each cause of change gets its turn. Saturn's bulge turns an orbit. The planet's pull stretches a
+              spacecraft's path around Enceladus until it hits the ice. Janus and Epimetheus swap orbits every four
+              years, the Sun trades a far moon's tilt for eccentricity, and Hyperion tumbles chaotically. After each
+              motion comes its map, and dragging the dot on most of the maps changes the orbit. The equations, limits and
+              sources sit under "Go deeper" in every step: J2 precession, Hill's problem, Kozai-Lidov and surfaces of
+              section among them. It was inspired by a celestial mechanics course I took at UT Austin.</p>
             <div class="tags"><span class="tag">Hamiltonian dynamics</span><span class="tag">Phase
                 portraits · chaos</span><span class="tag">Kozai-Lidov · co-orbital moons</span><span class="tag">TypeScript ·
                 three.js</span></div>
-            <p class="outcome"><b>Outcome:</b> runs in any browser with no install, and its 52 tests compare it with
+            <p class="outcome"><b>Outcome:</b> runs in any browser with no install, and its 62 tests compare it with
               separate SciPy solutions and published results. The orbits of Prometheus and Pandora turn at JPL's rates
               to within 0.4%, the Janus and Epimetheus swaps land in January 2006, 2010 and 2014, as Cassini saw, and
               Kiviuq and Ijiraq stay locked around 90° for 2,000 years. A round orbit 48 km above Enceladus, tilted by
@@ -1755,7 +1757,7 @@
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/saturn_explain_scene.jpg"
               data-full="assets/projects/saturn_explain.jpg"
-              alt="Saturn Explain, chapter 3: a spacecraft's orange orbit around the icy moon Enceladus, with Saturn and its rings filling the sky behind. The full view adds the map of every starting shape, coloured by how many days the spacecraft lasts before it hits the surface.">
+              alt="Saturn Explain: a spacecraft's orange orbit around the icy moon Enceladus, with Saturn and its rings filling the sky behind. The full view is step 11 of the tour, with a short text on the left and a map of every starting shape, coloured by how many days the spacecraft lasts before it hits the surface.">
           </div>
         </article>
 
@@ -2282,6 +2284,39 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
               data-full="assets/projects/shortarc_coverage.png"
               alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent everywhere except the longest LEO arc, where it covers 89 percent.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-tracklet">
+          <div>
+            <p class="p-kicker">Space domain awareness · track linking</p>
+            <h3>Are these two sightings the same satellite? Checking the usual test on real data</h3>
+            <p class="lede">A test set to reject 5% of true matches rejects 36% of them on real sightings with one typical noise value, and 15% with a noise value for each station.</p>
+            <p>A Python study of linking two short telescope tracks of a satellite, hours or days apart. The usual test
+              guesses both ranges, joins the two positions with a two-body orbit (Lambert's problem) and checks how well
+              the angular rates agree. I ran it on 256 true pairs and 243 false ones that asteroid surveys and amateurs
+              recorded between 2000 and 2010, all of satellites in high Earth orbits. For Chandra and THEMIS-B the true
+              positions are known from JPL Horizons, so the measurement noise and the two-body orbit can be tested one
+              at a time on the same pairs.</p>
+            <div class="tags"><span class="tag">Track association</span><span class="tag">Lambert's problem</span><span
+                class="tag">Chi-square gating</span><span class="tag">Real observations · Python</span></div>
+            <p class="outcome"><b>Outcome:</b> with ideal simulated noise the test does what it says and rejects 5.0% of
+              48,000 pairs. For Chandra and THEMIS-B, noise explains every rejection when the tracks are under a day
+              apart. Over a day the two-body orbit starts to matter: with no noise at all, the pull of the Moon and Sun
+              typically reaches the limit after about 50 hours. Near a whole number of revolutions 53% of true pairs are
+              still rejected, though that rests on 34 pairs of five objects. The intervals are wide because all 256
+              pairs come from 12 objects, so the 15% could be anything from 5% to 31%. No false pair was accepted, but
+              they were easy ones: in simulation, a copy of the same orbit running 30 minutes ahead passes 61% of the
+              time when the tracks are more than a day apart.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/tracklet-linkage" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/tracklet_rejection.jpg"
+              data-full="assets/projects/tracklet_rejection.png"
+              alt="Share of true pairs rejected by the 5% test for four ways of describing the noise, in four groups: 1 to 6 hours apart, 6 to 24, 24 to 72, and near a whole revolution. One typical noise value rejects 20 to 40 percent in the first three groups and 71 percent near a whole revolution. Mean-square values come closest to 5 percent. The 95 percent intervals are wide.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/tracklet_orbit_error.jpg"
+              data-full="assets/projects/tracklet_orbit_error.png"
+              alt="Loss from the two-body orbit alone, with exact JPL Horizons positions and no measurement noise, against the time between tracks: it grows with the gap, reaches the limit after about 50 hours and jumps by a factor of 100 or more near one revolution.">
           </div>
         </article>
 

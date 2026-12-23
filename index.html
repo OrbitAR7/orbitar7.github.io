@@ -2292,33 +2292,32 @@
         <article class="project reveal" id="proj-tracklet">
           <div>
             <p class="p-kicker">Space domain awareness · track linking</p>
-            <h3>Are these two sightings the same satellite? Checking the usual test on real data</h3>
-            <p class="lede">A test set to reject 5% of true matches rejects 36% of them on real sightings with one typical noise value, and 15% with a noise value for each station.</p>
+            <h3>Are these two sightings the same satellite? Testing the usual check on real data, and repairing it</h3>
+            <p class="lede">A test set to reject 5% of true matches rejects 15% of them on real sightings. Adding the pull of the Moon, the Sun and the Earth's bulge brings that down to 7%.</p>
             <p>A Python study of linking two short telescope tracks of a satellite, hours or days apart. The usual test
               guesses both ranges, joins the two positions with a two-body orbit (Lambert's problem) and checks how well
               the angular rates agree. I ran it on 256 true pairs and 243 false ones that asteroid surveys and amateurs
-              recorded between 2000 and 2010, all of satellites in high Earth orbits. For Chandra and THEMIS-B the true
-              positions are known from JPL Horizons, so the measurement noise and the two-body orbit can be tested one
-              at a time on the same pairs.</p>
+              recorded between 2000 and 2010, all of satellites in high Earth orbits. Then I tried two repairs: an
+              orbit that feels J2, the Moon and the Sun, and a noise model that allows for a few very bad tracks. I
+              wrote down how they would be judged before running them on the real pairs.</p>
             <div class="tags"><span class="tag">Track association</span><span class="tag">Lambert's problem</span><span
-                class="tag">Chi-square gating</span><span class="tag">Real observations · Python</span></div>
-            <p class="outcome"><b>Outcome:</b> with ideal simulated noise the test does what it says and rejects 5.0% of
-              48,000 pairs. For Chandra and THEMIS-B, noise explains every rejection when the tracks are under a day
-              apart. Over a day the two-body orbit starts to matter: with no noise at all, the pull of the Moon and Sun
-              typically reaches the limit after about 50 hours. Near a whole number of revolutions 53% of true pairs are
-              still rejected, though that rests on 34 pairs of five objects. The intervals are wide because all 256
-              pairs come from 12 objects, so the 15% could be anything from 5% to 31%. No false pair was accepted, but
-              they were easy ones: in simulation, a copy of the same orbit running 30 minutes ahead passes 61% of the
-              time when the tracks are more than a day apart.</p>
+                class="tag">Orbit perturbations</span><span class="tag">Heavy-tailed noise</span><span class="tag">Real observations · Python</span></div>
+            <p class="outcome"><b>Outcome:</b> the better orbit matters most. True pairs rejected fall from 39 to 18,
+              and near a whole number of revolutions from 18 of 34 to 2. The noise model does not help on its own; with
+              both, 12 are rejected (5%). A looser limit would also reject fewer, so I checked what each repair lets
+              through. With tracks less than a day apart, the better orbit accepts 22% of simulated copies of the same
+              orbit running 10 minutes ahead, and the usual test loosened to match accepts 31%. No real false pair was
+              accepted, but they were easy ones. All 256 pairs come from 12 objects, so the data cannot tell 7% from
+              5%.</p>
             <p class="p-links"><a href="https://github.com/OrbitAR7/tracklet-linkage" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/tracklet_rejection.jpg"
-              data-full="assets/projects/tracklet_rejection.png"
-              alt="Share of true pairs rejected by the 5% test for four ways of describing the noise, in four groups: 1 to 6 hours apart, 6 to 24, 24 to 72, and near a whole revolution. One typical noise value rejects 20 to 40 percent in the first three groups and 71 percent near a whole revolution. Mean-square values come closest to 5 percent. The 95 percent intervals are wide.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/tracklet_orbit_error.jpg"
-              data-full="assets/projects/tracklet_orbit_error.png"
-              alt="Loss from the two-body orbit alone, with exact JPL Horizons positions and no measurement noise, against the time between tracks: it grows with the gap, reaches the limit after about 50 hours and jumps by a factor of 100 or more near one revolution.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/tracklet_repairs.jpg"
+              data-full="assets/projects/tracklet_repairs.png"
+              alt="Share of true pairs rejected by the 5% test for four versions: as published, with the perturbed orbit, with the new noise model, and with both. Over all 256 pairs they reject 15, 7, 15 and 5 percent. Near a whole revolution they reject 53, 6, 50 and 6 percent. The 95 percent intervals are wide.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/tracklet_orbit_repair.jpg"
+              data-full="assets/projects/tracklet_orbit_repair.png"
+              alt="Loss with exact JPL Horizons positions and no measurement noise, against the time between tracks, for Chandra, THEMIS-B and INTEGRAL. With a two-body orbit it reaches the 5% limit after about 50 hours and jumps near one revolution. With J2, the Moon and the Sun the median stays more than a hundred times below the limit.">
           </div>
         </article>
 

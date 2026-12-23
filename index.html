@@ -1840,8 +1840,14 @@
               the fourteen published cases of Serra et al. (2016) plus a grid over aspect ratio, object size and miss
               distance. The maximum probability over covariance scale shows dilution. A browser demo runs a port of
               every method and is tested against the package before each deploy.</p>
+            <p>The second part asks what happens when the covariance itself is wrong. Three common rules for deciding
+              whether to maneuver are tested: act when the probability passes 1e-4, when its maximum over covariance
+              scale does, or when the 95% uncertainty ellipse touches the object. For each one I compute how many real
+              collisions it lets through if the reported uncertainty is too small or too large by a known factor. It
+              follows up on Jah's December 2026 preprint on collision clearance and a 2025 NASA paper by Morris, Hejduk
+              and Newman.</p>
             <div class="tags"><span class="tag">Collision probability</span><span class="tag">Conjunction
-                assessment</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
+                assessment</span><span class="tag">Decision rules</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
                 TypeScript</span></div>
             <p class="outcome"><b>Outcome:</b> the two references agree to about 1e-14 and give the reference values
               NASA published for Chan's twelve cases to four digits. Foster's and Chan's published values are
@@ -1850,13 +1856,19 @@
               within 1% and Chan's within 1.1%; outside them Foster is off by up to 28% and Chan by up to a factor of 29.
               On a very thin covariance (Alfano's case 5), a standard adaptive cubature reports convergence at half the
               true value, and Serra's exact series needs 38.6 million terms and is limited by rounding, 0.05% off in
-              double precision. 490 tests.</p>
+              double precision. In the decision study, take a true uncertainty 30 times the combined radius of the two
+              objects: the 1e-4 rule misses 18% of collisions with a correct covariance and 46% when the reported sigmas
+              are half the true ones. The best single rescaling still misses 13% there, and 83% when the uncertainty is
+              100 times the radius. 663 tests.</p>
             <p class="p-links"><a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab_scene.jpg"
               data-full="assets/projects/conjunction_lab.jpg"
               alt="The ConjunctionLab browser demo, 3D encounter view: the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane, with the collision tube around the primary. The full view adds sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_missed_against_scale.jpg"
+              data-full="assets/projects/conjunction_missed_against_scale.png"
+              alt="Share of collisions missed against the reported sigma divided by the true sigma, in three panels for an uncertainty of 10, 30 and 100 times the object radius. The 1e-4 probability rule misses 2%, 18% and 100% when the covariance is correct. The rule on the largest probability over scale stays flat at about 0%, 13% and 83%. The 95% ellipse rule misses under 5% when the covariance is correct and 37 to 46% when the reported sigma is half the true one.">
           </div>
         </article>
         </div>

@@ -1698,36 +1698,38 @@
 
         <h4 class="group-head" id="demos">Interactive demos</h4>
         <p class="group-note">There is a sixth demo with its study under space domain awareness: <a
-            href="#proj-shortarc">every orbit that fits a short arc of telescope angles</a>.</p>
+            href="#proj-shortarc">you saw a satellite for a few seconds, so which orbit is it on?</a></p>
 
         <div class="project-grid two">
         <article class="project reveal" id="proj-cislunar-explain">
           <div>
             <p class="p-kicker">Astrodynamics · interactive explainer</p>
-            <h3>Cislunar Explain: the Gateway's orbit in 3D, from the three-body problem to lunar navigation</h3>
-            <p class="lede">Six guided chapters from the three-body problem to lunar navigation, integrated live in the browser and checked against my Julia and Python packages.</p>
-            <p>A full-screen browser app that puts the NRHO work in one place, as six guided chapters. It opens on a
-              spacecraft coming over the Moon's north pole on the 9:2 near-rectilinear halo orbit, with the Earth
-              behind, and then pulls back to the zero-velocity walls of the three-body problem. Later chapters follow
-              the L2 halo family down to the NRHO, then 1,000 possible spacecraft integrated in a web worker as their
-              cloud bends into a banana through perilune. After that comes a year of stationkeeping played back from
-              eight Monte Carlo trials with their real deviations magnified, then Deep Space Network tracking with the
-              Kalman filter's covariance riding along. The last chapter covers two proposed navigation constellations
-              for the lunar south pole. Each chapter is built on one of my packages (orbital-mechanics-jl,
-              LiouvilleMixtures.jl, HaloKeeping.jl, lunar-gnss-sim, lunar-odts) and takes its numbers from them.</p>
+            <h3>Cislunar Explain: how do you keep a spacecraft near the Moon?</h3>
+            <p class="lede">A 3D tour in 18 short steps that starts from zero: find a path that nearly stays by itself, then know where the spacecraft is well enough to correct it.</p>
+            <p>Written for someone who has never studied orbits, with one idea and one thing to try in each step. Five
+              places keep pace with the Moon by themselves, but the two nearest it are like the top of a hill. So the
+              tour loops around one of them instead and stretches the loop until it reaches the near-rectilinear halo
+              orbit that NASA's CAPSTONE has flown. Then comes the hard part, staying there. A cloud of possible
+              spacecraft bends into a banana over the Moon's north pole, an error left alone grows about 2.2 times
+              each trip, and one tiny push per trip holds the spacecraft for 0.84 m/s a year. The last part is about
+              knowing where you are, with antennas on Earth and with the navigation satellites proposed for the Moon.
+              Every step has a "Go deeper" section with the equations, limits and sources, and six of them open a full
+              scene built on my packages (orbital-mechanics-jl, LiouvilleMixtures.jl, HaloKeeping.jl, lunar-gnss-sim,
+              lunar-odts).</p>
             <div class="tags"><span class="tag">CR3BP · NRHO</span><span class="tag">Uncertainty
                 propagation</span><span class="tag">Stationkeeping · navigation</span><span class="tag">TypeScript ·
                 three.js</span></div>
             <p class="outcome"><b>Outcome:</b> runs in any browser with no install. The orbits are integrated live by
-              a DOP853 port that matches the Julia trajectory of the NRHO to 1e-9 at 201 epochs, and 40 tests check
-              the browser against the pinned packages: particles and mixtures at perilune, the stationkeeping
-              playback, the filter's knowledge at each burn and the constellation's DOP.</p>
+              a DOP853 port that matches the Julia trajectory of the NRHO to 1e-9 at 201 epochs. Its 71 tests check
+              the numbers in the text and compare the browser with the pinned packages: particles and mixtures at
+              perilune, the stationkeeping playback, the filter's knowledge at each burn and the constellation's
+              DOP.</p>
             <p class="p-links"><a href="https://orbitar7.github.io/Cislunar_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
           <div class="p-media stack">
             <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain_scene.jpg"
-              data-full="assets/projects/cislunar_explain_ch3.jpg"
-              alt="Cislunar Explain, chapter 3: a cloud of 1,000 possible spacecraft, each integrated in the browser, bending into a banana along the 9:2 NRHO as it passes over the Moon, with the best single Gaussian drawn as a green ellipse and the Earth in the distance.">
+              data-full="assets/projects/cislunar_explain.jpg"
+              alt="Cislunar Explain: a cloud of possible spacecraft, drawn as orange dots, bent into a banana along a halo orbit as it passes over the Moon's north pole. The full view is step 9 of the tour, with a short text and one slider on the left.">
           </div>
         </article>
 
@@ -1881,10 +1883,10 @@
         <article class="project reveal" id="proj-halokeeping">
           <div>
             <p class="p-kicker"><span class="flagship">Flagship</span>Astrodynamics · cislunar stationkeeping under uncertainty</p>
-            <h3>Keeping a spacecraft on the Gateway's orbit: what it costs, what navigation sets it, and when the linear analysis breaks</h3>
+            <h3>Keeping a spacecraft on a halo orbit around the Moon: what it costs, what navigation sets it, and when the linear analysis breaks</h3>
             <p class="lede">On the Gateway baseline the desaturation impulses, not navigation, set the stationkeeping cost (83% of it in a budget by source), and the standard rule matches Davis et al. (2017) within 7 to 11%.</p>
-            <p>A Julia package about staying on the Gateway's orbit. A spacecraft on the 9:2 near-rectilinear
-              halo orbit needs a small burn about once a revolution to stay on it. The package simulates a year of
+            <p>A Julia package about staying on the 9:2 near-rectilinear halo orbit around the Moon. NASA's CAPSTONE
+              spacecraft has flown it, and NASA had chosen it for the Gateway station, now paused. A spacecraft there needs a small burn about once a revolution to stay on it. The package simulates a year of
               stationkeeping with navigation errors, burn execution errors and solar radiation pressure, and compares
               the standard x-axis crossing rule with a Floquet-mode controller and a tuned linear-quadratic one. Each
               case is run as a 1000-trial Monte Carlo and as a linear covariance analysis, and the two are checked
@@ -1999,7 +2001,7 @@
         <article class="project reveal" id="proj-picard">
           <div>
             <p class="p-kicker">Astrodynamics · numerical propagation</p>
-            <h3>Propagating the Gateway's orbit for months: when Picard-Chebyshev iteration pays off, and whether the integrator matters</h3>
+            <h3>Propagating a lunar orbit for months: when Picard-Chebyshev iteration pays off, and whether the integrator matters</h3>
             <p class="lede">Picard-Chebyshev iteration keeps up on the NRHO only in Sundman time, where it is the cheapest of the three methods at 10⁻⁹ STM error per revolution.</p>
             <p>A Julia package that propagates the 9:2 near-rectilinear halo orbit and its state transition matrix with
               three integrators: Picard-Chebyshev iteration (MCPI) written from the Bai and Junkins papers, a
@@ -2079,8 +2081,8 @@
             <p>Rebuilt my Julia orbital mechanics package around the circular restricted three-body problem: Lagrange
               points, a differential corrector for periodic orbits and pseudo-arclength continuation. From the
               Earth–Moon mass ratio alone it finds where the L2 halo family branches off the planar Lyapunov orbits and
-              follows it down to the near-rectilinear halo orbits (NRHOs), including the 9:2 resonant NRHO chosen for
-              the lunar Gateway. The same package maps Earth–Mars launch energy over departure and arrival dates.
+              follows it down to the near-rectilinear halo orbits (NRHOs), including the 9:2 resonant NRHO that NASA's
+              CAPSTONE spacecraft has flown. The same package maps Earth–Mars launch energy over departure and arrival dates.
               Testing against textbook examples also exposed errors in my original Lambert solver and J2 propagation,
               now fixed.</p>
             <div class="tags"><span class="tag">CR3BP</span><span class="tag">Halo orbits / NRHO</span><span
@@ -2173,8 +2175,8 @@
         <article class="project reveal" id="proj-nrho">
           <div>
             <p class="p-kicker">Navigation · cislunar</p>
-            <h3>Navigating the Gateway's halo orbit: where the EKF is right</h3>
-            <p class="lede">On the Gateway's orbit the EKF's density stays exact away from perilune, the opposite of the low-orbit result, while the UKF and the mixture drift and do not recover.</p>
+            <h3>Navigating a near-rectilinear halo orbit: where the EKF is right</h3>
+            <p class="lede">On this lunar orbit the EKF's density stays exact away from perilune, the opposite of the low-orbit result, while the UKF and the mixture drift and do not recover.</p>
             <p>Joined my astrodynamics and estimation packages (orbital-mechanics-jl and EstimationToolkit.jl): an EKF, a UKF and the adaptive mixture tracking a spacecraft on the 9:2 NRHO
               from one ground station. A
               three-revolution coast scored against Monte Carlo, then 100 tracking trials with a 3.5-day station outage

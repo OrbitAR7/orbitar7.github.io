@@ -2293,7 +2293,7 @@
           <div>
             <p class="p-kicker">Space domain awareness · track linking</p>
             <h3>Are these two sightings the same satellite? Testing the usual check on real data, and repairing it</h3>
-            <p class="lede">A test set to reject 5% of true matches rejects 15% of them on real sightings. Adding the pull of the Moon, the Sun and the Earth's bulge brings that down to 7%.</p>
+            <p class="lede">A test set to reject 5% of true matches rejects 15% of them on real sightings. Adding the pull of the Moon, the Sun and the Earth's bulge brings that down to 7%. Orbits fitted to several tracks are too sure of themselves as well: in 7 of 31 cases the satellite was outside their 99% region on a later night.</p>
             <p>A Python study of linking two short telescope tracks of a satellite, hours or days apart. The usual test
               guesses both ranges, joins the two positions with a two-body orbit (Lambert's problem) and checks how well
               the angular rates agree. I ran it on 256 true pairs and 243 false ones that asteroid surveys and amateurs
@@ -2309,6 +2309,14 @@
               orbit running 10 minutes ahead, and the usual test loosened to match accepts 31%. No real false pair was
               accepted, but they were easy ones. All 256 pairs come from 12 objects, so the data cannot tell 7% from
               5%.</p>
+            <p class="outcome"><b>Predicting a later night:</b> I also fitted orbits to 31 real runs of 2 to 8 tracks and
+              checked whether each satellite was inside the predicted 99% region when it was seen on a later night. It
+              was outside 7 times; 0.3 would be expected. A region that allows for hidden noise, about six times
+              larger, still missed 3. Two of the seven misses are Chandra and THEMIS-B, and their JPL Horizons orbits
+              show the reason: one bad input track each, 12″ and 6″ off. The THEMIS-B track had only three points, so
+              its own scatter could not reveal the error. I don't know yet what caused the other five. I fixed how the result
+              would be judged before the real run, and looked into the causes afterwards.
+              The <a href="https://github.com/OrbitAR7/tracklet-linkage/blob/main/docs/later-nights.md" target="_blank" rel="noopener noreferrer">full account</a> lists every run.</p>
             <p class="p-links"><a href="https://github.com/OrbitAR7/tracklet-linkage" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
           <div class="p-media stack">
@@ -2318,6 +2326,9 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/tracklet_orbit_repair.jpg"
               data-full="assets/projects/tracklet_orbit_repair.png"
               alt="Loss with exact JPL Horizons positions and no measurement noise, against the time between tracks, for Chandra, THEMIS-B and INTEGRAL. With a two-body orbit it reaches the 5% limit after about 50 hours and jumps near one revolution. With J2, the Moon and the Sun the median stays more than a hundred times below the limit.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/tracklet_later_nights.jpg"
+              data-full="assets/projects/tracklet_later_nights.png"
+              alt="Share of 31 real runs in which the satellite was closer to its predicted position than a given squared distance. If the region were right, 99 percent would lie below 9.2; 77 percent do. A simulation with heavy-tailed noise gives 88 percent, and the real line stays mostly inside the band that holds 95 percent of simulated studies.">
           </div>
         </article>
 

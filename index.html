@@ -710,6 +710,26 @@
       padding: 8px;
     }
 
+    /* a group with one project: the tile takes the whole row, figure on the left */
+    @media (min-width: 761px) {
+      .compact .project-grid.one .project {
+        grid-column: 1 / -1;
+        flex-direction: row;
+      }
+
+      .compact .project-grid.one .p-media {
+        flex: 0 0 48%;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+      }
+
+      .compact .project-grid.one .p-media img:first-child {
+        height: 100%;
+        max-height: 290px;
+        padding: 12px;
+      }
+    }
+
     .compact .project-grid.two .p-media img:first-child {
       height: auto;
       aspect-ratio: 16 / 9;
@@ -1690,7 +1710,7 @@
               enlarge it.</p>
             <p class="jump"><a href="#demos">Interactive demos</a><a href="#cislunar">Cislunar orbits and
                 navigation</a><a href="#estimation">Estimation and uncertainty</a><a href="#sda">Space domain
-                awareness</a><a href="#graduate">Graduate projects</a></p>
+                awareness</a><a href="#geodesy">Geodesy</a><a href="#graduate">Graduate projects</a></p>
           </div>
         </div>
 
@@ -2360,6 +2380,40 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/eaf_burn_sweep.jpg"
               data-full="assets/projects/eaf_burn_sweep.png"
               alt="Twenty runs per burn size from 0 to 10 m/s: the UKF's share of epochs with the truth inside falls steadily with burn size, the EAF's stays at 100% up to 1 m/s and is uneven above, and its region is ten to a hundred times larger.">
+          </div>
+        </article>
+        </div>
+
+        <h4 class="group-head" id="geodesy">Geodesy</h4>
+
+        <div class="project-grid one">
+        <article class="project reveal" id="proj-caspian">
+          <div>
+            <p class="p-kicker">Geodesy · altimetry · satellite gravity</p>
+            <h3>The falling Caspian Sea, measured by height and by mass</h3>
+            <p class="lede">ICESat-2's laser and the radar altimeters agree on the fall of the sea to 0.08 cm a year over 94 months. Satellite gravity shows about a tenth more loss, and part of that is still open.</p>
+            <p>Follows the Caspian Sea in two ways with public data. For the height I build a monthly level from about
+              ten thousand ICESat-2 crossings, fitted together with a smooth surface for what the geoid model misses,
+              and set it against NASA's radar record. For the mass I take the monthly gravity fields of GRACE and
+              GRACE-FO from three processing centers, remove the water stored in the land around the sea, and compare
+              the result with both height records turned into water.</p>
+            <div class="tags"><span class="tag">ICESat-2</span><span class="tag">GRACE-FO</span><span class="tag">Radar
+                altimetry</span><span class="tag">Spherical harmonics</span></div>
+            <p class="outcome"><b>Outcome:</b> from November 2018 to September 2026 the laser gives −17.90 cm/yr and the
+              radar −17.98, with a difference of 0.08 ± 0.17. In the fastest years, May 2019 to December 2024, gravity
+              shows 5 to 14% more loss than ICESat-2, depending on the center; the 5% comes from the noisiest one. The
+              seabed rising as water leaves and the shallow north drying out account for about 3 of those points. The rest could be
+              groundwater, my simple correction for the smoothing, or an error the centers share, and the write-up
+              leaves it as an open question.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/caspian-sea-two-ways" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/caspian_heights.jpg"
+              data-full="assets/projects/caspian_heights.png"
+              alt="Level of the Caspian Sea from radar altimeters since 1992, falling by about two and a half meters since the mid-1990s, with monthly ICESat-2 levels since 2018 lying on top. The full figure also has the monthly differences, which scatter around zero with no trend.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/caspian_gravity.jpg"
+              data-full="assets/projects/caspian_gravity.png"
+              alt="Water in the Caspian Sea since 2002 from gravity, radar and ICESat-2. The three stay close until about 2020, then gravity falls a little faster. For May 2019 to December 2024 the gravity trends of two centers are 2.3 and 2.9 centimeters a year stronger than ICESat-2's, and the third is too uncertain to tell.">
           </div>
         </article>
         </div>

@@ -1603,6 +1603,7 @@
               <p>Knowing a spacecraft's position and attitude on board: Kalman and particle filters, multiple-model
                 methods, GNSS navigation and integrity, and attitude determination and control.</p>
               <p class="evidence"><a href="#proj-mixture">non-Gaussian orbit uncertainty</a> · <a
+                  href="#proj-storm">orbit uncertainty in solar storms</a> · <a
                   href="#proj-shortarc">short-arc orbit posteriors &amp; MCMC</a> · <a
                   href="#proj-tracklet">satellite track linking</a> · <a
                   href="#proj-nrho">navigation on a lunar halo orbit</a> · <a href="#proj-lunar">lunar navigation
@@ -2159,6 +2160,36 @@
           </div>
         </article>
 
+        <article class="project reveal" id="proj-storm">
+          <div>
+            <p class="p-kicker">Estimation · atmospheric drag · space weather</p>
+            <h3>Is a predicted orbit's uncertainty still true in a solar storm?</h3>
+            <p class="lede">On stormy days my storm-aware 95% range held the real satellite 95.4% of the time, against 80.5% for a published formula. Its settings were frozen before the test years.</p>
+            <p>I predict the orbits of ESA's Swarm satellites a day ahead, using the forecast NOAA had issued two hours
+              before, and compare them with the precise orbits. Most of the error comes from the thin air up there,
+              which gets denser in a solar storm. So the range grows with the storm level known at the start. I set it on
+              Swarm A from 2014 to 2019, froze it, and scored it once on 4,775 predictions for Swarm A and B from 2020
+              to 2026. The rules of the test were written down before I downloaded the full data.</p>
+            <div class="tags"><span class="tag">Covariance realism</span><span class="tag">Solar storms</span><span
+                class="tag">Swarm precise orbits</span><span class="tag">NRLMSIS 2.1</span></div>
+            <p class="outcome"><b>Outcome:</b> it held on stormy days, but not everywhere. On the other days it is too
+              wide (98% inside), and in storms it is about twice as wide as the published formula. In the strongest storms
+              it held 24 of 28 predictions. The four it missed come from two storms, May 2024 and January 2026. Looking
+              for causes afterwards, I found that 20 of all 87 misses follow a one-day spike in the measured solar flux.
+              The atmosphere model's error is also a smaller share of the density when the Sun is active, which is the
+              main reason the range is too wide.</p>
+            <p class="p-links"><a href="https://github.com/OrbitAR7/storm-orbit-uncertainty" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack">
+            <img class="zoom" loading="lazy" src="assets/thumbs/storm_inside_95.jpg"
+              data-full="assets/projects/storm_inside_95.png"
+              alt="Share of predictions with the real satellite inside the 95% range, for three uncertainty rules. On calm and unsettled days all three are at 95% or above. On stormy days the published formula drops to 80.5%, the fitted one to 88.1%, and the storm-aware one stays at 95.4%.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/storm_may_2024.jpg"
+              data-full="assets/projects/storm_may_2024.png"
+              alt="Miss of the Swarm B predictions after 24 hours from April to June 2024, with the 95% limits of the published and the storm-aware rule. In the storm of 11 May the miss reaches 6.9 km and goes past both limits. The day after, the storm-aware limit rises to about 21 km and holds a miss of about 6 km.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-mixture">
           <div>
             <p class="p-kicker">Estimation · uncertainty propagation</p>
@@ -2567,7 +2598,7 @@
         </div>
 
         <p class="repo-group">Code behind the projects above</p>
-        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/Saturn_Explain" target="_blank" rel="noopener noreferrer">Saturn_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/LowThrustCertify.jl" target="_blank" rel="noopener noreferrer">LowThrustCertify.jl</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a></p>
+        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/Saturn_Explain" target="_blank" rel="noopener noreferrer">Saturn_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/LowThrustCertify.jl" target="_blank" rel="noopener noreferrer">LowThrustCertify.jl</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a> · <a href="https://github.com/OrbitAR7/tracklet-linkage" target="_blank" rel="noopener noreferrer">tracklet-linkage</a> · <a href="https://github.com/OrbitAR7/storm-orbit-uncertainty" target="_blank" rel="noopener noreferrer">storm-orbit-uncertainty</a> · <a href="https://github.com/OrbitAR7/caspian-sea-two-ways" target="_blank" rel="noopener noreferrer">caspian-sea-two-ways</a></p>
 
         <p class="repo-group">Other tools</p>
         <ul class="repo-list">

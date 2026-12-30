@@ -661,16 +661,16 @@
       margin-top: 18px;
     }
 
-    /* demos: two wide tiles, then three */
-    .compact .project-grid.two {
+    /* two wide demo tiles, then rows of three */
+    .compact .project-grid.lead {
       grid-template-columns: repeat(6, 1fr);
     }
 
-    .compact .project-grid.two .project {
+    .compact .project-grid.lead .project {
       grid-column: span 2;
     }
 
-    .compact .project-grid.two .project:nth-of-type(-n+2) {
+    .compact .project-grid.lead .project:nth-of-type(-n+2) {
       grid-column: span 3;
     }
 
@@ -711,39 +711,42 @@
       padding: 8px;
     }
 
-    /* a group with two projects: two wide tiles */
+    /* wide tiles, two to a row; an odd last one fills its row with the figure at the side */
     @media (min-width: 761px) {
       .compact .project-grid.pair {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .compact .project-grid.pair .p-media img:first-child {
+      .compact .project-grid.pair .p-media img:first-child,
+      .compact .project-grid.lead .project:nth-of-type(-n+2) .p-media img:first-child {
         height: 240px;
+      }
+
+      .compact .project-grid.lead .project:nth-of-type(-n+2) .p-media img:first-child {
+        object-position: 50% 15%;
+      }
+
+      .compact .project-grid.pair .project:last-of-type:nth-of-type(odd) {
+        grid-column: 1 / -1;
+        flex-direction: row;
+      }
+
+      .compact .project-grid.pair .project:last-of-type:nth-of-type(odd) .p-media {
+        flex: 0 0 50%;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
       }
     }
 
-    /* a demo outside the demos group: its scene fills the top of the tile */
+    /* a live demo: its scene fills the top of the tile */
     .compact .project-grid .p-media.scene img:first-child {
       object-fit: cover;
       padding: 0;
       background: #0b1220;
     }
 
-    .compact .project-grid.two .p-media img:first-child {
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      padding: 0;
-      background: #0b1220;
-    }
-
-    .compact .project-grid.two .project:nth-of-type(-n+2) .p-media img:first-child {
-      aspect-ratio: 2 / 1;
-      object-position: 50% 15%;
-    }
-
     .compact .project-grid h3 + p:not(.lede),
-    .compact .project-grid .lede + p,
+    .compact .project-grid .lede ~ p:not(.outcome):not(.p-links),
     .compact .project-grid .outcome:not(.keep),
     .compact .project-grid .p-media img:not(:first-child) {
       display: none;
@@ -884,7 +887,12 @@
       letter-spacing: 0.06em;
     }
 
-    .group-note {
+    .flagship.demo {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .demo-list {
       font-size: 0.9rem;
       color: var(--muted);
       margin: 14px 0 0;
@@ -1349,21 +1357,13 @@
       }
 
       .compact .project-grid,
-      .compact .project-grid.two {
+      .compact .project-grid.lead {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .compact .project-grid.two .project,
-      .compact .project-grid.two .project:nth-of-type(-n+2) {
+      .compact .project-grid.lead .project,
+      .compact .project-grid.lead .project:nth-of-type(-n+2) {
         grid-column: auto;
-      }
-
-      .compact .project-grid.two .project:first-child {
-        grid-column: 1 / -1;
-      }
-
-      .compact .project-grid.two .project:nth-of-type(2) .p-media img:first-child {
-        aspect-ratio: 16 / 9;
       }
 
       .course-grid {
@@ -1449,17 +1449,18 @@
       }
 
       .compact .project-grid,
-      .compact .project-grid.two {
+      .compact .project-grid.lead {
         grid-template-columns: 1fr;
       }
 
-      .compact .project-grid.two .project:nth-of-type(-n+2) .p-media img:first-child {
+      .compact .project-grid .p-media.scene img:first-child {
+        height: auto;
         aspect-ratio: 16 / 9;
       }
 
       /* phones: study figures are too small to read in a tile, so they wait for Details;
          the demos keep their scene */
-      .compact .project-grid:not(.two) .project .p-media:not(.scene),
+      .compact .project-grid .project .p-media:not(.scene),
       .compact .project-grid .project .tags {
         display: none;
       }
@@ -1708,23 +1709,25 @@
             <p>Recent independent work grouped by theme, then graduate projects from UT Austin. Each card gives the
               main result; open the details for the full write-up and the other figures, and click any figure to
               enlarge it.</p>
-            <p class="jump"><a href="#demos">Interactive demos</a><a href="#cislunar">Cislunar orbits and
-                navigation</a><a href="#estimation">Estimation and uncertainty</a><a href="#sda">Space domain
-                awareness</a><a href="#geodesy">Geodesy</a><a href="#graduate">Graduate projects</a></p>
+            <p class="jump"><a href="#cislunar">Orbits and cislunar navigation</a><a href="#estimation">Estimation and
+                uncertainty</a><a href="#sda">Space domain awareness</a><a href="#geodesy">Geodesy and satellite
+                navigation</a><a href="#graduate">Graduate projects</a></p>
+            <p class="demo-list" id="demos">Seven projects have a demo that runs in your browser, and they come first in
+              their group: <a href="#proj-cislunar-explain">Cislunar Explain</a>, <a
+                href="#proj-saturn-explain">Saturn Explain</a>, <a href="#proj-shortarc">short-arc orbits</a>, <a
+                href="#proj-conjunction">collision probability</a>, <a href="#proj-leo">debris forecasts</a>, <a
+                href="#proj-gravity-explain">Gravity Explain</a> and <a href="#proj-gnss-explain">GNSS Explain</a>.</p>
           </div>
         </div>
 
         <h3 class="sub-head sub-head-first" id="recent">Recent work <span>independent · 2026</span></h3>
 
-        <h4 class="group-head" id="demos">Interactive demos</h4>
-        <p class="group-note">Two more demos are with their subjects: <a href="#proj-shortarc">you saw a satellite for
-            a few seconds, so which orbit is it on?</a> and <a href="#proj-gravity-explain">can you weigh a river from
-            space?</a></p>
+        <h4 class="group-head" id="cislunar">Orbits and cislunar navigation</h4>
 
-        <div class="project-grid two">
+        <div class="project-grid lead">
         <article class="project reveal" id="proj-cislunar-explain">
           <div>
-            <p class="p-kicker">Astrodynamics · interactive explainer</p>
+            <p class="p-kicker"><span class="flagship demo">Live demo</span>Astrodynamics · interactive explainer</p>
             <h3>Cislunar Explain: how do you keep a spacecraft near the Moon?</h3>
             <p class="lede">A 3D tour in 18 short steps that starts from zero: find a path that nearly stays by itself, then know where the spacecraft is well enough to correct it.</p>
             <p>Written for someone who has never studied orbits, with one idea and one thing to try in each step. Five
@@ -1747,7 +1750,7 @@
               DOP.</p>
             <p class="p-links"><a href="https://orbitar7.github.io/Cislunar_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
-          <div class="p-media stack">
+          <div class="p-media stack scene">
             <img class="zoom" loading="lazy" src="assets/thumbs/cislunar_explain_scene.jpg"
               data-full="assets/projects/cislunar_explain.jpg"
               alt="Cislunar Explain: a cloud of possible spacecraft, drawn as orange dots, bent into a banana along a halo orbit as it passes over the Moon's north pole. The full view is step 9 of the tour, with a short text and one slider on the left.">
@@ -1756,7 +1759,7 @@
 
         <article class="project reveal" id="proj-saturn-explain">
           <div>
-            <p class="p-kicker">Celestial mechanics · interactive explainer</p>
+            <p class="p-kicker"><span class="flagship demo">Live demo</span>Celestial mechanics · interactive explainer</p>
             <h3>Saturn Explain: what keeps an orbit the way it is, and what can change it?</h3>
             <p class="lede">A 3D tour in 19 short steps that starts from zero: first why nothing falls into Saturn, then what can turn, stretch, swap or tilt an orbit.</p>
             <p>A browser app for people who have never studied orbits. Each step shows one idea and gives you one thing to
@@ -1777,130 +1780,13 @@
               65°, hits the surface after 2.6 days.</p>
             <p class="p-links"><a href="https://orbitar7.github.io/Saturn_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/Saturn_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
           </div>
-          <div class="p-media stack">
+          <div class="p-media stack scene">
             <img class="zoom" loading="lazy" src="assets/thumbs/saturn_explain_scene.jpg"
               data-full="assets/projects/saturn_explain.jpg"
               alt="Saturn Explain: a spacecraft's orange orbit around the icy moon Enceladus, with Saturn and its rings filling the sky behind. The full view is step 11 of the tour, with a short text on the left and a map of every starting shape, coloured by how many days the spacecraft lasts before it hits the surface.">
           </div>
         </article>
 
-        <article class="project reveal" id="proj-gnss-explain">
-          <div>
-            <p class="p-kicker">Navigation · teaching</p>
-            <h3>GNSS Explain: a satellite navigation simulator for the classroom</h3>
-            <p class="lede">GPS, Galileo, GLONASS and BeiDou flown from today's element sets, and a full receiver model that gets a 3D fix over Riyadh in about 10 s.</p>
-            <p>An interactive browser simulation I built as a teaching aid for courses on satellite
-              navigation. GPS, Galileo, GLONASS and BeiDou satellites fly at positions propagated from today's CelesTrak
-              element sets, and a simulated phone in Riyadh acquires their signals and solves for position and time.
-              Between the two sits a full receiver model: link budget and C/N₀, assisted and cold-start acquisition,
-              Sagnac-corrected light time, ionosphere, troposphere, multipath and street-canyon reflections, and a
-              weighted least-squares solver with one clock per constellation. Thirteen guided chapters use the live
-              simulation, from why a receiver needs four satellites to how geometry and buildings degrade a fix.</p>
-            <div class="tags"><span class="tag">GNSS receiver model</span><span class="tag">Weighted least
-                squares</span><span class="tag">SGP4</span><span class="tag">TypeScript · CesiumJS</span></div>
-            <p class="outcome"><b>Outcome:</b> a working classroom tool that runs in any browser with no install. In
-              open sky over Riyadh it gets an assisted 3D fix in about 10 s from 35 satellites across four
-              constellations (PDOP 0.9, about 6 m horizontal at 95%), and an instructor can move the receiver into a
-              street canyon or indoors and show the fix degrade. 39 tests.</p>
-            <p class="p-links"><a href="https://orbitar7.github.io/GNSS_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/gnss_explain_scene.jpg"
-              data-full="assets/projects/gnss_explain.jpg"
-              alt="GNSS Explain: the GPS, Galileo, GLONASS and BeiDou orbits around the Earth, with lines from the receiver in Riyadh to the satellites it tracks; the full view adds the guided briefing and a simulated phone showing a 3D fix from 35 satellites at PDOP 0.9.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-leo">
-          <div>
-            <p class="p-kicker">Space sustainability · debris environment &amp; uncertainty</p>
-            <h3>What actually drives long-term debris forecasts in low Earth orbit?</h3>
-            <p class="lede">How many fragments a breakup produces carries most of the uncertainty in 100-year debris forecasts (total index 0.56), and the catalogue history barely narrows it.</p>
-            <p>A Python source-sink model of the LEO population: 36 altitude shells, active satellites, derelicts and
-              tracked fragments, with drag, collisions and the NASA breakup model. It is driven by the public catalogue
-              (CelesTrak and GCAT, about 71,500 objects), observed solar activity since 1957 and the large known
-              breakups, and checked against ESA and NASA tallies and against MIT's MOCAT-3 capacity results. A
-              variance-based (Sobol') sensitivity study over about 55,000 runs asks which assumptions control the
-              50-to-200-year projections, under two different collision outcome rules. The model's inputs are then
-              fitted to the catalogue's 1957-2010 decays and breakup fragments by MCMC, checked on 2011-2025, and the
-              study is repeated with the fitted values.</p>
-            <div class="tags"><span class="tag">Debris environment</span><span class="tag">Sobol' sensitivity</span><span
-                class="tag">Source-sink model</span><span class="tag">Bayesian calibration</span><span class="tag">Public catalogue</span></div>
-            <p class="outcome"><b>Outcome:</b> over the assumed input ranges, how many fragments a breakup produces
-              carries most of the uncertainty (total index 0.56 for the 100-year fragment count), with the explosion
-              rate of derelicts second (0.23) and drag leading below 700 km; collision avoidance barely registers, and
-              both collision rules agree. Run from 1957 before fitting, the model keeps too much debris (16,400
-              against about 10,000 in 2025). The catalogue history pins down drag and the atmosphere's response to
-              solar activity, but barely narrows fragments per breakup, the explosion rate, disposal or collision
-              avoidance. Fitted, the model holds 11,200 debris objects in 2025, a year it never saw. With drag fixed
-              by the data, the explosion rate (0.61) and constellation disposal (0.21, leading at 200 years with 0.49)
-              drive the projection, and the median 100-year fragment count falls from 40,000 to 27,000. The fit also
-              exposes a limit: one drag value for rocket stages and dead payloads undercounts intact objects after
-              2001. The model reproduces MOCAT-3's satellite capacity within about 20%.</p>
-            <p class="p-links"><a href="https://orbitar7.github.io/leo-capacity-uq/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/leo_capacity_demo.jpg"
-              data-full="assets/projects/leo_capacity_demo.jpg"
-              alt="The leo-capacity-uq browser demo: the Earth in 2026 surrounded by the LEO population, one dot per ten catalogued-size objects, coloured as active satellites, derelicts and fragments.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
-              data-full="assets/projects/leo_sobol_total_by_band.png"
-              alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: fragments per breakup leads above 700 km, rising to about 0.64 above 1200 km, with the explosion rate second; fragment ballistic coefficient and air density lead below 700 km, and the two rules agree closely.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/leo_calibration.jpg"
-              data-full="assets/projects/leo_calibration.png"
-              alt="Catalogued LEO stocks from 1957 to 2025 against the model before and after fitting, with 2011-2025 held out: before fitting the debris band sits far above the catalogue after 2000, while the fitted band follows it closely. A bar chart shows that the data fix the drag inputs and the density's solar response but leave fragments per breakup, the explosion rate, disposal, avoidance and lifetime almost unconstrained.">
-          </div>
-        </article>
-
-        <article class="project reveal" id="proj-conjunction">
-          <div>
-            <p class="p-kicker">Conjunction assessment · collision probability</p>
-            <h3>Which collision-probability formulas hold up, and where do they break?</h3>
-            <p class="lede">Foster's and Chan's collision-probability methods stay within about 1% inside the domains their authors state, and are off by up to 28% and a factor of 29 outside them.</p>
-            <p>A Julia benchmark of the short-encounter collision probability, the quantity used in conjunction
-              assessment: the chance that two objects pass within their combined radius, given a Gaussian uncertainty in
-              the encounter plane. Foster and Estes' polar grid, Chan's equal-area series, Alfano's error-function series
-              and Serra et al.'s exact series are implemented from their published descriptions and checked against two
-              independent references, an exact chord integral and a two-dimensional adaptive cubature. The test set is
-              the fourteen published cases of Serra et al. (2016) plus a grid over aspect ratio, object size and miss
-              distance. The maximum probability over covariance scale shows dilution. A browser demo runs a port of
-              every method and is tested against the package before each deploy.</p>
-            <p>The second part asks what happens when the covariance itself is wrong. Three common rules for deciding
-              whether to maneuver are tested: act when the probability passes 1e-4, when its maximum over covariance
-              scale does, or when the 95% uncertainty ellipse touches the object. For each one I compute how many real
-              collisions it lets through if the reported uncertainty is too small or too large by a known factor. It
-              follows up on Jah's December 2026 preprint on collision clearance and a 2025 NASA paper by Morris, Hejduk
-              and Newman.</p>
-            <div class="tags"><span class="tag">Collision probability</span><span class="tag">Conjunction
-                assessment</span><span class="tag">Decision rules</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
-                TypeScript</span></div>
-            <p class="outcome"><b>Outcome:</b> the two references agree to about 1e-14 and give the reference values
-              NASA published for Chan's twelve cases to four digits. Foster's and Chan's published values are
-              reproduced exactly; Alfano's are not. Read from his 2007 summary, his method is about 0.5% low, an open
-              question until the 2005 paper is checked. Inside the domains their authors state, Foster's method stays
-              within 1% and Chan's within 1.1%; outside them Foster is off by up to 28% and Chan by up to a factor of 29.
-              On a very thin covariance (Alfano's case 5), a standard adaptive cubature reports convergence at half the
-              true value, and Serra's exact series needs 38.6 million terms and is limited by rounding, 0.05% off in
-              double precision. In the decision study, take a true uncertainty 30 times the combined radius of the two
-              objects: the 1e-4 rule misses 18% of collisions with a correct covariance and 46% when the reported sigmas
-              are half the true ones. The best single rescaling still misses 13% there, and 83% when the uncertainty is
-              100 times the radius. 663 tests.</p>
-            <p class="p-links"><a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
-          </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab_scene.jpg"
-              data-full="assets/projects/conjunction_lab.jpg"
-              alt="The ConjunctionLab browser demo, 3D encounter view: the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane, with the collision tube around the primary. The full view adds sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_missed_against_scale.jpg"
-              data-full="assets/projects/conjunction_missed_against_scale.png"
-              alt="Share of collisions missed against the reported sigma divided by the true sigma, in three panels for an uncertainty of 10, 30 and 100 times the object radius. The 1e-4 probability rule misses 2%, 18% and 100% when the covariance is correct. The rule on the largest probability over scale stays flat at about 0%, 13% and 83%. The 95% ellipse rule misses under 5% when the covariance is correct and 37 to 46% when the reported sigma is half the true one.">
-          </div>
-        </article>
-        </div>
-
-        <h4 class="group-head" id="cislunar">Cislunar orbits and navigation</h4>
-
-        <div class="project-grid">
         <article class="project reveal" id="proj-halokeeping">
           <div>
             <p class="p-kicker"><span class="flagship">Flagship</span>Astrodynamics · cislunar stationkeeping under uncertainty</p>
@@ -2128,6 +2014,49 @@
         <h4 class="group-head" id="estimation">Estimation and uncertainty</h4>
 
         <div class="project-grid">
+        <article class="project reveal" id="proj-shortarc">
+          <div>
+            <p class="p-kicker"><span class="flagship demo">Live demo</span>Space domain awareness · Bayesian orbit determination</p>
+            <h3>What a few seconds of angles say about an orbit, and which samplers can be trusted with it</h3>
+            <p class="lede">On short arcs the orbit-class prior, not the data, sets the range, and the least-squares 95% region holds the truth only 36–77% of the time on the shortest arcs.</p>
+            <p>A Python study of the exact posterior of an orbit seen only as a short arc of telescope angles, the case
+              where classical orbit determination has too little data. The posterior in range and range rate is
+              computed on an adaptive grid that follows its ridge inside the admissible region, checked by grid
+              doubling and six-dimensional importance sampling. Three MCMC samplers are written from their papers
+              (delayed-rejection adaptive Metropolis, an affine-invariant ensemble and parallel tempering), and all
+              three pass simulation-based calibration on LEO, GTO and GEO. Least-squares Gaussians in three coordinate
+              sets and an admissible-region Gaussian mixture are then measured against the posterior.</p>
+            <div class="tags"><span class="tag">Admissible region</span><span class="tag">MCMC</span><span
+                class="tag">Simulation-based calibration</span><span class="tag">Too-short arcs</span></div>
+            <p class="outcome"><b>Outcome:</b> on short arcs the orbit-class prior, not the data, sets the range. On a
+              GEO tracklet the posterior range spread stays at the prior's 144–149 km from 30 s to 10 minutes, while
+              the data alone would give 1,900 km even at 10 minutes. Two of the four starting hypotheses were refuted.
+              Equinoctial elements were expected to become Gaussian soonest and are the slowest: their least-squares
+              ellipsoid holds at most 1% of the GEO 10-minute posterior. Two tracklets hours apart gave one mode, not one
+              per revolution number; a second appeared only with 30-second arcs, 5″ noise and a loose prior, and held
+              about 1% of the mass. Least squares does undercover on short arcs: its 95% region contains the truth
+              36–77% of the time on the shortest arcs. The admissible-region mixture covers 95–96%, except on the longest
+              LEO arc (89%), once each component
+              lets its angles and angular rates co-vary with range and range rate; without that term, as in DeMars and Jah's
+              construction, it covered 0–4% on LEO.
+              Started across the first tracklet's posterior, random-walk and ensemble samplers get stuck away from the true
+              revolution number in most runs on three of the two-tracklet cases; parallel tempering recovers two of
+              those three. Where two modes really exist, none of the three samplers weights them correctly.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/short-arc-posterior/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack scene">
+            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_scene.jpg"
+              data-full="assets/projects/shortarc_demo.jpg"
+              alt="The browser demo: hundreds of thin blue orbits around the Earth, all of which fit the same few seconds of telescope angles, with one drawn in orange. The full view is step 9 of the tour, where each orbit is one dot on a graph of distance against speed.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_posterior_gallery.jpg"
+              data-full="assets/projects/shortarc_posterior_gallery.png"
+              alt="Reference posteriors of range and range rate for LEO, GTO and GEO objects at five tracklet lengths: the LEO posterior shrinks to a small ellipse around the truth by 80 seconds, the GTO one narrows to a thin diagonal band by 10 minutes, and the GEO one fills the same rectangle set by the class prior at every length.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
+              data-full="assets/projects/shortarc_coverage.png"
+              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent everywhere except the longest LEO arc, where it covers 89 percent.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-liouville">
           <div>
             <p class="p-kicker"><span class="flagship">Flagship</span>Estimation · uncertainty propagation · cislunar</p>
@@ -2296,47 +2225,91 @@
         </div>
 
         <h4 class="group-head" id="sda">Space domain awareness</h4>
-        <p class="group-note">Two more in this area are with the interactive demos: <a href="#proj-leo">LEO debris
-            forecasts</a> and <a href="#proj-conjunction">collision-probability formulas</a>.</p>
 
-        <div class="project-grid">
-        <article class="project reveal" id="proj-shortarc">
+        <div class="project-grid pair">
+        <article class="project reveal" id="proj-conjunction">
           <div>
-            <p class="p-kicker">Space domain awareness · Bayesian orbit determination</p>
-            <h3>What a few seconds of angles say about an orbit, and which samplers can be trusted with it</h3>
-            <p class="lede">On short arcs the orbit-class prior, not the data, sets the range, and the least-squares 95% region holds the truth only 36–77% of the time on the shortest arcs.</p>
-            <p>A Python study of the exact posterior of an orbit seen only as a short arc of telescope angles, the case
-              where classical orbit determination has too little data. The posterior in range and range rate is
-              computed on an adaptive grid that follows its ridge inside the admissible region, checked by grid
-              doubling and six-dimensional importance sampling. Three MCMC samplers are written from their papers
-              (delayed-rejection adaptive Metropolis, an affine-invariant ensemble and parallel tempering), and all
-              three pass simulation-based calibration on LEO, GTO and GEO. Least-squares Gaussians in three coordinate
-              sets and an admissible-region Gaussian mixture are then measured against the posterior.</p>
-            <div class="tags"><span class="tag">Admissible region</span><span class="tag">MCMC</span><span
-                class="tag">Simulation-based calibration</span><span class="tag">Too-short arcs</span></div>
-            <p class="outcome"><b>Outcome:</b> on short arcs the orbit-class prior, not the data, sets the range. On a
-              GEO tracklet the posterior range spread stays at the prior's 144–149 km from 30 s to 10 minutes, while
-              the data alone would give 1,900 km even at 10 minutes. Two of the four starting hypotheses were refuted.
-              Equinoctial elements were expected to become Gaussian soonest and are the slowest: their least-squares
-              ellipsoid holds at most 1% of the GEO 10-minute posterior. Two tracklets hours apart gave one mode, not one
-              per revolution number; a second appeared only with 30-second arcs, 5″ noise and a loose prior, and held
-              about 1% of the mass. Least squares does undercover on short arcs: its 95% region contains the truth
-              36–77% of the time on the shortest arcs. The admissible-region mixture covers 95–96%, except on the longest
-              LEO arc (89%), once each component
-              lets its angles and angular rates co-vary with range and range rate; without that term, as in DeMars and Jah's
-              construction, it covered 0–4% on LEO.
-              Started across the first tracklet's posterior, random-walk and ensemble samplers get stuck away from the true
-              revolution number in most runs on three of the two-tracklet cases; parallel tempering recovers two of
-              those three. Where two modes really exist, none of the three samplers weights them correctly.</p>
-            <p class="p-links"><a href="https://orbitar7.github.io/short-arc-posterior/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+            <p class="p-kicker"><span class="flagship demo">Live demo</span>Conjunction assessment · collision probability</p>
+            <h3>When do collision-probability formulas break?</h3>
+            <p class="lede">Foster's and Chan's methods stay within about 1% where their authors say they apply. Beyond that Foster's is off by up to 28% and Chan's by up to a factor of 29.</p>
+            <p>A Julia benchmark of the short-encounter collision probability, the quantity used in conjunction
+              assessment: the chance that two objects pass within their combined radius, given a Gaussian uncertainty in
+              the encounter plane. Foster and Estes' polar grid, Chan's equal-area series, Alfano's error-function series
+              and Serra et al.'s exact series are implemented from their published descriptions and checked against two
+              independent references, an exact chord integral and a two-dimensional adaptive cubature. The test set is
+              the fourteen published cases of Serra et al. (2016) plus a grid over aspect ratio, object size and miss
+              distance. The maximum probability over covariance scale shows dilution. A browser demo runs a port of
+              every method and is tested against the package before each deploy.</p>
+            <p>The second part asks what happens when the covariance itself is wrong. Three common rules for deciding
+              whether to maneuver are tested: act when the probability passes 1e-4, when its maximum over covariance
+              scale does, or when the 95% uncertainty ellipse touches the object. For each one I compute how many real
+              collisions it lets through if the reported uncertainty is too small or too large by a known factor. It
+              follows up on Jah's December 2026 preprint on collision clearance and a 2025 NASA paper by Morris, Hejduk
+              and Newman.</p>
+            <div class="tags"><span class="tag">Collision probability</span><span class="tag">Conjunction
+                assessment</span><span class="tag">Decision rules</span><span class="tag">Numerical integration</span><span class="tag">Julia ·
+                TypeScript</span></div>
+            <p class="outcome"><b>Outcome:</b> the two references agree to about 1e-14 and give the reference values
+              NASA published for Chan's twelve cases to four digits. Foster's and Chan's published values are
+              reproduced exactly; Alfano's are not. Read from his 2007 summary, his method is about 0.5% low, an open
+              question until the 2005 paper is checked. Inside the domains their authors state, Foster's method stays
+              within 1% and Chan's within 1.1%; outside them Foster is off by up to 28% and Chan by up to a factor of 29.
+              On a very thin covariance (Alfano's case 5), a standard adaptive cubature reports convergence at half the
+              true value, and Serra's exact series needs 38.6 million terms and is limited by rounding, 0.05% off in
+              double precision. In the decision study, take a true uncertainty 30 times the combined radius of the two
+              objects: the 1e-4 rule misses 18% of collisions with a correct covariance and 46% when the reported sigmas
+              are half the true ones. The best single rescaling still misses 13% there, and 83% when the uncertainty is
+              100 times the radius. 663 tests.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/ConjunctionLab.jl/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
           </div>
-          <div class="p-media stack">
-            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_posterior_gallery.jpg"
-              data-full="assets/projects/shortarc_posterior_gallery.png"
-              alt="Reference posteriors of range and range rate for LEO, GTO and GEO objects at five tracklet lengths: the LEO posterior shrinks to a small ellipse around the truth by 80 seconds, the GTO one narrows to a thin diagonal band by 10 minutes, and the GEO one fills the same rectangle set by the class prior at every length.">
-            <img class="zoom" loading="lazy" src="assets/thumbs/shortarc_coverage.jpg"
-              data-full="assets/projects/shortarc_coverage.png"
-              alt="How often each approximation's nominal 95% region contains the true orbit, against tracklet length: least squares in attributable or Cartesian coordinates climbs from 36 to 77 percent on the shortest arcs to near 95 percent on the longest, the equinoctial version stays near zero except on long LEO arcs, and the admissible-region mixture covers about 95 percent everywhere except the longest LEO arc, where it covers 89 percent.">
+          <div class="p-media stack scene">
+            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_lab_scene.jpg"
+              data-full="assets/projects/conjunction_lab.jpg"
+              alt="The ConjunctionLab browser demo, 3D encounter view: the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane, with the collision tube around the primary. The full view adds sliders for miss distance, uncertainty, aspect ratio, hard-body radius and covariance scale; a collision probability of 1.322 × 10⁻³; a 3D view of the encounter, with the uncertainty ellipsoid of the relative position passing along the relative velocity through the encounter plane and the collision tube around the primary; below it the encounter plane as a probability-density field and bars of each published method's error against the reference.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/conjunction_missed_against_scale.jpg"
+              data-full="assets/projects/conjunction_missed_against_scale.png"
+              alt="Share of collisions missed against the reported sigma divided by the true sigma, in three panels for an uncertainty of 10, 30 and 100 times the object radius. The 1e-4 probability rule misses 2%, 18% and 100% when the covariance is correct. The rule on the largest probability over scale stays flat at about 0%, 13% and 83%. The 95% ellipse rule misses under 5% when the covariance is correct and 37 to 46% when the reported sigma is half the true one.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-leo">
+          <div>
+            <p class="p-kicker"><span class="flagship demo">Live demo</span>Space sustainability · debris environment &amp; uncertainty</p>
+            <h3>What actually drives long-term debris forecasts in low Earth orbit?</h3>
+            <p class="lede">How many fragments a breakup produces carries most of the uncertainty in 100-year debris forecasts (total index 0.56), and the catalogue history barely narrows it.</p>
+            <p>A Python source-sink model of the LEO population: 36 altitude shells, active satellites, derelicts and
+              tracked fragments, with drag, collisions and the NASA breakup model. It is driven by the public catalogue
+              (CelesTrak and GCAT, about 71,500 objects), observed solar activity since 1957 and the large known
+              breakups, and checked against ESA and NASA tallies and against MIT's MOCAT-3 capacity results. A
+              variance-based (Sobol') sensitivity study over about 55,000 runs asks which assumptions control the
+              50-to-200-year projections, under two different collision outcome rules. The model's inputs are then
+              fitted to the catalogue's 1957-2010 decays and breakup fragments by MCMC, checked on 2011-2025, and the
+              study is repeated with the fitted values.</p>
+            <div class="tags"><span class="tag">Debris environment</span><span class="tag">Sobol' sensitivity</span><span
+                class="tag">Source-sink model</span><span class="tag">Bayesian calibration</span><span class="tag">Public catalogue</span></div>
+            <p class="outcome"><b>Outcome:</b> over the assumed input ranges, how many fragments a breakup produces
+              carries most of the uncertainty (total index 0.56 for the 100-year fragment count), with the explosion
+              rate of derelicts second (0.23) and drag leading below 700 km; collision avoidance barely registers, and
+              both collision rules agree. Run from 1957 before fitting, the model keeps too much debris (16,400
+              against about 10,000 in 2025). The catalogue history pins down drag and the atmosphere's response to
+              solar activity, but barely narrows fragments per breakup, the explosion rate, disposal or collision
+              avoidance. Fitted, the model holds 11,200 debris objects in 2025, a year it never saw. With drag fixed
+              by the data, the explosion rate (0.61) and constellation disposal (0.21, leading at 200 years with 0.49)
+              drive the projection, and the median 100-year fragment count falls from 40,000 to 27,000. The fit also
+              exposes a limit: one drag value for rocket stages and dead payloads undercounts intact objects after
+              2001. The model reproduces MOCAT-3's satellite capacity within about 20%.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/leo-capacity-uq/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">Code and write-up →</a></p>
+          </div>
+          <div class="p-media stack scene">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_capacity_demo.jpg"
+              data-full="assets/projects/leo_capacity_demo.jpg"
+              alt="The leo-capacity-uq browser demo: the Earth in 2026 surrounded by the LEO population, one dot per ten catalogued-size objects, coloured as active satellites, derelicts and fragments.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_sobol_total_by_band.jpg"
+              data-full="assets/projects/leo_sobol_total_by_band.png"
+              alt="Sobol' total indices of the 100-year fragment count in five altitude bands under two collision rules: fragments per breakup leads above 700 km, rising to about 0.64 above 1200 km, with the explosion rate second; fragment ballistic coefficient and air density lead below 700 km, and the two rules agree closely.">
+            <img class="zoom" loading="lazy" src="assets/thumbs/leo_calibration.jpg"
+              data-full="assets/projects/leo_calibration.png"
+              alt="Catalogued LEO stocks from 1957 to 2025 against the model before and after fitting, with 2011-2025 held out: before fitting the debris band sits far above the catalogue after 2000, while the fitted band follows it closely. A bar chart shows that the data fix the drag inputs and the density's solar response but leave fragments per breakup, the explosion rate, disposal, avoidance and lifetime almost unconstrained.">
           </div>
         </article>
 
@@ -2415,12 +2388,12 @@
         </article>
         </div>
 
-        <h4 class="group-head" id="geodesy">Geodesy</h4>
+        <h4 class="group-head" id="geodesy">Geodesy and satellite navigation</h4>
 
         <div class="project-grid pair">
         <article class="project reveal" id="proj-gravity-explain">
           <div>
-            <p class="p-kicker">Satellite geodesy · interactive explainer</p>
+            <p class="p-kicker"><span class="flagship demo">Live demo</span>Satellite geodesy · interactive explainer</p>
             <h3>Gravity Explain: can you weigh a river from space?</h3>
             <p class="lede">A 3D tour in 16 short steps that starts from zero and ends with two satellites weighing the Amazon, where about 2,000 billion metric tons of water come and go every year.</p>
             <p>It starts with a one-kilogram bag of sugar that weighs five grams more at the North Pole than at the
@@ -2444,6 +2417,33 @@
             <img class="zoom" loading="lazy" src="assets/thumbs/gravity_explain_scene.jpg"
               data-full="assets/projects/gravity_explain.jpg"
               alt="Gravity Explain: the Earth drawn with its lumps 10,000 times too tall and colored by the height of a calm sea, 105 meters lower south of India and 80 meters higher near New Guinea. The full view is step 4 of the tour, with a short text and one slider on the left.">
+          </div>
+        </article>
+
+        <article class="project reveal" id="proj-gnss-explain">
+          <div>
+            <p class="p-kicker"><span class="flagship demo">Live demo</span>Navigation · teaching</p>
+            <h3>GNSS Explain: a satellite navigation simulator for the classroom</h3>
+            <p class="lede">GPS, Galileo, GLONASS and BeiDou flown from today's element sets, and a full receiver model that gets a 3D fix over Riyadh in about 10 s.</p>
+            <p>An interactive browser simulation I built as a teaching aid for courses on satellite
+              navigation. GPS, Galileo, GLONASS and BeiDou satellites fly at positions propagated from today's CelesTrak
+              element sets, and a simulated phone in Riyadh acquires their signals and solves for position and time.
+              Between the two sits a full receiver model: link budget and C/N₀, assisted and cold-start acquisition,
+              Sagnac-corrected light time, ionosphere, troposphere, multipath and street-canyon reflections, and a
+              weighted least-squares solver with one clock per constellation. Thirteen guided chapters use the live
+              simulation, from why a receiver needs four satellites to how geometry and buildings degrade a fix.</p>
+            <div class="tags"><span class="tag">GNSS receiver model</span><span class="tag">Weighted least
+                squares</span><span class="tag">SGP4</span><span class="tag">TypeScript · CesiumJS</span></div>
+            <p class="outcome"><b>Outcome:</b> a working classroom tool that runs in any browser with no install. In
+              open sky over Riyadh it gets an assisted 3D fix in about 10 s from 35 satellites across four
+              constellations (PDOP 0.9, about 6 m horizontal at 95%), and an instructor can move the receiver into a
+              street canyon or indoors and show the fix degrade. 39 tests.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/GNSS_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media stack scene">
+            <img class="zoom" loading="lazy" src="assets/thumbs/gnss_explain_scene.jpg"
+              data-full="assets/projects/gnss_explain.jpg"
+              alt="GNSS Explain: the GPS, Galileo, GLONASS and BeiDou orbits around the Earth, with lines from the receiver in Riyadh to the satellites it tracks; the full view adds the guided briefing and a simulated phone showing a 3D fix from 35 satellites at PDOP 0.9.">
           </div>
         </article>
 

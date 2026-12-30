@@ -696,6 +696,7 @@
     .compact .project-grid .project:nth-of-type(even) .p-media {
       order: -1;
       display: block;
+      align-self: stretch;
       border-bottom: 1px solid var(--line);
     }
 
@@ -710,24 +711,22 @@
       padding: 8px;
     }
 
-    /* a group with one project: the tile takes the whole row, figure on the left */
+    /* a group with two projects: two wide tiles */
     @media (min-width: 761px) {
-      .compact .project-grid.one .project {
-        grid-column: 1 / -1;
-        flex-direction: row;
+      .compact .project-grid.pair {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .compact .project-grid.one .p-media {
-        flex: 0 0 48%;
-        border-bottom: 0;
-        border-right: 1px solid var(--line);
+      .compact .project-grid.pair .p-media img:first-child {
+        height: 240px;
       }
+    }
 
-      .compact .project-grid.one .p-media img:first-child {
-        height: 100%;
-        max-height: 290px;
-        padding: 12px;
-      }
+    /* a demo outside the demos group: its scene fills the top of the tile */
+    .compact .project-grid .p-media.scene img:first-child {
+      object-fit: cover;
+      padding: 0;
+      background: #0b1220;
     }
 
     .compact .project-grid.two .p-media img:first-child {
@@ -1460,7 +1459,7 @@
 
       /* phones: study figures are too small to read in a tile, so they wait for Details;
          the demos keep their scene */
-      .compact .project-grid:not(.two) .project .p-media,
+      .compact .project-grid:not(.two) .project .p-media:not(.scene),
       .compact .project-grid .project .tags {
         display: none;
       }
@@ -1718,8 +1717,9 @@
         <h3 class="sub-head sub-head-first" id="recent">Recent work <span>independent · 2026</span></h3>
 
         <h4 class="group-head" id="demos">Interactive demos</h4>
-        <p class="group-note">There is a sixth demo with its study under space domain awareness: <a
-            href="#proj-shortarc">you saw a satellite for a few seconds, so which orbit is it on?</a></p>
+        <p class="group-note">Two more demos are with their subjects: <a href="#proj-shortarc">you saw a satellite for
+            a few seconds, so which orbit is it on?</a> and <a href="#proj-gravity-explain">can you weigh a river from
+            space?</a></p>
 
         <div class="project-grid two">
         <article class="project reveal" id="proj-cislunar-explain">
@@ -2417,7 +2417,36 @@
 
         <h4 class="group-head" id="geodesy">Geodesy</h4>
 
-        <div class="project-grid one">
+        <div class="project-grid pair">
+        <article class="project reveal" id="proj-gravity-explain">
+          <div>
+            <p class="p-kicker">Satellite geodesy · interactive explainer</p>
+            <h3>Gravity Explain: can you weigh a river from space?</h3>
+            <p class="lede">A 3D tour in 16 short steps that starts from zero and ends with two satellites weighing the Amazon, where about 2,000 billion metric tons of water come and go every year.</p>
+            <p>It starts with a one-kilogram bag of sugar that weighs five grams more at the North Pole than at the
+              equator, then shows the lumpy shape a calm sea would take. From there it goes up to orbit. A heavy place on the ground
+              changes the speed of a satellite by a few millionths of a meter a second, too little to notice from one
+              satellite. So two of them fly 220 km apart and keep measuring the gap between them, which is how GRACE
+              and GRACE-FO work. The water maps are real: 261 monthly gravity fields from NASA's Jet Propulsion
+              Laboratory, April 2002 to September 2026, turned into maps in your browser. In step 15 you can put a ring
+              anywhere on Earth and weigh the water inside it. The equations, limits and sources are under "Go deeper"
+              in every step.</p>
+            <div class="tags"><span class="tag">GRACE-FO</span><span class="tag">Spherical harmonics</span><span
+                class="tag">Hill's equations</span><span class="tag">TypeScript · three.js</span></div>
+            <p class="outcome"><b>Outcome:</b> runs in any browser with no install. Its tests compare the maps and ring
+              sums with a Python version, and the two-satellite model with a separate program that flies both
+              satellites with Newton's equations; the change of the gap agrees to within 1%. In the demo Greenland
+              loses about 260 billion metric tons of ice a year. The ring sums don't correct for water that leaks in or
+              out through the blur of the maps, so treat them as a way to learn how it works.</p>
+            <p class="p-links"><a href="https://orbitar7.github.io/Gravity_Explain/" target="_blank" rel="noopener noreferrer">Try it →</a> · <a href="https://github.com/OrbitAR7/Gravity_Explain" target="_blank" rel="noopener noreferrer">Code →</a></p>
+          </div>
+          <div class="p-media stack scene">
+            <img class="zoom" loading="lazy" src="assets/thumbs/gravity_explain_scene.jpg"
+              data-full="assets/projects/gravity_explain.jpg"
+              alt="Gravity Explain: the Earth drawn with its lumps 10,000 times too tall and colored by the height of a calm sea, 105 meters lower south of India and 80 meters higher near New Guinea. The full view is step 4 of the tour, with a short text and one slider on the left.">
+          </div>
+        </article>
+
         <article class="project reveal" id="proj-caspian">
           <div>
             <p class="p-kicker">Geodesy · altimetry · satellite gravity</p>
@@ -2598,7 +2627,7 @@
         </div>
 
         <p class="repo-group">Code behind the projects above</p>
-        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/Saturn_Explain" target="_blank" rel="noopener noreferrer">Saturn_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/LowThrustCertify.jl" target="_blank" rel="noopener noreferrer">LowThrustCertify.jl</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a> · <a href="https://github.com/OrbitAR7/tracklet-linkage" target="_blank" rel="noopener noreferrer">tracklet-linkage</a> · <a href="https://github.com/OrbitAR7/storm-orbit-uncertainty" target="_blank" rel="noopener noreferrer">storm-orbit-uncertainty</a> · <a href="https://github.com/OrbitAR7/caspian-sea-two-ways" target="_blank" rel="noopener noreferrer">caspian-sea-two-ways</a></p>
+        <p class="repo-behind"><a href="https://github.com/OrbitAR7/Cislunar_Explain" target="_blank" rel="noopener noreferrer">Cislunar_Explain</a> · <a href="https://github.com/OrbitAR7/Saturn_Explain" target="_blank" rel="noopener noreferrer">Saturn_Explain</a> · <a href="https://github.com/OrbitAR7/GNSS_Explain" target="_blank" rel="noopener noreferrer">GNSS_Explain</a> · <a href="https://github.com/OrbitAR7/Gravity_Explain" target="_blank" rel="noopener noreferrer">Gravity_Explain</a> · <a href="https://github.com/OrbitAR7/HaloKeeping.jl" target="_blank" rel="noopener noreferrer">HaloKeeping.jl</a> · <a href="https://github.com/OrbitAR7/lunar-gnss-sim" target="_blank" rel="noopener noreferrer">lunar-gnss-sim</a> · <a href="https://github.com/OrbitAR7/lunar-odts" target="_blank" rel="noopener noreferrer">lunar-odts</a> · <a href="https://github.com/OrbitAR7/LowThrustCertify.jl" target="_blank" rel="noopener noreferrer">LowThrustCertify.jl</a> · <a href="https://github.com/OrbitAR7/PicardChebyshevNRHO.jl" target="_blank" rel="noopener noreferrer">PicardChebyshevNRHO.jl</a> · <a href="https://github.com/OrbitAR7/orbital-mechanics-jl" target="_blank" rel="noopener noreferrer">orbital-mechanics-jl</a> · <a href="https://github.com/OrbitAR7/EstimationToolkit.jl" target="_blank" rel="noopener noreferrer">EstimationToolkit.jl</a> · <a href="https://github.com/OrbitAR7/LiouvilleMixtures.jl" target="_blank" rel="noopener noreferrer">LiouvilleMixtures.jl</a> · <a href="https://github.com/OrbitAR7/eaf-explained" target="_blank" rel="noopener noreferrer">eaf-explained</a> · <a href="https://github.com/OrbitAR7/mars-density-estimation" target="_blank" rel="noopener noreferrer">mars-density-estimation</a> · <a href="https://github.com/OrbitAR7/leo-capacity-uq" target="_blank" rel="noopener noreferrer">leo-capacity-uq</a> · <a href="https://github.com/OrbitAR7/ConjunctionLab.jl" target="_blank" rel="noopener noreferrer">ConjunctionLab.jl</a> · <a href="https://github.com/OrbitAR7/short-arc-posterior" target="_blank" rel="noopener noreferrer">short-arc-posterior</a> · <a href="https://github.com/OrbitAR7/tracklet-linkage" target="_blank" rel="noopener noreferrer">tracklet-linkage</a> · <a href="https://github.com/OrbitAR7/storm-orbit-uncertainty" target="_blank" rel="noopener noreferrer">storm-orbit-uncertainty</a> · <a href="https://github.com/OrbitAR7/caspian-sea-two-ways" target="_blank" rel="noopener noreferrer">caspian-sea-two-ways</a></p>
 
         <p class="repo-group">Other tools</p>
         <ul class="repo-list">
